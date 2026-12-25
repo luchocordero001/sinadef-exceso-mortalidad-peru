@@ -1,0 +1,889 @@
+[
+  {
+    "norm_text": "XXX",
+    "count_dec26": 12,
+    "sample_chains": [
+      "A:XXX[] | B:XXX[] | C:XXX[] | D:EDEMA PULMONAR[] | E:[] | F:[]",
+      "A:XXX[] | B:XXX[] | C:XXX[] | D:EDEMA PULMONAR[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "XXXX",
+    "count_dec26": 9,
+    "sample_chains": [
+      "A:XXXX[] | B:XXXX[] | C:XXXX[] | D:TRAUMATISMO ENCEFALO CRANEANO[] | E:[] | F:[]",
+      "A:XXXX[] | B:XXXX[] | C:XXXX[] | D:TRAUMATISMO ENCEFALO CRANEANO[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "X-X-X-X-X-X",
+    "count_dec26": 3,
+    "sample_chains": [
+      "A:INSUFICIENCIA RESPIRATORIA AGUDA[J960] | B:X-X-X-X-X-X[] | C:TRANSTORNO HIDROELECTROLITICO[E878] | D:CANCER DE RECTO CON PROGRESION PULMONAR Y HEPATICO[C20X] | E:[] | F:[]",
+      "A:INSUFICIENCIA RESPIRATORIA AGUDA[J960] | B:X-X-X-X-X-X[] | C:X-X-X-X-X-X[] | D:EVENTO CEREBRO VASCULAR DE ARTERIA CEREBRAL MEDIA DERECHA MALIGNO[I639] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMOS MULTIPLES POR SUCESO DE TRANSITO",
+    "count_dec26": 3,
+    "sample_chains": [
+      "A:TRAUMATISMOS MULTIPLES POR SUCESO DE TRANSITO[] | B:[] | C:[] | D:[] | E:[] | F:[]",
+      "A:TRAUMATISMOS MULTIPLES POR SUCESO DE TRANSITO[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMO TORACO ABDOMINAL",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:HEMORRAGIA INTERNA[] | B:TRAUMATISMO TORACO ABDOMINAL[] | C:01 HERIDA PERFORANTE TORACO ABDOMINAL ADEMAS DE 01 HERIDA PERFORANTE EN TORAX CON REINGRESO PERFORA[] | D:[] | E:[] | ",
+      "A:SHOCK HIPOVOLEMICO[] | B:LACERACION DE PULMON IZQUIERDO DE BAZO Y RINON IZQUIERDO[] | C:TRAUMATISMO TORACO ABDOMINAL[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMO CRANEO ENCEFALICO SEVERO ABIERTO",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:TRAUMATISMO CRANEO ENCEFALICO SEVERO ABIERTO[] | B:POLICONTUSO[] | C:[] | D:[] | E:[] | F:[]",
+      "A:TRAUMATISMO CRANEO ENCEFALICO SEVERO ABIERTO[] | B:TRAUMATISMO TORAXICO ABIERTO[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "PACIENTE FRAGIL",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:PACIENTE FRAGIL[] | B:FIBROSIS PULMONAR[] | C:GOLPE DE CALOR[] | D:[] | E:[] | F:PARO REPIRATORIO[]",
+      "A:NEUMONIA SEVERA[] | B:PACIENTE FRAGIL[] | C:[] | D:[] | E:[] | F:PARO RESPIRATORIO[]"
+    ]
+  },
+  {
+    "norm_text": "ORGANOS EN AVANZADO ESTADIO DE PUTREFACCION",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:ORGANOS EN AVANZADO ESTADIO DE PUTREFACCION[] | B:ORGANOS EN AVANZADO ESTADIO DE PUTREFACCION[] | C:EN ESTUDIO QUIMICO TOXICOLOGICO Y ANATOMO PATOLOGICO[] | D:[] | E:[] | F:[]",
+      "A:ORGANOS EN AVANZADO ESTADIO DE PUTREFACCION[] | B:ORGANOS EN AVANZADO ESTADIO DE PUTREFACCION[] | C:EN ESTUDIO QUIMICO TOXICOLOGICO Y ANATOMO PATOLOGICO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "INSUFICIENCIA RESIRATORIA",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:PARO CARDIORESPIRATORIO[] | B:FALLA MULTIORGANICA[] | C:INSUFICIENCIA RESIRATORIA[] | D:SENILIDAD[] | E:[] | F:[]",
+      "A:INSUFICIENCIA RESIRATORIA[] | B:NEUMONIA SEVERA[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "CARDIOPATIA HIPERTROFICA",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:CARDIOPATIA HIPERTROFICA[] | B:[] | C:[] | D:[] | E:[] | F:[]",
+      "A:CARDIOPATIA HIPERTROFICA[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "ATRICCION DE CABEZA",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:LACERACION ENCEFALICA[] | B:ATRICCION DE CABEZA[] | C:POLITRAUMATIZADO POR SUCESO DE TRANSITO[] | D:[] | E:[] | F:[]",
+      "A:LACERACION ENCEFALICA[] | B:ATRICCION DE CABEZA[] | C:POLITRAUMATIZADO POR SUCESO DE TRANSITO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "CONTUSION Y LACERACION ENCEFALICA CON FRACTURA CRANEAL",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:CONTUSION Y LACERACION ENCEFALICA CON FRACTURA CRANEAL[] | B:TRAUMATISMO CRANEO ENCEFALICO[] | C:[] | D:[] | E:[] | F:[]",
+      "A:CONTUSION Y LACERACION ENCEFALICA CON FRACTURA CRANEAL[] | B:TRAUMATISMO CRANEOENCEFALICO[] | C:SUCESO DE TRANSITO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "POLITRAUMATIZADA POR SUCESO DE TRANSITO",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:SHOCK HIPOVOLEMICO Y NEUROGENICO[] | B:TRAUMATISMO CRANEO TORACO ABDOMINAL CERRADO[] | C:POLITRAUMATIZADA POR SUCESO DE TRANSITO[] | D:[] | E:[] | F:[]",
+      "A:CHOQUE TRAUMATICO[] | B:LESION TRAUMATICA AMPLIA EN PELVIS Y MIEMBRO INFERIOR IZQUIERDO[] | C:POLITRAUMATIZADA POR SUCESO DE TRANSITO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "HIPOXIA CEREBRAL",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:ARRITMIA CARDIACA[] | B:HIPOXIA CEREBRAL[] | C:CARDIOPATIA CONGENITA PERSISTENCIA DEL CONDUCTO ARTERIOSO[] | D:[] | E:SINDROME DE DOWN[] | F:[]",
+      "A:HIPOXIA CEREBRAL[] | B:OBSTRUCCION DE VIAS AEREAS[] | C:ASFIXIA MECANICA POR COMPRESION EXTERNA DEL CUELLO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "FALLA HEPATICA AGUDA",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:SINDROME CONVULSIVO[] | B:FALLA HEPATICA AGUDA[] | C:DENGUE CON SHOCK[] | D:[] | E:[] | F:[]",
+      "A:SHOCK MIXTO[] | B:HEMORRAGIA DIGESTIVA ACTIVA[] | C:SEPSIS RESPIRATORIA[] | D:FALLA HEPATICA AGUDA[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "ANTICOAGULADO",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:INSUFICIENCIA CARDIACA CONGESTIVA - HIPERTENSION ARTERIAL[I110] | B:ANTICOAGULADO[] | C:PORTADOR DE MARCAPASO[] | D:INFARTO AGUDO DE MIOCARDIO[I219] | E:[] | F:[]",
+      "A:HIPOTENSION[I959] | B:SEPSIS[A419] | C:ENFERMEDAD DIARREICA AGUDA[A099] | D:[] | E:ANTICOAGULADO[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMA CEFALICO",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:HEMORRAGIA Y CONTUSION ENCEFALICA[] | B:TRAUMA CEFALICO[] | C:[] | D:[] | E:[] | F:[]",
+      "A:TRAUMA CEFALICO[] | B:SUCESO DE TRANSITO[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "LACERACION CARDIACA POR PAF",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:TRAUMATISMO TORACICO ABIERTO POR PAF[] | B:LACERACION CARDIACA POR PAF[] | C:[] | D:[] | E:[] | F:[]",
+      "A:LACERACION CARDIACA POR PAF[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "INSUFICIENCIA CEREBRAL",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:INSUFICIENCIA CEREBRAL[] | B:INFARTO CEREBRAL[] | C:HIPERTROFIA PROSTATICA[] | D:[] | E:[] | F:[]",
+      "A:INSUFICIENCIA CEREBRAL[] | B:ENFERMEDAD DE PARKINSON[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "NO PRECISABLE POR AVANZADO ESTADO DE PUTREFACCION",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:NO PRECISABLE POR AVANZADO ESTADO DE PUTREFACCION[] | B:[] | C:[] | D:[] | E:[] | F:[]",
+      "A:NO PRECISABLE POR AVANZADO ESTADO DE PUTREFACCION[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "MACROSCOPICAMENTE IMPRECISABLE POR EL AVANZADO ESTADO DE PUTREFACCION",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:MACROSCOPICAMENTE IMPRECISABLE POR EL AVANZADO ESTADO DE PUTREFACCION[] | B:[] | C:[] | D:[] | E:[] | F:[]",
+      "A:MACROSCOPICAMENTE IMPRECISABLE POR EL AVANZADO ESTADO DE PUTREFACCION[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "CANCER OSEO CIE 10 C 41",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:CANCER OSEO CIE 10 C 41[] | B:[] | C:[] | D:[] | E:[] | F:[]",
+      "A:CANCER OSEO CIE 10 C 41[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "ESTADO POST QUIRURGICO",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:DANO ORGANICO MULTIPLE[] | B:ESTADO POST QUIRURGICO[] | C:[] | D:[] | E:[] | F:[]",
+      "A:ESTADO POST QUIRURGICO[] | B:HEMORRAGIA MASIVA EXTERNA[] | C:LACERACION DE ARTERIA POPLITEA DERECHA CON FRACTURA DE TIBIA Y PERONE DERECHA[] | D:TRAUMATISMO CORPORAL MULTIPLE[] |"
+    ]
+  },
+  {
+    "norm_text": "NEUMOPATIA AGUDA",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:NEUMOPATIA AGUDA[] | B:[] | C:[] | D:[] | E:[] | F:[]",
+      "A:EDEMA Y HEMORRAGIA PULMONAR[] | B:NEUMOPATIA AGUDA[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "SECUELA DE ENFERMEDAD CEREBROVASCULAR",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:INSUFICIENCIA RESPIRATORIA AGUDA[] | B:DEMENCIA[] | C:SECUELA DE ENFERMEDAD CEREBROVASCULAR[] | D:DESHIDRATACION SEVERA[] | E:[] | F:[]",
+      "A:INSUFICIENCIA RESPIRATORIA AGUDA[] | B:HIPERTENSION ARTERIAL[] | C:SECUELA DE ENFERMEDAD CEREBROVASCULAR[] | D:DESHIDRATACION SEVERA[] | E:INSUFICIENCIA VASCULAR PERIFERICA[] | F"
+    ]
+  },
+  {
+    "norm_text": "X-X-X-X",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:FRACTURA HUMERO[S423] | B:FRACTURA DE FEMUR[S723] | C:X-X-X-X[] | D:POLITRAUMATIZADO GRAVE[T07X] | E:[] | F:[]",
+      "A:TRAUMA TORAXICO[S208] | B:ASFIXIA POR SUMERSION[T71X] | C:X-X-X-X[] | D:POLITRAUMATIZADO GRAVE[T07X] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "CARDIOPATIA ISQUEMICA CRONICA",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:INSUFICIENCIA RESPIRATORIA[] | B:SHOCK[] | C:SEPSIS[] | D:NEUMONIA[] | E:CARDIOPATIA ISQUEMICA CRONICA[] | F:INSUFICIENCIA CARDIACA[]",
+      "A:EDEMA AGUDO DE PULMON[] | B:INSUFICIENCIA CARDIACA CRONICA AVANZADA[] | C:INSUFICIENCIA MITRAL SEVERA[] | D:CARDIOPATIA ISQUEMICA CRONICA[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "INSIFICIENCIA RESPIRATORIA",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:EDEMA PULMONAR[] | B:INSIFICIENCIA RESPIRATORIA[] | C:ASFIXIA POR ASPIRACION SANGUINOLENTA[] | D:HEMORRAGIA DIGESTIVA ALTA[] | E:[] | F:[]",
+      "A:INSIFICIENCIA RESPIRATORIA[] | B:SEPTICEMIA[] | C:SINDROME MIELODISPLASICO PROBABLE[] | D:PORTADOR DE MARCAPASO[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "MACROSCOPICAMENTE IMPRECISABLE POR AVANZADO ESTADO DE PUTREFACCION",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:MACROSCOPICAMENTE IMPRECISABLE POR AVANZADO ESTADO DE PUTREFACCION[] | B:[] | C:[] | D:[] | E:[] | F:[]",
+      "A:MACROSCOPICAMENTE IMPRECISABLE POR AVANZADO ESTADO DE PUTREFACCION[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "BICITOPENIA",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:INSUFICIENCIA RESPIRATORIA[] | B:SEPSIS DE FOCO RESPIRATORIO[] | C:DENGUE[] | D:[] | E:BICITOPENIA[] | F:CIFOESCOLIOSIS[]",
+      "A:INSUFICIENCIA RESPIRATORIA AGUDA[] | B:NEUMONIA INTRAHOSPITALARIA[] | C:[] | D:[] | E:INFECCION DEL TRACTO URINARIO[] | F:BICITOPENIA[]"
+    ]
+  },
+  {
+    "norm_text": "COMA HIPOGLICEMICO",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:SHOCK SEPTICO[] | B:COMA HIPOGLICEMICO[] | C:DIABETES MELLITUS[] | D:[] | E:[] | F:[]",
+      "A:SHOCK SEPTICO[] | B:COMA HIPOGLICEMICO[] | C:DIABETES MELLITUS[] | D:ACCIDENTE CEREBROVASCULAR ISQUEMICO[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "CANCER COLORRECTAL",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:FALLA MULTIORGANICA[] | B:PROGRESION DE ENFERMEDAD[] | C:CANCER COLORRECTAL[] | D:[] | E:[] | F:[]",
+      "A:FALLA MULTIORGANICA[] | B:PROGRESION DE ENFERMEDAD[] | C:CANCER COLORRECTAL[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "NEOPLASIA MALIGNA CEREBRAL",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:SINDROME CONVULSIVO[] | B:NEOPLASIA MALIGNA CEREBRAL[] | C:GLIOBLASTOMA MULTIFORME RECIDIVANTE[] | D:[] | E:[] | F:[]",
+      "A:SHOCK DISTRIBUTIVO[] | B:SEPSIS[] | C:HERIDA INFECTADA[] | D:NEOPLASIA MALIGNA CEREBRAL[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "PIE DIABETICO INFECTADO",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:INSUFICIENCIA RESPIRATORIA AGUDA[] | B:SEPSIS[] | C:PIE DIABETICO INFECTADO[] | D:[] | E:DIABETES MELLITUS 2[] | F:[]",
+      "A:SHOCK DISTRIBUTIVO[] | B:INSUFICIENCIA RESPIRATORIA[] | C:SEPTICEMIA[] | D:PIE DIABETICO INFECTADO[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "CANCER GASTRICO CIE 10 C16",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:CANCER GASTRICO CIE 10 C16[] | B:[] | C:[] | D:[] | E:[] | F:[]",
+      "A:CANCER GASTRICO CIE 10 C16[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "HEMORRAGIA ALVEOLAR DIFUSA",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:INSUFICIENCIA RESPIRATORIA AGUDA[] | B:HEMORRAGIA ALVEOLAR DIFUSA[] | C:HEMORRAGIA ALVEOLAR DIFUSA[] | D:VASCULITIS[] | E:[] | F:[]",
+      "A:INSUFICIENCIA RESPIRATORIA AGUDA[] | B:HEMORRAGIA ALVEOLAR DIFUSA[] | C:HEMORRAGIA ALVEOLAR DIFUSA[] | D:VASCULITIS[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "DIARREA AGUDA INFECCIOSA",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:SHOCK HIPOVOLEMICO[] | B:DESHIDRATACION SEVERA[] | C:DIARREA AGUDA INFECCIOSA[] | D:[] | E:[] | F:[]",
+      "A:SHOCK HIPOVOLEMICO[] | B:DIARREA AGUDA INFECCIOSA[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMO CRANEAL SEVERO POR SUCESO DE TRANSITO",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:TRAUMATISMO CRANEAL SEVERO POR SUCESO DE TRANSITO[] | B:[] | C:[] | D:[] | E:[] | F:[]",
+      "A:TRAUMATISMO CRANEAL SEVERO POR SUCESO DE TRANSITO[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "DIABETES TIPO II",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:SHOCK SEPTICO[] | B:SEPSIS[] | C:HIPERTROFIA DE PROSTATA[] | D:DIABETES TIPO II[] | E:[] | F:[]",
+      "A:SHOCK SEPTICO[] | B:SEPSIS[] | C:INFECCION URINARIA[] | D:DIABETES TIPO II[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "SUMERSION EN MEDIO LIQUIDO",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:ANOXIA ANOXICA[] | B:EDEMA PULMONAR[] | C:ASFIXIA MECANICA[] | D:SUMERSION EN MEDIO LIQUIDO[] | E:[] | F:[]",
+      "A:ANOXIA ANOXICA[] | B:EDEMA PULMONAR[] | C:ASFIXIA MECANICA[] | D:SUMERSION EN MEDIO LIQUIDO[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "CANCER GASTRICO CIE 10 C 16",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:CANCER GASTRICO CIE 10 C 16[] | B:[] | C:[] | D:[] | E:[] | F:[]",
+      "A:CANCER GASTRICO CIE 10 C 16[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "HERIDA EN TORAX POR ARMA BLANCA",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:HERIDA EN TORAX POR ARMA BLANCA[] | B:TRAUMATISMO TORACICO ABIERTO POR ARMA BLANCA[] | C:LACERACION DE AORTA POR ARMA BLANCA[] | D:[] | E:[] | F:[]",
+      "A:LACERACION PULMONAR IZQUIERDA Y CARDIACA POR ARMA BLANCA[] | B:TRAUMATISMO TORACICO PENETRANTE POR ARMA BLANCA[] | C:HERIDA EN TORAX POR ARMA BLANCA[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "DIABETES TIPO 2",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:INSUFICIENCIA RESPIRATORIA[] | B:SEPTICEMIA[] | C:NEUMONIA BACTERIANA[] | D:[] | E:TUMOR MALIGNO DE PROSTATA[] | F:DIABETES TIPO 2[]",
+      "A:INSUFICIENCIA RESPIRATORIA[] | B:SEPTICEMIA[] | C:CELULITIS DE MIEMBRO INFERIOR[] | D:[] | E:DIABETES TIPO 2[] | F:INSUFICIENCIA RENAL CRONICA[]"
+    ]
+  },
+  {
+    "norm_text": "HIPERTENSION PULMONAR",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:INSUFICIENCIA RESPIRATORIA AGUDA[] | B:SHOCK CARDIOGENICO[] | C:INSUFICIENCIA CARDIACA CONGESTIVA[] | D:[] | E:FIBROSIS PULMONAR[] | F:HIPERTENSION PULMONAR[]",
+      "A:HIPERTENSION PULMONAR[] | B:TANATOFORICO[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "EPILEPSIA SEVERA",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:SINDROME ASFICTICO[] | B:EPILEPSIA SEVERA[] | C:[] | D:[] | E:[] | F:[]",
+      "A:PARO CARDIORESPIRATORIO[] | B:EPILEPSIA SEVERA[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "ASFIXIA MECANICA EXTERNA POR AHORCADURA",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:ASFIXIA MECANICA EXTERNA POR AHORCADURA[] | B:[] | C:[] | D:[] | E:[] | F:[]",
+      "A:ASFIXIA MECANICA EXTERNA POR AHORCADURA[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "CARCINOMA EPIDERMOIDE",
+    "count_dec26": 2,
+    "sample_chains": [
+      "A:INSUFICIENCIA RESPIRATORIA[] | B:NEUMONIA GRAVE[] | C:CARCINOMA EPIDERMOIDE[] | D:CARCINOMA EPIDERMOIDE[] | E:[] | F:[]",
+      "A:INSUFICIENCIA RESPIRATORIA[] | B:NEUMONIA GRAVE[] | C:CARCINOMA EPIDERMOIDE[] | D:CARCINOMA EPIDERMOIDE[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "LACERACION CARDIACA PULMONAR Y HEPATICA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:LACERACION CARDIACA PULMONAR Y HEPATICA[] | B:TRAUMATISMO TORACOABDOMINAL PENETRANTE POR ARMA BLANCA[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMO TORACOABDOMINAL PENETRANTE POR ARMA BLANCA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:LACERACION CARDIACA PULMONAR Y HEPATICA[] | B:TRAUMATISMO TORACOABDOMINAL PENETRANTE POR ARMA BLANCA[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "MACROSCOPICAMENTE IMPRECISABLE POR EL ESTADO DE PUTREFACION CADAVERICA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:MACROSCOPICAMENTE IMPRECISABLE POR EL ESTADO DE PUTREFACION CADAVERICA[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "LACERACION Y HEMORRAGIA CARDIACA POR PROYECTIL DE ARMA DE FUEGO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:LACERACION Y HEMORRAGIA CARDIACA POR PROYECTIL DE ARMA DE FUEGO[] | B:TRAUMATISMO TORACICO ABIERTO POR PROYECTIL DE ARMA DE FUEGO[] | C:HERIDAS PERFORANTES EN TORAX Y ABDOMEN POR"
+    ]
+  },
+  {
+    "norm_text": "HERIDAS PERFORANTES EN TORAX Y ABDOMEN POR PROYECTIL DE ARMA DE FUEGO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:LACERACION Y HEMORRAGIA CARDIACA POR PROYECTIL DE ARMA DE FUEGO[] | B:TRAUMATISMO TORACICO ABIERTO POR PROYECTIL DE ARMA DE FUEGO[] | C:HERIDAS PERFORANTES EN TORAX Y ABDOMEN POR"
+    ]
+  },
+  {
+    "norm_text": "LACERACION PULMONAR Y HEPATICA POR PROYECTIL DE ARMA DE FUEGO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:LACERACION PULMONAR Y HEPATICA POR PROYECTIL DE ARMA DE FUEGO[] | B:TRAUMATISMO TORACO- ABDOMINAL POR PROYECTIL DE ARMA DE FUEGO[] | C:HERIDAS PERFORANTES EN CUELLO Y TORAX POR P"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMO TORACO- ABDOMINAL POR PROYECTIL DE ARMA DE FUEGO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:LACERACION PULMONAR Y HEPATICA POR PROYECTIL DE ARMA DE FUEGO[] | B:TRAUMATISMO TORACO- ABDOMINAL POR PROYECTIL DE ARMA DE FUEGO[] | C:HERIDAS PERFORANTES EN CUELLO Y TORAX POR P"
+    ]
+  },
+  {
+    "norm_text": "HERIDAS PERFORANTES EN CUELLO Y TORAX POR PROYECTIL DE ARMA DE FUEGO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:LACERACION PULMONAR Y HEPATICA POR PROYECTIL DE ARMA DE FUEGO[] | B:TRAUMATISMO TORACO- ABDOMINAL POR PROYECTIL DE ARMA DE FUEGO[] | C:HERIDAS PERFORANTES EN CUELLO Y TORAX POR P"
+    ]
+  },
+  {
+    "norm_text": "01 HERIDA PERFORANTE TORACO ABDOMINAL ADEMAS DE 01 HERIDA PERFORANTE EN TORAX CON REINGRESO PERFORA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:HEMORRAGIA INTERNA[] | B:TRAUMATISMO TORACO ABDOMINAL[] | C:01 HERIDA PERFORANTE TORACO ABDOMINAL ADEMAS DE 01 HERIDA PERFORANTE EN TORAX CON REINGRESO PERFORA[] | D:[] | E:[] | "
+    ]
+  },
+  {
+    "norm_text": "HERIDA EN CABEZA POR PROYECTIL DE ARMA DE FUEGO - POSTOPERADO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:TRAUMATISMO CRANEOENCEFALICO[] | B:HERIDA EN CABEZA POR PROYECTIL DE ARMA DE FUEGO - POSTOPERADO[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "SHOCK MULTIFACTORIAL SEPTICO Y HIPOVOLEMICO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCK MULTIFACTORIAL SEPTICO Y HIPOVOLEMICO[] | B:HEMOTORAX POR LACERACION PULMONAR DERECHA[] | C:TRAUMA TORACICO PENETRANTE POR PAF[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "HEMOTORAX POR LACERACION PULMONAR DERECHA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCK MULTIFACTORIAL SEPTICO Y HIPOVOLEMICO[] | B:HEMOTORAX POR LACERACION PULMONAR DERECHA[] | C:TRAUMA TORACICO PENETRANTE POR PAF[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMA TORACICO PENETRANTE POR PAF",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCK MULTIFACTORIAL SEPTICO Y HIPOVOLEMICO[] | B:HEMOTORAX POR LACERACION PULMONAR DERECHA[] | C:TRAUMA TORACICO PENETRANTE POR PAF[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "HEMORRAGIA ENCEFALICA SUBARACNOIDEA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:HEMORRAGIA ENCEFALICA SUBARACNOIDEA[] | B:RUPTURA DE VASO SANGUINEO CEREBRAL[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "RUPTURA DE VASO SANGUINEO CEREBRAL",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:HEMORRAGIA ENCEFALICA SUBARACNOIDEA[] | B:RUPTURA DE VASO SANGUINEO CEREBRAL[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "CARBONIZACION DEL 100 POR CIENTO DE SUPERFICIE CORPORAL",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:ASFIXIA TOXICA[] | B:CARBONIZACION DEL 100 POR CIENTO DE SUPERFICIE CORPORAL[] | C:MONOXIDO DE CARBONO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "MONOXIDO DE CARBONO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:ASFIXIA TOXICA[] | B:CARBONIZACION DEL 100 POR CIENTO DE SUPERFICIE CORPORAL[] | C:MONOXIDO DE CARBONO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "HEMORRAGIA ENCEFALICA SUBARACNOIDEA Y LACERACION ENCEFALICA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:HEMORRAGIA ENCEFALICA SUBARACNOIDEA Y LACERACION ENCEFALICA[] | B:TRAUMATISMO CRANEO ENCEFALICO[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "FRACTURA DE COLUMNA CERVICAL",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:FRACTURA DE COLUMNA CERVICAL[] | B:TRAUMATISMO EN SEGMENTO CUELLO[] | C:SUCESO DE TRANSITO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMO EN SEGMENTO CUELLO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:FRACTURA DE COLUMNA CERVICAL[] | B:TRAUMATISMO EN SEGMENTO CUELLO[] | C:SUCESO DE TRANSITO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "IMPRECISABLE POR ESTADO AVANZADO DE PUTREFACCION",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:IMPRECISABLE POR ESTADO AVANZADO DE PUTREFACCION[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "MACROSCOPICAMENTE IMPRECISABLE CADAVER EN MODERADO AVANZADO ESTADO DE DESCOMPOSICION ORGANICA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:MACROSCOPICAMENTE IMPRECISABLE CADAVER EN MODERADO AVANZADO ESTADO DE DESCOMPOSICION ORGANICA[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "HERIDAS PUNZO CORTO PENETRANTES 03 POR ARMA BLANCA EN SEGMENTO TORAX",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:LACERACION CARDIACA[] | B:HERIDAS PUNZO CORTO PENETRANTES 03 POR ARMA BLANCA EN SEGMENTO TORAX[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "PROCESO INFECCIOSO GENERALIZADO DE FOCO DERMICO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:DANO ORGANICO MULTIPLE[] | B:PROCESO INFECCIOSO GENERALIZADO DE FOCO DERMICO[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "HEMATOMA SUBDURAL Y HEMORRAGIA SUBARACNOIDEA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:EDEMA Y HEMORRAGIA PULMONAR[] | B:HEMATOMA SUBDURAL Y HEMORRAGIA SUBARACNOIDEA[] | C:ATEROSCLEROSIS[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "SHOCCK HIPOVOLEMICO POR HEMORRAGIA TORAXICA MASIVA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCCK HIPOVOLEMICO POR HEMORRAGIA TORAXICA MASIVA[] | B:LACERACION MULIPLE DE ORGANOS VIALES[] | C:TRAUMAISMO TORAXICO POR PROYECITL DE ARMA DE FUEGO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "LACERACION MULIPLE DE ORGANOS VIALES",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCCK HIPOVOLEMICO POR HEMORRAGIA TORAXICA MASIVA[] | B:LACERACION MULIPLE DE ORGANOS VIALES[] | C:TRAUMAISMO TORAXICO POR PROYECITL DE ARMA DE FUEGO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMAISMO TORAXICO POR PROYECITL DE ARMA DE FUEGO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCCK HIPOVOLEMICO POR HEMORRAGIA TORAXICA MASIVA[] | B:LACERACION MULIPLE DE ORGANOS VIALES[] | C:TRAUMAISMO TORAXICO POR PROYECITL DE ARMA DE FUEGO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "COMPRESION CERVICAL EXTRINSECA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:ASFIXIA MECANICA[] | B:COMPRESION CERVICAL EXTRINSECA[] | C:EXTRANGULACION POR LAZO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "EXTRANGULACION POR LAZO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:ASFIXIA MECANICA[] | B:COMPRESION CERVICAL EXTRINSECA[] | C:EXTRANGULACION POR LAZO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "ATRICCION CRANEO FACIAL",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:ATRICCION CRANEO FACIAL[] | B:POLITRAUMATIZADO[] | C:SUCESO DE TRANSITO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "HEMORRAGIA INTERNA DE ORIGEN TRAUMATICO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:HEMORRAGIA INTERNA DE ORIGEN TRAUMATICO[] | B:TRAUMA TORACO ABDOMINAL CON LACERACIONES MULTIPLES VISCERALES[] | C:LESIONES POR SUCESO DE TRANSITO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMA TORACO ABDOMINAL CON LACERACIONES MULTIPLES VISCERALES",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:HEMORRAGIA INTERNA DE ORIGEN TRAUMATICO[] | B:TRAUMA TORACO ABDOMINAL CON LACERACIONES MULTIPLES VISCERALES[] | C:LESIONES POR SUCESO DE TRANSITO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "LESIONES POR SUCESO DE TRANSITO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:HEMORRAGIA INTERNA DE ORIGEN TRAUMATICO[] | B:TRAUMA TORACO ABDOMINAL CON LACERACIONES MULTIPLES VISCERALES[] | C:LESIONES POR SUCESO DE TRANSITO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMA TORACICO CON LESION VASCULAR",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:HEMORRAGIA INTERNA AGUDA[] | B:TRAUMA TORACICO CON LESION VASCULAR[] | C:LESIONES POR SUCESO DE TRANSITO EN CALIDAD DE CONDUCTOR DE MOTO LINEAL[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "LESIONES POR SUCESO DE TRANSITO EN CALIDAD DE CONDUCTOR DE MOTO LINEAL",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:HEMORRAGIA INTERNA AGUDA[] | B:TRAUMA TORACICO CON LESION VASCULAR[] | C:LESIONES POR SUCESO DE TRANSITO EN CALIDAD DE CONDUCTOR DE MOTO LINEAL[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TUMOR EN HIGADO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:HEMOPERITONEO[] | B:TUMOR EN HIGADO[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "LACERACION PULMONAR CARDIACA Y HEPATICA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCK HIPOVOLEMICO[] | B:LACERACION PULMONAR CARDIACA Y HEPATICA[] | C:HERIDAS POR PROYECTILES DISPARADOS POR ARMA DE FUEGO EN TORAX ABDOMEN PELVIS Y MIEMBROS SUPERIORES[] | D:[]"
+    ]
+  },
+  {
+    "norm_text": "HERIDAS POR PROYECTILES DISPARADOS POR ARMA DE FUEGO EN TORAX ABDOMEN PELVIS Y MIEMBROS SUPERIORES",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCK HIPOVOLEMICO[] | B:LACERACION PULMONAR CARDIACA Y HEPATICA[] | C:HERIDAS POR PROYECTILES DISPARADOS POR ARMA DE FUEGO EN TORAX ABDOMEN PELVIS Y MIEMBROS SUPERIORES[] | D:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMOS CORPORALES MULTIPLES ABIERTOS POR PROYECTIL DE ARMA DE FUEGO DISPARADO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:TRAUMATISMOS CORPORALES MULTIPLES ABIERTOS POR PROYECTIL DE ARMA DE FUEGO DISPARADO[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "FRACTURA COSTAL CERRADO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:POLITRAUMATISMO GRAVE[] | B:FRACTURA COSTAL CERRADO[] | C:TRAUMATISMO CRANEOENCEFALICO GRAVE CON EXPOSISCION DE MASA ENCEFALICA[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMO CRANEOENCEFALICO GRAVE CON EXPOSISCION DE MASA ENCEFALICA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:POLITRAUMATISMO GRAVE[] | B:FRACTURA COSTAL CERRADO[] | C:TRAUMATISMO CRANEOENCEFALICO GRAVE CON EXPOSISCION DE MASA ENCEFALICA[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMO DE BOVEDA CRANEANA POR PROYECTIL DE ARMA DE FUEGO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:LACERACION CEREBRAL DIFUSA[] | B:TRAUMATISMO DE BOVEDA CRANEANA POR PROYECTIL DE ARMA DE FUEGO[] | C:TRAUMATISMO DE BASE DE CRANEO POR PROYECTIL DE ARMA DE FUEGO[] | D:TRAUMATISM"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMO DE BASE DE CRANEO POR PROYECTIL DE ARMA DE FUEGO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:LACERACION CEREBRAL DIFUSA[] | B:TRAUMATISMO DE BOVEDA CRANEANA POR PROYECTIL DE ARMA DE FUEGO[] | C:TRAUMATISMO DE BASE DE CRANEO POR PROYECTIL DE ARMA DE FUEGO[] | D:TRAUMATISM"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMO ENCEFALO CRANEANO SEVERO POR PORYECTIL DE ARMA DE FUEGO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:LACERACION CEREBRAL DIFUSA[] | B:TRAUMATISMO DE BOVEDA CRANEANA POR PROYECTIL DE ARMA DE FUEGO[] | C:TRAUMATISMO DE BASE DE CRANEO POR PROYECTIL DE ARMA DE FUEGO[] | D:TRAUMATISM"
+    ]
+  },
+  {
+    "norm_text": "ESTALLAMIENTO HEPATICO- HEMORRAGIA INTRACRANEAL BILATERAL",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCK HIPOVOLEMICO[] | B:ESTALLAMIENTO HEPATICO- HEMORRAGIA INTRACRANEAL BILATERAL[] | C:POLITRAUMATISMO SEVERO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "HERIDAS CONTUSO PERFORANTES POR PAF",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:HIPOVOLEMIA[] | B:TRAUMA ABDOMINAL ABIERTO[] | C:HERIDAS CONTUSO PERFORANTES POR PAF[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "HERIDA PENETRANTE POR PAF EN CABEZA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:HERIDA PENETRANTE POR PAF EN CABEZA[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "CARDIOMIOPATIA HIPERTENSIVA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:INSUFICIENCIA RESPIRATORIA AGUDA[] | B:SEPSIS DE FOCO RESPIRATORIO[] | C:NEUMONIA GRAVE[] | D:CARDIOMIOPATIA HIPERTENSIVA[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "SELECCIONE OTROS ESTADOS PATOLOGICOS SIGNIFICATIVOS QUE CONTRIBUYERON A LA MUERTE PERO NO RELACIONAD",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:INSUFICIENCIA RESPIRATORIA AGUDA[J960] | B:ACCIDENTE CEREBROVASCULAR[I639] | C:[] | D:[] | E:[] | F:SELECCIONE OTROS ESTADOS PATOLOGICOS SIGNIFICATIVOS QUE CONTRIBUYERON A LA MUE"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMO VERTEBROMEDULAR CERVICAL",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:TRAUMATISMO VERTEBROMEDULAR CERVICAL[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRASTORNO CARDIORESPIRATORIO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:ASFIXIA[] | B:TRASTORNO CARDIORESPIRATORIO[] | C:EN ESTUDIO ANATOMOPATOLOGICO Y QUIMICOTOXICOLOGICO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "EN ESTUDIO ANATOMOPATOLOGICO Y QUIMICOTOXICOLOGICO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:ASFIXIA[] | B:TRASTORNO CARDIORESPIRATORIO[] | C:EN ESTUDIO ANATOMOPATOLOGICO Y QUIMICOTOXICOLOGICO[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "LACERACION DE PULMON IZQUIERDO DE BAZO Y RINON IZQUIERDO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCK HIPOVOLEMICO[] | B:LACERACION DE PULMON IZQUIERDO DE BAZO Y RINON IZQUIERDO[] | C:TRAUMATISMO TORACO ABDOMINAL[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "POSTRADA POR FRACTURA DE CADERA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:MUERTE CARDIACA[] | B:SECUELA DE ACCIDENTE CEREBRO VASCULAR[] | C:ATEROSCLEROSIS[] | D:HIPERTENSION ARTERIAL[] | E:POSTRADA POR FRACTURA DE CADERA[] | F:INVIDENTE[]"
+    ]
+  },
+  {
+    "norm_text": "INVIDENTE",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:MUERTE CARDIACA[] | B:SECUELA DE ACCIDENTE CEREBRO VASCULAR[] | C:ATEROSCLEROSIS[] | D:HIPERTENSION ARTERIAL[] | E:POSTRADA POR FRACTURA DE CADERA[] | F:INVIDENTE[]"
+    ]
+  },
+  {
+    "norm_text": "LACERACION Y EDEMA ENCEFALICO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:LACERACION Y EDEMA ENCEFALICO[] | B:TRAUMATISMO CRANEOENCEFALICO SEVERO[] | C:TRAUMATISMOS CORPORALES MULTIPLES[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "INSUFIIENCIA RESPIRATORIA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:INSUFIIENCIA RESPIRATORIA[] | B:FIBROSIS PULMONAR[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "SINDROME EDEMATOSO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SINDROME EDEMATOSO[] | B:FIBRILACION Y ALETEO AURICULAR[] | C:INFARTO CEREBRAL[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "FIBRILACION Y ALETEO AURICULAR",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SINDROME EDEMATOSO[] | B:FIBRILACION Y ALETEO AURICULAR[] | C:INFARTO CEREBRAL[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "SHOCK HEMORRAGICO TRAUMATICO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCK HEMORRAGICO TRAUMATICO[] | B:HEMORRAGIA MASIVA[] | C:TRAUMATISMOS MULTIPLES[] | D:GOLPE POR CAIDA Y DERRUMBE[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "GOLPE POR CAIDA Y DERRUMBE",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCK HEMORRAGICO TRAUMATICO[] | B:HEMORRAGIA MASIVA[] | C:TRAUMATISMOS MULTIPLES[] | D:GOLPE POR CAIDA Y DERRUMBE[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMO TORAXICO CERRADO POR SUCESO DE TRANSITO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:TRAUMATISMO TORAXICO CERRADO POR SUCESO DE TRANSITO[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "LACERACION DEL CORAZON",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCK HIPOVOLEMICO[] | B:LACERACION DEL CORAZON[] | C:TRAUMA TORAXICO ABIERTO POR PAF[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMA TORAXICO ABIERTO POR PAF",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCK HIPOVOLEMICO[] | B:LACERACION DEL CORAZON[] | C:TRAUMA TORAXICO ABIERTO POR PAF[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "MACROSCOPICAMENTE IMPRECISABLE POR EL MODERADO ESTADO DE DESCOMPOSICION ORGANICA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:MACROSCOPICAMENTE IMPRECISABLE POR EL MODERADO ESTADO DE DESCOMPOSICION ORGANICA[] | B:[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "INSUFICIENCIA CARDICA CONGESTIVA PROBABLE",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:PARO CARDIORESPIRATORIO[] | B:INSUFICIENCIA RESPIRATORIA SEVERA[] | C:NEUMONIA SEVERA PROBABLE[] | D:INSUFICIENCIA CARDICA CONGESTIVA PROBABLE[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "EDEMA Y HEMORAGIA PULMONAR",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:EDEMA Y HEMORAGIA PULMONAR[] | B:ENCEFALOPATIA AGUDA[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "TRAUMATISMOS MULTIPLES POR PROYECTILES DISPARADOS POR ARMA DE GUEGO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCK HEMORRAGICO[] | B:TRAUMATISMOS MULTIPLES POR PROYECTILES DISPARADOS POR ARMA DE GUEGO[] | C:HERIDAS PERFORO-CONTUSAS EN TORAX-ABDOMEN TRES DOS PERFORANTES UNA PENETRANTE MI"
+    ]
+  },
+  {
+    "norm_text": "HERIDAS PERFORO-CONTUSAS EN TORAX-ABDOMEN TRES DOS PERFORANTES UNA PENETRANTE MIEMBRO INFERIOR DEREC",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SHOCK HEMORRAGICO[] | B:TRAUMATISMOS MULTIPLES POR PROYECTILES DISPARADOS POR ARMA DE GUEGO[] | C:HERIDAS PERFORO-CONTUSAS EN TORAX-ABDOMEN TRES DOS PERFORANTES UNA PENETRANTE MI"
+    ]
+  },
+  {
+    "norm_text": "EDEMA Y HEMORRAGIA PULMONAR-ISQUEMIA AGUDA DE MIOCARDIO",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:EDEMA Y HEMORRAGIA PULMONAR-ISQUEMIA AGUDA DE MIOCARDIO[] | B:ELECTROCUCION[] | C:[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "CANCER DE ESTOMAGO EC IV",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SEPSIS PUNTO DE PARTIDA ABDOMINAL[] | B:INSUFICIENCIA RESPIRATORIA[] | C:CANCER DE ESTOMAGO EC IV[] | D:[] | E:[] | F:[]"
+    ]
+  },
+  {
+    "norm_text": "DESNUTRCION CALORICO PROTEICA SEVERA",
+    "count_dec26": 1,
+    "sample_chains": [
+      "A:SEPSIS PUNTO DE PARTIDA ABDOMINAL[] | B:CANCER DE COLON EC IV[] | C:DESNUTRCION CALORICO PROTEICA SEVERA[] | D:[] | E:[] | F:[]"
+    ]
+  }
+]

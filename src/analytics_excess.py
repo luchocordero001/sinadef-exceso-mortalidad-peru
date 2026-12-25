@@ -1,0 +1,592 @@
+"""Excess Mortality, Short-Horizon Forecasting & Anomaly Detection Engine (SINADEF + PCM Typology).
+
+Includes:
+  - 26 Regiones (splitting LIMA METROPOLITANA [1501xx] vs. LIMA PROVINCIAS [1502-1510])
+  - 9 Urbanidad / Tipologías PCM (RVM 001-2025-PCM/DVGT: A0..B3)
+  - 4 DIRIS de Lima Metropolitana + 43 Distritos de Lima Metropolitana
+  - 5 Grupos de edad (00-14, 15-44, 45-59, 60-79, 80+)
+  - Lugar de fallecimiento breakdown: ALL | EESS | DOMICILIO
+  - Full interactive cross-tab: Región (26) × Grupo de edad (5) & DIRIS (4) × Grupo de edad (5)
+
+Methodology:
+  - Quasi-Poisson Serfling/Farrington GLM with k=3 Fourier seasonal harmonics
+  - Pearson chi2/df overdispersion guard (>=1.0, <=25.0)
+  - Primary baseline: 2024-2025 (excludes 2020-2022 COVID shock & 2023 DNIe digital drop)
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import math
+import time
+from pathlib import Path
+
+import duckdb
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+
+ROOT = Path(__file__).resolve().parents[1]
+PROC = ROOT / "data" / "processed"
+WEB_DATA = ROOT / "web" / "data"
+
+# Official MINSA DIRIS mapping for all 43 districts of Lima Metropolitana (150101..150143)
+DIRIS_LIMA_MAP = {
+    # DIRIS Lima Norte (9)
+    "150102": "DIRIS Lima Norte", "150106": "DIRIS Lima Norte", "150110": "DIRIS Lima Norte",
+    "150112": "DIRIS Lima Norte", "150117": "DIRIS Lima Norte", "150125": "DIRIS Lima Norte",
+    "150128": "DIRIS Lima Norte", "150135": "DIRIS Lima Norte", "150139": "DIRIS Lima Norte",
+    # DIRIS Lima Centro (14)
+    "150101": "DIRIS Lima Centro", "150105": "DIRIS Lima Centro", "150113": "DIRIS Lima Centro",
+    "150115": "DIRIS Lima Centro", "150116": "DIRIS Lima Centro", "150120": "DIRIS Lima Centro",
+    "150121": "DIRIS Lima Centro", "150122": "DIRIS Lima Centro", "150130": "DIRIS Lima Centro",
+    "150131": "DIRIS Lima Centro", "150132": "DIRIS Lima Centro", "150134": "DIRIS Lima Centro",
+    "150136": "DIRIS Lima Centro", "150141": "DIRIS Lima Centro",
+    # DIRIS Lima Este (7)
+    "150103": "DIRIS Lima Este", "150107": "DIRIS Lima Este", "150109": "DIRIS Lima Este",
+    "150111": "DIRIS Lima Este", "150114": "DIRIS Lima Este", "150118": "DIRIS Lima Este",
+    "150137": "DIRIS Lima Este",
+    # DIRIS Lima Sur (13)
+    "150104": "DIRIS Lima Sur", "150108": "DIRIS Lima Sur", "150119": "DIRIS Lima Sur",
+    "150123": "DIRIS Lima Sur", "150124": "DIRIS Lima Sur", "150126": "DIRIS Lima Sur",
+    "150127": "DIRIS Lima Sur", "150129": "DIRIS Lima Sur", "150133": "DIRIS Lima Sur",
+    "150138": "DIRIS Lima Sur", "150140": "DIRIS Lima Sur", "150142": "DIRIS Lima Sur",
+    "150143": "DIRIS Lima Sur",
+}
+
+AGE_ORDER = ["0-5", "6-20", "21-59", "60-79", "80+"]
+LUGAR_KEYS = ["ALL", "EESS", "DOM"]
+
+FLAG_TO_CODE = {
+    "NORMAL": 0,
+    "ALERTA_95": 1,
+    "ANOMALIA_99": 2,
+    "FORECAST": 3,
+    "REZAGO": 4,
+    "CAIDA_ANOMALA": 5,
+}
+
+
+def build_design_matrix(iso_week: np.ndarray) -> np.ndarray:
+    """Intercept + 3 Fourier seasonal harmonics (period = 52.1775)."""
+    period = 52.1775
+    cols = [np.ones_like(iso_week, dtype=float)]
+    for k in (1, 2, 3):
+        ang = 2.0 * math.pi * k * iso_week.astype(float) / period
+        cols.append(np.sin(ang))
+        cols.append(np.cos(ang))
+    return np.column_stack(cols)
+
+
+def fit_serfling_fast(
+    cal_df: pd.DataFrame,
+    obs_values: np.ndarray,
+    train_years: list[int],
+    X_full: np.ndarray,
+    full_cal: pd.DataFrame,
+    start_year: int = 2024,
+) -> tuple[dict, list]:
+    """Fast vectorized Serfling Quasi-Poisson GLM scoring for a single series."""
+    n_obs = len(cal_df)
+    n_full = len(full_cal)
+
+    train_mask = cal_df["iso_year"].isin(train_years).values
+    y_train = obs_values[train_mask].astype(float)
+    X_train = X_full[:n_obs][train_mask]
+
+    ok = False
+    if y_train.sum() >= 30 and (y_train > 0).sum() >= 30:
+        try:
+            res = sm.GLM(y_train, X_train, family=sm.families.Poisson()).fit(maxiter=40)
+            df_resid = max(1, len(y_train) - X_train.shape[1])
+            phi = min(25.0, max(1.0, float(res.pearson_chi2 / df_resid)))
+            params = res.params
+            cov_b = res.cov_params() * phi
+            if np.all(np.isfinite(params)):
+                eta = np.clip(X_full @ params, -8.0, 14.0)
+                mu = np.exp(eta)
+                var_eta = np.maximum(0.0, np.einsum("ij,jk,ik->i", X_full, cov_b, X_full))
+                sd_y = np.sqrt(np.maximum(1.0, phi * mu + (mu ** 2) * var_eta))
+                ok = True
+        except Exception:
+            ok = False
+
+    if not ok:
+        g_mean = max(0.5, float(y_train.mean()) if len(y_train) else 0.5)
+        mu = np.full(n_full, g_mean, dtype=float)
+        phi = 1.5
+        sd_y = np.sqrt(np.maximum(1.0, phi * mu))
+
+    obs_full = np.full(n_full, np.nan, dtype=float)
+    obs_full[:n_obs] = obs_values
+    pi95_lo = np.maximum(0.0, mu - 1.96 * sd_y)
+    pi95_hi = mu + 1.96 * sd_y
+    excess = obs_full - mu
+    z_score = excess / np.maximum(1.0, sd_y)
+
+    # Summary over last 12 complete weeks & 2026 YTD
+    def agg_slice(idx_mask: np.ndarray) -> dict:
+        o = float(np.nansum(obs_full[idx_mask]))
+        e = float(np.sum(mu[idx_mask]))
+        exc = o - e
+        ps = 100.0 * exc / max(1.0, e)
+        sd_sum = math.sqrt(float(np.sum(sd_y[idx_mask] ** 2))) if idx_mask.any() else 1.0
+        z_win = exc / max(1.0, sd_sum)
+        zs = z_score[idx_mask]
+        return {
+            "weeks": int(idx_mask.sum()),
+            "observed": int(round(o)),
+            "expected": int(round(e)),
+            "excess": int(round(exc)),
+            "p_score_pct": round(ps, 1),
+            "z_window": round(z_win, 2),
+            "n_alert95": int(np.sum((zs >= 1.96) & (zs < 2.58))),
+            "n_anom99": int(np.sum(zs >= 2.58)),
+            "max_z": round(float(np.nanmax(zs)), 2) if idx_mask.any() else 0.0,
+        }
+
+    is_obs = np.arange(n_full) < n_obs
+    recent_mask = np.zeros(n_full, dtype=bool)
+    recent_mask[max(0, n_obs - 12) : n_obs] = True
+    ytd_mask = is_obs & (full_cal["iso_year"].values == 2026)
+    fc_mask = ~is_obs
+
+    summary = {
+        "recent_12w": agg_slice(recent_mask),
+        "ytd_2026": agg_slice(ytd_mask),
+        "forecast_12w": {
+            "expected_total": int(round(float(np.sum(mu[fc_mask])))),
+            "pi95_lo_total": int(round(float(np.sum(pi95_lo[fc_mask])))),
+            "pi95_hi_total": int(round(float(np.sum(pi95_hi[fc_mask])))),
+            "from": full_cal.loc[fc_mask, "week_str"].iloc[0],
+            "to": full_cal.loc[fc_mask, "week_str"].iloc[-1],
+        },
+        "phi": round(float(phi), 2),
+    }
+
+    # Compact array representation for JSON speed:
+    # [obs_or_null, exp, lo95, hi95, z_or_null, flag_code] starting from start_year
+    keep = full_cal["iso_year"].values >= start_year
+    lag_start = n_obs - 2
+    rows = []
+    for i in np.where(keep)[0]:
+        fc = i >= n_obs
+        lag = (not fc) and (i >= lag_start)
+        if fc:
+            fl = 3
+        elif lag and z_score[i] < -1.5:
+            fl = 4
+        elif z_score[i] >= 2.58:
+            fl = 2
+        elif z_score[i] >= 1.96:
+            fl = 1
+        elif z_score[i] <= -2.58:
+            fl = 5
+        else:
+            fl = 0
+        rows.append(
+            [
+                None if fc else int(round(obs_full[i])),
+                round(float(mu[i]), 1),
+                round(float(pi95_lo[i]), 1),
+                round(float(pi95_hi[i]), 1),
+                None if fc else round(float(z_score[i]), 2),
+                fl,
+            ]
+        )
+    return summary, rows
+
+
+def main() -> None:
+    t0 = time.time()
+    db_path = PROC / "sinadef.duckdb"
+    con = duckdb.connect(str(db_path), read_only=True)
+
+    max_f = con.execute("SELECT MAX(fecha_defuncion) FROM sinadef_consolidado").fetchone()[0]
+    snap_d = con.execute("SELECT MAX(last_seen_date) FROM sinadef_consolidado").fetchone()[0]
+    days_since_sun = (max_f.weekday() + 1) % 7
+    last_complete_sun = max_f - dt.timedelta(days=days_since_sun)
+    print(f"[analytics] max_fecha={max_f}, last_complete_sunday={last_complete_sun}")
+
+    # Load DIRIS mapping table via pure SQL VALUES (avoids DuckDB 2.0 read-only register lock)
+    vals_sql = ", ".join(f"('{u}', '{d}')" for u, d in DIRIS_LIMA_MAP.items())
+    con.execute(
+        f"""
+        CREATE TEMP VIEW v_base AS
+        WITH tmp_diris_map(ubigeo_inei, diris_lima) AS (VALUES {vals_sql})
+        SELECT
+          date_trunc('week', c.fecha_defuncion)::DATE AS week_start,
+          CAST(isoyear(c.fecha_defuncion) AS INTEGER) AS iso_year,
+          CAST(weekofyear(c.fecha_defuncion) AS INTEGER) AS iso_week,
+          CASE
+            WHEN c.ubigeo_inei LIKE '1501%' THEN 'LIMA METROPOLITANA'
+            WHEN c.ubigeo_inei LIKE '15%'   THEN 'LIMA PROVINCIAS'
+            ELSE c.departamento_inei
+          END AS region_26,
+          c.ubigeo_inei,
+          c.distrito_inei,
+          d.diris_lima,
+          c.tipologia_pcm,
+          c.categoria_pcm,
+          c.tipologia_desc,
+          c.tipologia_orden,
+          CASE
+            WHEN c.edad_anios IS NULL OR c.edad_anios < 0 OR c.edad_anios > 120 THEN 'SIN_REGISTRO'
+            WHEN c.edad_anios < 6 THEN '0-5'
+            WHEN c.edad_anios < 21 THEN '6-20'
+            WHEN c.edad_anios < 60 THEN '21-59'
+            WHEN c.edad_anios < 80 THEN '60-79'
+            ELSE '80+'
+          END AS grupo_edad,
+          CASE
+            WHEN UPPER(COALESCE(c.tipo_lugar, '')) = 'EESS' THEN 'EESS'
+            WHEN UPPER(COALESCE(c.tipo_lugar, '')) = 'DOMICILIO' THEN 'DOM'
+            ELSE 'OTRO'
+          END AS lugar_grp,
+          c.ubigeo_match_method,
+          c.muerte_violenta,
+          c.causa_a_cie10,
+          c.fecha_defuncion,
+          c.anio
+        FROM sinadef_consolidado c
+        LEFT JOIN tmp_diris_map d ON c.ubigeo_inei = d.ubigeo_inei
+        WHERE c.fecha_defuncion BETWEEN DATE '2017-01-02' AND DATE '{last_complete_sun}'
+          AND c.ubigeo_match_method <> 'FOREIGN'
+        """
+    )
+
+    # Master weekly calendar + 12 forecast weeks
+    cal_df = con.execute(
+        "SELECT DISTINCT week_start, iso_year, iso_week FROM v_base ORDER BY 1"
+    ).fetchdf()
+    cal_df["week_start"] = pd.to_datetime(cal_df["week_start"])
+    cal_df["week_str"] = cal_df["week_start"].dt.strftime("%Y-%m-%d")
+
+    last_ws = cal_df["week_start"].max()
+    fut_rows = []
+    for h in range(1, 13):
+        ws = last_ws + pd.Timedelta(days=7 * h)
+        ic = ws.isocalendar()
+        fut_rows.append(
+            {
+                "week_start": ws,
+                "iso_year": int(ic.year),
+                "iso_week": int(ic.week),
+                "week_str": ws.strftime("%Y-%m-%d"),
+            }
+        )
+    full_cal = pd.concat([cal_df, pd.DataFrame(fut_rows)], ignore_index=True)
+    X_full = build_design_matrix(full_cal["iso_week"].values)
+    w_index = {w: i for i, w in enumerate(cal_df["week_str"])}
+    n_obs = len(cal_df)
+
+    def cal_axis(start_year: int) -> list[list]:
+        sub = full_cal[full_cal["iso_year"] >= start_year]
+        return [
+            [r["week_str"], int(r["iso_year"]), int(r["iso_week"]), bool(idx >= n_obs), bool(n_obs - 2 <= idx < n_obs)]
+            for idx, r in sub.iterrows()
+        ]
+
+    def vec_from_df(sub_df: pd.DataFrame) -> np.ndarray:
+        arr = np.zeros(n_obs, dtype=float)
+        if len(sub_df):
+            for ws, cnt in zip(sub_df["week_str"], sub_df["n"]):
+                idx = w_index.get(ws)
+                if idx is not None:
+                    arr[idx] = float(cnt)
+        return arr
+
+    # Helper to fit ALL / EESS / DOM for any grouping query
+    def fit_grouped_with_lugar(sql: str, key_col: str, start_year: int = 2024) -> dict[str, dict]:
+        df = con.execute(sql).fetchdf()
+        df["week_str"] = pd.to_datetime(df["week_start"]).dt.strftime("%Y-%m-%d")
+        out = {}
+        for key, grp in df.groupby(key_col, sort=False):
+            by_l = {}
+            # ALL
+            all_g = grp.groupby("week_str", as_index=False)["n"].sum()
+            by_l["ALL"] = fit_serfling_fast(cal_df, vec_from_df(all_g), [2024, 2025], X_full, full_cal, start_year)
+            # EESS & DOM
+            for lk in ("EESS", "DOM"):
+                sub = grp[grp["lugar_grp"] == lk]
+                by_l[lk] = fit_serfling_fast(cal_df, vec_from_df(sub), [2024, 2025], X_full, full_cal, start_year)
+            out[str(key)] = {
+                "summary": {lk: by_l[lk][0] for lk in LUGAR_KEYS},
+                "series": {lk: by_l[lk][1] for lk in LUGAR_KEYS},
+            }
+        return out
+
+    # 1. National (2019-2027, both postcovid & precovid, plus EESS/DOM)
+    nat_df = con.execute(
+        "SELECT week_start, lugar_grp, COUNT(*) AS n FROM v_base GROUP BY 1, 2"
+    ).fetchdf()
+    nat_df["week_str"] = pd.to_datetime(nat_df["week_start"]).dt.strftime("%Y-%m-%d")
+    nat_all_vec = vec_from_df(nat_df.groupby("week_str", as_index=False)["n"].sum())
+    nat_eess_vec = vec_from_df(nat_df[nat_df["lugar_grp"] == "EESS"])
+    nat_dom_vec = vec_from_df(nat_df[nat_df["lugar_grp"] == "DOM"])
+
+    nat_post_all = fit_serfling_fast(cal_df, nat_all_vec, [2024, 2025], X_full, full_cal, start_year=2019)
+    nat_pre_all = fit_serfling_fast(cal_df, nat_all_vec, [2018, 2019], X_full, full_cal, start_year=2019)
+    nat_post_eess = fit_serfling_fast(cal_df, nat_eess_vec, [2024, 2025], X_full, full_cal, start_year=2019)
+    nat_post_dom = fit_serfling_fast(cal_df, nat_dom_vec, [2024, 2025], X_full, full_cal, start_year=2019)
+
+    # 2. 26 Regiones (LIMA METROPOLITANA + LIMA PROVINCIAS + 24 regiones) with ALL/EESS/DOM
+    reg_map = fit_grouped_with_lugar(
+        """
+        SELECT region_26, week_start, lugar_grp, COUNT(*) AS n
+        FROM v_base
+        WHERE ubigeo_match_method IN ('EXACT_RENIEC', 'NAME_FALLBACK') AND region_26 IS NOT NULL
+        GROUP BY 1, 2, 3
+        """,
+        "region_26",
+        start_year=2024,
+    )
+    by_region = [{"region": k, **v} for k, v in reg_map.items()]
+    by_region.sort(key=lambda x: x["summary"]["ALL"]["recent_12w"]["z_window"], reverse=True)
+
+    # 3. 9 Tipologías PCM (Urbanidad) with ALL/EESS/DOM
+    pcm_meta = con.execute(
+        """
+        SELECT tipologia_pcm, ANY_VALUE(categoria_pcm), ANY_VALUE(tipologia_desc), ANY_VALUE(tipologia_orden)
+        FROM v_base WHERE tipologia_pcm <> 'SIN_CLASIFICAR' GROUP BY 1
+        """
+    ).fetchall()
+    pcm_meta_map = {r[0]: {"categoria": r[1], "desc": r[2], "orden": int(r[3])} for r in pcm_meta}
+    pcm_map = fit_grouped_with_lugar(
+        """
+        SELECT tipologia_pcm, week_start, lugar_grp, COUNT(*) AS n
+        FROM v_base WHERE tipologia_pcm <> 'SIN_CLASIFICAR'
+        GROUP BY 1, 2, 3
+        """,
+        "tipologia_pcm",
+        start_year=2024,
+    )
+    by_pcm = [{"tipologia": k, **pcm_meta_map[k], **v} for k, v in pcm_map.items() if k in pcm_meta_map]
+    by_pcm.sort(key=lambda x: x["orden"])
+
+    # 4. 4 DIRIS de Lima Metropolitana with ALL/EESS/DOM
+    diris_map = fit_grouped_with_lugar(
+        """
+        SELECT diris_lima, week_start, lugar_grp, COUNT(*) AS n
+        FROM v_base WHERE diris_lima IS NOT NULL
+        GROUP BY 1, 2, 3
+        """,
+        "diris_lima",
+        start_year=2024,
+    )
+    by_diris = [{"diris": k, **v} for k, v in diris_map.items()]
+    by_diris.sort(key=lambda x: x["summary"]["ALL"]["recent_12w"]["z_window"], reverse=True)
+
+    # 5. 43 Distritos de Lima Metropolitana with ALL/EESS/DOM
+    lima_dist_meta = con.execute(
+        """
+        SELECT ubigeo_inei, ANY_VALUE(distrito_inei), ANY_VALUE(diris_lima)
+        FROM v_base WHERE ubigeo_inei LIKE '1501%' GROUP BY 1
+        """
+    ).fetchall()
+    ld_meta_map = {r[0]: {"distrito": r[1], "diris": r[2]} for r in lima_dist_meta}
+    ld_map = fit_grouped_with_lugar(
+        """
+        SELECT ubigeo_inei, week_start, lugar_grp, COUNT(*) AS n
+        FROM v_base WHERE ubigeo_inei LIKE '1501%'
+        GROUP BY 1, 2, 3
+        """,
+        "ubigeo_inei",
+        start_year=2024,
+    )
+    by_lima_district = [{"ubigeo": k, **ld_meta_map[k], **v} for k, v in ld_map.items() if k in ld_meta_map]
+    by_lima_district.sort(key=lambda x: x["summary"]["ALL"]["recent_12w"]["z_window"], reverse=True)
+
+    # 6. 5 Grupos de edad (Nacional) with ALL/EESS/DOM
+    age_map = fit_grouped_with_lugar(
+        """
+        SELECT grupo_edad, week_start, lugar_grp, COUNT(*) AS n
+        FROM v_base WHERE grupo_edad <> 'SIN_REGISTRO'
+        GROUP BY 1, 2, 3
+        """,
+        "grupo_edad",
+        start_year=2024,
+    )
+    by_age = [{"grupo_edad": g, **age_map[g]} for g in AGE_ORDER if g in age_map]
+
+    # 7. CROSS-TAB: Región (26) × Grupo de edad (5) — full weekly series + 12w matrix!
+    ra_df = con.execute(
+        """
+        SELECT region_26, grupo_edad, week_start, COUNT(*) AS n
+        FROM v_base
+        WHERE ubigeo_match_method IN ('EXACT_RENIEC', 'NAME_FALLBACK')
+          AND region_26 IS NOT NULL AND grupo_edad <> 'SIN_REGISTRO'
+        GROUP BY 1, 2, 3
+        """
+    ).fetchdf()
+    ra_df["week_str"] = pd.to_datetime(ra_df["week_start"]).dt.strftime("%Y-%m-%d")
+
+    region_age_matrix = []
+    region_age_series = {}
+    for reg_obj in by_region:
+        reg = reg_obj["region"]
+        row_cells = {}
+        r_sub = ra_df[ra_df["region_26"] == reg]
+        for g in AGE_ORDER:
+            g_sub = r_sub[r_sub["grupo_edad"] == g]
+            summ, ser = fit_serfling_fast(cal_df, vec_from_df(g_sub), [2024, 2025], X_full, full_cal, start_year=2024)
+            row_cells[g] = summ["recent_12w"]
+            region_age_series[f"{reg}||{g}"] = {"summary": summ, "series": ser}
+        region_age_matrix.append(
+            {
+                "region": reg,
+                "all_12w": reg_obj["summary"]["ALL"]["recent_12w"],
+                "eess_12w": reg_obj["summary"]["EESS"]["recent_12w"],
+                "dom_12w": reg_obj["summary"]["DOM"]["recent_12w"],
+                "by_age": row_cells,
+            }
+        )
+
+    # 8. CROSS-TAB: DIRIS Lima (4) × Grupo de edad (5)
+    da_df = con.execute(
+        """
+        SELECT diris_lima, grupo_edad, week_start, COUNT(*) AS n
+        FROM v_base
+        WHERE diris_lima IS NOT NULL AND grupo_edad <> 'SIN_REGISTRO'
+        GROUP BY 1, 2, 3
+        """
+    ).fetchdf()
+    da_df["week_str"] = pd.to_datetime(da_df["week_start"]).dt.strftime("%Y-%m-%d")
+    diris_age_series = {}
+    for d_obj in by_diris:
+        dk = d_obj["diris"]
+        d_sub = da_df[da_df["diris_lima"] == dk]
+        for g in AGE_ORDER:
+            g_sub = d_sub[d_sub["grupo_edad"] == g]
+            summ, ser = fit_serfling_fast(cal_df, vec_from_df(g_sub), [2024, 2025], X_full, full_cal, start_year=2024)
+            diris_age_series[f"{dk}||{g}"] = {"summary": summ, "series": ser}
+
+    # 9. Top 30 anomalous districts nationwide (last 12 complete weeks vs same ISO weeks 2024-2025)
+    closed_end = last_complete_sun
+    closed_start = closed_end - dt.timedelta(days=83)
+    ic_weeks = sorted(
+        set(int((closed_start + dt.timedelta(days=7 * k)).isocalendar().week) for k in range(12))
+    )
+    weeks_sql = ",".join(str(w) for w in ic_weeks)
+
+    dist_anom_rows = con.execute(
+        f"""
+        WITH base AS (
+          SELECT
+            ubigeo_inei,
+            ANY_VALUE(region_26) AS reg,
+            ANY_VALUE(distrito_inei) AS dist,
+            ANY_VALUE(tipologia_pcm) AS tip,
+            SUM(CASE WHEN anio IN (2024, 2025) THEN 1 ELSE 0 END) / 2.0 AS exp_12w,
+            SUM(CASE WHEN fecha_defuncion BETWEEN DATE '{closed_start}' AND DATE '{closed_end}' THEN 1 ELSE 0 END) AS obs_12w,
+            SUM(CASE WHEN fecha_defuncion BETWEEN DATE '{closed_start}' AND DATE '{closed_end}' AND lugar_grp = 'DOM' THEN 1 ELSE 0 END) AS dom_12w
+          FROM v_base
+          WHERE ubigeo_inei IS NOT NULL
+            AND iso_week IN ({weeks_sql})
+            AND (anio IN (2024, 2025) OR fecha_defuncion BETWEEN DATE '{closed_start}' AND DATE '{closed_end}')
+          GROUP BY 1
+        )
+        SELECT
+          ubigeo_inei, reg, dist, tip,
+          obs_12w, ROUND(exp_12w, 1), ROUND(obs_12w - exp_12w, 1),
+          ROUND(100.0 * (obs_12w - exp_12w) / NULLIF(exp_12w, 0), 1) AS p_score,
+          ROUND((obs_12w - exp_12w) / SQRT(GREATEST(1.0, 1.5 * exp_12w)), 2) AS z_score,
+          ROUND(100.0 * dom_12w / NULLIF(obs_12w, 0), 1) AS pct_dom
+        FROM base
+        WHERE exp_12w >= 25 AND obs_12w >= 30
+        ORDER BY z_score DESC
+        LIMIT 30
+        """
+    ).fetchall()
+    top_districts = [
+        {
+            "ubigeo": r[0], "dep": r[1], "dist": r[2], "tipologia": r[3],
+            "obs": int(r[4]), "exp": float(r[5]), "excess": float(r[6]),
+            "p_score": float(r[7]), "z_score": float(r[8]), "pct_dom": float(r[9] or 0),
+        }
+        for r in dist_anom_rows
+    ]
+
+    # 10. Top CIE-10 chapters 2026 vs 2025 YTD
+    cie_rows = con.execute(
+        f"""
+        SELECT
+          substr(causa_a_cie10, 1, 1) AS letter,
+          SUM(CASE WHEN anio = 2025 AND fecha_defuncion <= DATE '{last_complete_sun - dt.timedelta(days=365)}' THEN 1 ELSE 0 END) AS n_2025_ytd,
+          SUM(CASE WHEN anio = 2026 AND fecha_defuncion <= DATE '{last_complete_sun}' THEN 1 ELSE 0 END) AS n_2026_ytd
+        FROM v_base
+        WHERE regexp_matches(COALESCE(causa_a_cie10, ''), '^[A-Z][0-9]{{2}}')
+          AND anio IN (2025, 2026)
+        GROUP BY 1 ORDER BY 3 DESC LIMIT 10
+        """
+    ).fetchall()
+    CIE_LABELS = {
+        "J": "Respiratorias (J00–J99)",
+        "I": "Circulatorias / cardiovasculares (I00–I99)",
+        "A": "Infecciosas y parasitarias (A00–A99)",
+        "C": "Neoplasias malignas (C00–C97)",
+        "K": "Sistema digestivo (K00–K93)",
+        "R": "Síntomas y signos mal definidos (R00–R99)",
+        "N": "Genitourinarias / renales (N00–N99)",
+        "E": "Endocrinas y metabólicas (E00–E90)",
+        "G": "Sistema nervioso (G00–G99)",
+        "S": "Traumatismos / externas (S00–S99)",
+        "B": "Infecciosas virales / otras (B00–B99)",
+    }
+    cie_compare = [
+        {
+            "letter": r[0], "label": CIE_LABELS.get(r[0], f"Capítulo {r[0]}"),
+            "n_2025": int(r[1]), "n_2026": int(r[2]),
+            "delta_pct": round(100.0 * (int(r[2]) - int(r[1])) / max(1, int(r[1])), 1),
+        }
+        for r in cie_rows
+    ]
+
+    payload = {
+        "meta": {
+            "snapshot_date": str(snap_d),
+            "max_fecha_raw": str(max_f),
+            "last_complete_sunday": str(last_complete_sun),
+            "anomaly_window": f"{closed_start} a {closed_end}",
+            "pcm_norma": "RVM N.° 001-2025-PCM/DVGT (1,891 distritos)",
+            "model": "Serfling/Farrington Quasi-Poisson GLM (3 armónicos Fourier, sobredispersión Pearson χ²/gl)",
+        },
+        "axes": {
+            "from_2019": cal_axis(2019),
+            "from_2024": cal_axis(2024),
+        },
+        "national": {
+            "postcovid_24_25": {
+                "summary": {"ALL": nat_post_all[0], "EESS": nat_post_eess[0], "DOM": nat_post_dom[0]},
+                "series": {"ALL": nat_post_all[1], "EESS": nat_post_eess[1], "DOM": nat_post_dom[1]},
+            },
+            "precovid_18_19": {
+                "summary": {"ALL": nat_pre_all[0]},
+                "series": {"ALL": nat_pre_all[1]},
+            },
+        },
+        "by_region": by_region,
+        "by_pcm": by_pcm,
+        "by_diris": by_diris,
+        "by_lima_district": by_lima_district,
+        "by_age": by_age,
+        "region_age_matrix": region_age_matrix,
+        "region_age_series": region_age_series,
+        "diris_age_series": diris_age_series,
+        "top_districts": top_districts,
+        "cie_compare": cie_compare,
+    }
+
+    WEB_DATA.mkdir(parents=True, exist_ok=True)
+    out_path = WEB_DATA / "sinadef_analytics.json"
+    out_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"[analytics] Wrote {out_path} ({out_path.stat().st_size:,} bytes) in {time.time()-t0:.1f}s")
+    print("[analytics] Top 6 regions (26):", [(r["region"], r["summary"]["ALL"]["recent_12w"]["p_score_pct"], r["summary"]["EESS"]["recent_12w"]["p_score_pct"], r["summary"]["DOM"]["recent_12w"]["p_score_pct"]) for r in by_region[:6]])
+    print("[analytics] Lima Provincias:", next((r["summary"]["ALL"]["recent_12w"] for r in by_region if r["region"] == "LIMA PROVINCIAS"), None))
+    print("[analytics] 4 DIRIS Lima:", [(d["diris"], d["summary"]["ALL"]["recent_12w"]["p_score_pct"], d["summary"]["ALL"]["recent_12w"]["z_window"]) for d in by_diris])
+    print("[analytics] Top 5 Lima Metro districts:", [(d["distrito"], d["diris"], d["summary"]["ALL"]["recent_12w"]["p_score_pct"], d["summary"]["ALL"]["recent_12w"]["z_window"]) for d in by_lima_district[:5]])
+    con.close()
+
+
+if __name__ == "__main__":
+    main()

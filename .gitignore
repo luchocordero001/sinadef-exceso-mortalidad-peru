@@ -1,0 +1,35 @@
+# Python & virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# NEVER commit credentials, keys, or secrets
+*.pem
+*.key
+.env
+.env.*
+*per-sis*.json
+*service-account*.json
+*credentials*.json
+*secret*
+
+# Local machine scheduler wrapper (contains local key path; use .example.ps1 in repo)
+src/run_daily_sinadef.ps1
+
+# Raw & heavy binary data (regenerated automatically from official open sources)
+data/raw/
+data/processed/
+data/curated/
+data/*.duckdb
+data/*.duckdb.wal
+data/ref/*.pdf
+data/ref/*.parquet
+logs/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

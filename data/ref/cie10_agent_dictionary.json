@@ -1,0 +1,2193 @@
+{
+  "SUCESO DE TRANSITO": {
+    "code": "V892",
+    "label_es": "Persona lesionada en accidente de tránsito, de vehículo de motor no especificado",
+    "conf": 0.9,
+    "is_garbage": false,
+    "who_note": "Accidente de tránsito sin especificar vehículo ni rol; causa externa OMS."
+  },
+  "CONGESTION MULTIVISCERAL": {
+    "code": "R688",
+    "label_es": "Otros síntomas y signos generales especificados",
+    "conf": 0.8,
+    "is_garbage": true,
+    "who_note": "Hallazgo inespecífico de necropsia; mecanismo terminal mal definido OMS."
+  },
+  "POSTRADA CRONICA": {
+    "code": "R263",
+    "label_es": "Inmovilidad",
+    "conf": 0.92,
+    "is_garbage": true,
+    "who_note": "Estado de encamamiento crónico; síntoma mal definido sin causa básica."
+  },
+  "POSTRACION CRONICA": {
+    "code": "R263",
+    "label_es": "Inmovilidad",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Inmovilidad o postración en cama; código inespecífico no causal OMS."
+  },
+  "TRAUMATISMO MULTIPLE": {
+    "code": "T07X",
+    "label_es": "Traumatismos múltiples, no especificados",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Lesiones múltiples sin causa externa; no válidas como causa básica OMS."
+  },
+  "LACERACION ENCEFALICA": {
+    "code": "S062",
+    "label_es": "Traumatismo cerebral difuso",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Laceración cerebral SAI sin causa externa; requiere código capítulo XX."
+  },
+  "ASFIXIA POR SUMERSION": {
+    "code": "W749",
+    "label_es": "Ahogamiento y sumersión no especificados, lugar no especificado",
+    "conf": 0.92,
+    "is_garbage": false,
+    "who_note": "Sumersión sin intención declarada; regla OMS Vol. 2 asume accidental."
+  },
+  "POLITRAUMATIZADO": {
+    "code": "T07X",
+    "label_es": "Traumatismos múltiples, no especificados",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Traumatismos múltiples sin causa externa; requiere causa capítulo XX OMS."
+  },
+  "DIABETES MIELLITUS": {
+    "code": "E149",
+    "label_es": "Diabetes mellitus no especificada, sin mención de complicación",
+    "conf": 0.95,
+    "is_garbage": false,
+    "who_note": "Error tipográfico de diabetes mellitus sin tipo ni complicación especificada."
+  },
+  "TRAUMATISMO CRANEO ENCEFALICO": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "TEC sin causa externa; código S/T no válido como causa básica."
+  },
+  "FIBRILACION AURICULAR": {
+    "code": "I489",
+    "label_es": "Fibrilación auricular y aleteo auricular, no especificados",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Arritmia auricular específica; causa cardiovascular válida en CIE-10 OMS."
+  },
+  "ASFIXIA MECANICA POR AHORCAMIENTO": {
+    "code": "Y209",
+    "label_es": "Ahorcamiento, estrangulamiento y sofocación, de intención no determinada, lugar no especificado",
+    "conf": 0.88,
+    "is_garbage": false,
+    "who_note": "Ahorcamiento forense sin intención legal declarada; causa externa Y20.9."
+  },
+  "POSTRADO CRONICO": {
+    "code": "R263",
+    "label_es": "Inmovilidad",
+    "conf": 0.92,
+    "is_garbage": true,
+    "who_note": "Postración crónica en cama; síntoma mal definido no causal OMS."
+  },
+  "INSUFICIENCIA RENAL": {
+    "code": "N19X",
+    "label_es": "Insuficiencia renal no especificada",
+    "conf": 0.96,
+    "is_garbage": true,
+    "who_note": "Insuficiencia renal sin agudeza ni etiología; categoría N19 sin subcategorías."
+  },
+  "TRAUMATISMO ENCEFALO CRANEANO": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "TEC sin causa externa; naturaleza de lesión no válida como básica."
+  },
+  "ASFIXIA MECANICA": {
+    "code": "T71X",
+    "label_es": "Asfixia",
+    "conf": 0.88,
+    "is_garbage": true,
+    "who_note": "Asfixia mecánica sin mecanismo externo; categoría T71 sin cuarto dígito."
+  },
+  "SHOCK HEMORRAGICO": {
+    "code": "R571",
+    "label_es": "Choque hipovolémico",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Choque hemorrágico/hipovolémico; mecanismo terminal que requiere causa subyacente OMS."
+  },
+  "ASFIXIA MECANICA POR SUMERSION": {
+    "code": "W749",
+    "label_es": "Ahogamiento y sumersión no especificados, lugar no especificado",
+    "conf": 0.92,
+    "is_garbage": false,
+    "who_note": "Sumersión sin intención declarada; regla OMS Vol. 2 asume accidental."
+  },
+  "TRAUMATISMO CRANEOENCEFALICO": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "TEC sin causa externa; naturaleza de lesión no válida como básica."
+  },
+  "HIPERTENSION ENDOCRANEANA": {
+    "code": "G938",
+    "label_es": "Otros trastornos especificados del encéfalo",
+    "conf": 0.84,
+    "is_garbage": true,
+    "who_note": "Hipertensión intracraneal secundaria aguda; complicación neurológica terminal, no G93.2 benigna."
+  },
+  "LACERACION CARDIACA": {
+    "code": "S268",
+    "label_es": "Otros traumatismos del corazón",
+    "conf": 0.92,
+    "is_garbage": true,
+    "who_note": "Laceración cardíaca sin hemopericardio especificado; lesión requiere causa externa OMS."
+  },
+  "TRAUMATISMO ENCEFALO CRANEANO SEVERO": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "TEC severo sin causa externa; código S/T no básico OMS."
+  },
+  "AHORCAMIENTO": {
+    "code": "Y209",
+    "label_es": "Ahorcamiento, estrangulamiento y sofocación, de intención no determinada, lugar no especificado",
+    "conf": 0.88,
+    "is_garbage": false,
+    "who_note": "Ahorcamiento sin intención especificada en certificado; causa externa Y20.9."
+  },
+  "HEMORRAGIA INTRACRANEAL": {
+    "code": "I629",
+    "label_es": "Hemorragia intracraneal (no traumática), no especificada",
+    "conf": 0.92,
+    "is_garbage": false,
+    "who_note": "Hemorragia intracraneal SAI asumida no traumática según índice OMS Vol. 3."
+  },
+  "CARCINOMATOSIS": {
+    "code": "C800",
+    "label_es": "Tumor maligno diseminado, no especificado",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Carcinomatosis sin sitio primario; OMS Vol. 2 busca neoplasia primaria."
+  },
+  "ANEMIA": {
+    "code": "D649",
+    "label_es": "Anemia de tipo no especificado",
+    "conf": 0.95,
+    "is_garbage": true,
+    "who_note": "Anemia sin tipo ni etiología especificada; manifestación mal definida OMS."
+  },
+  "ACCIDENTE CEREBRO VASCULAR": {
+    "code": "I64X",
+    "label_es": "Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "ACV agudo no especificado; categoría I64 sin subcategorías, causa válida."
+  },
+  "LACERACION HEPATICA": {
+    "code": "S361",
+    "label_es": "Traumatismo del hígado y de la vesícula biliar",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Laceración hepática traumática sin causa externa; no válida como básica."
+  },
+  "OBSTRUCCION INTESTINAL": {
+    "code": "K566",
+    "label_es": "Otras obstrucciones intestinales y las no especificadas",
+    "conf": 0.95,
+    "is_garbage": false,
+    "who_note": "Obstrucción intestinal SAI; código digestivo válido OMS K56.6."
+  },
+  "DISFUNCION MULTIORGANICA": {
+    "code": "R688",
+    "label_es": "Otros síntomas y signos generales especificados",
+    "conf": 0.9,
+    "is_garbage": true,
+    "who_note": "Disfunción multiorgánica (FMO); mecanismo terminal mal definido OMS Vol. 2."
+  },
+  "TAPONAMIENTO CARDIACO": {
+    "code": "I319",
+    "label_es": "Enfermedad del pericardio, no especificada",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Taponamiento cardíaco incluido en I31.9 OMS; complicación hemodinámica intermedia."
+  },
+  "TRAUMATISMO CRANEOENCEFALICO SEVERO": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "TEC severo sin causa externa; código S/T no básico OMS."
+  },
+  "HEMORRAGIA PULMONAR": {
+    "code": "R048",
+    "label_es": "Hemorragia de otros sitios de las vías respiratorias",
+    "conf": 0.91,
+    "is_garbage": true,
+    "who_note": "Hemorragia pulmonar SAI sin etiología especificada; signo respiratorio mal definido."
+  },
+  "DANO ORGANICO MULTIPLE": {
+    "code": "R688",
+    "label_es": "Otros síntomas y signos generales especificados",
+    "conf": 0.9,
+    "is_garbage": true,
+    "who_note": "Daño orgánico múltiple (FMO); mecanismo terminal mal definido OMS."
+  },
+  "TRAUMATISMO ENCEFALO CRANEANO GRAVE": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "TEC grave sin causa externa; lesión no válida como básica."
+  },
+  "POLITRAUMATISMO POR SUCESO DE TRANSITO": {
+    "code": "V892",
+    "label_es": "Persona lesionada en accidente de tránsito, de vehículo de motor no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Politraumatismo con tránsito; regla OMS Vol. 2 prioriza causa externa."
+  },
+  "ANEMIA SEVERA": {
+    "code": "D649",
+    "label_es": "Anemia de tipo no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Anemia severa sin etiología especificada; manifestación mal definida OMS."
+  },
+  "FALLA CARDIACA": {
+    "code": "I509",
+    "label_es": "Insuficiencia cardíaca, no especificada",
+    "conf": 0.96,
+    "is_garbage": true,
+    "who_note": "Insuficiencia cardíaca sin causa subyacente; mecanismo intermedio basura GBD/OMS."
+  },
+  "TRAUMATISMO ABDOMINAL CERRADO": {
+    "code": "S399",
+    "label_es": "Traumatismo no especificado del abdomen, de la región lumbosacra y de la pelvis",
+    "conf": 0.92,
+    "is_garbage": true,
+    "who_note": "Traumatismo abdominal sin causa externa; no válido como básica OMS."
+  },
+  "EDEMA Y CONGESTION MULTIVISCERAL": {
+    "code": "R688",
+    "label_es": "Otros síntomas y signos generales especificados",
+    "conf": 0.8,
+    "is_garbage": true,
+    "who_note": "Hallazgo agónico inespecífico de necropsia; causa mal definida OMS."
+  },
+  "POLITRAUMATIZADO POR SUCESO DE TRANSITO": {
+    "code": "V892",
+    "label_es": "Persona lesionada en accidente de tránsito, de vehículo de motor no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Politraumatizado por tránsito; OMS Vol. 2 prioriza causa externa V89.2."
+  },
+  "CARDIOPATIA": {
+    "code": "I519",
+    "label_es": "Enfermedad cardíaca, no especificada",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Cardiopatía no especificada; diagnóstico mal definido sin etiología cardíaca."
+  },
+  "CETOACIDOSIS DIABETICA": {
+    "code": "E141",
+    "label_es": "Diabetes mellitus no especificada, con cetoacidosis",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Cetoacidosis diabética sin especificar tipo de diabetes; código OMS E14.1."
+  },
+  "CONTUSION Y LACERACION ENCEFALICA": {
+    "code": "S062",
+    "label_es": "Traumatismo cerebral difuso",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Contusión y laceración cerebral sin causa externa; no básica OMS."
+  },
+  "LACERACION PULMONAR": {
+    "code": "S273",
+    "label_es": "Otros traumatismos del pulmón",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Laceración pulmonar traumática sin causa externa; no válida como básica."
+  },
+  "ASFIXIA SEVERA": {
+    "code": "R090",
+    "label_es": "Asfixia",
+    "conf": 0.88,
+    "is_garbage": true,
+    "who_note": "Asfixia sin especificar causa externa o clínica; síntoma mal definido."
+  },
+  "TRAUMATISMO TORACOABDOMINAL CERRADO": {
+    "code": "T068",
+    "label_es": "Otros traumatismos especificados que afectan múltiples regiones del cuerpo",
+    "conf": 0.86,
+    "is_garbage": true,
+    "who_note": "Traumatismo múltiple tórax-abdomen sin causa externa; no básico OMS."
+  },
+  "CANCER DE UTERO": {
+    "code": "C55X",
+    "label_es": "Tumor maligno del útero, parte no especificada",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Neoplasia maligna uterina sin especificar porción; categoría C55 sin subcategorías."
+  },
+  "PANCREATITIS HEMORRAGICA": {
+    "code": "K859",
+    "label_es": "Pancreatitis aguda, no especificada",
+    "conf": 0.94,
+    "is_garbage": false,
+    "who_note": "Pancreatitis hemorrágica incluida en pancreatitis aguda K85.9 CIE-10 OMS."
+  },
+  "FRACTURA DE CADERA": {
+    "code": "S720",
+    "label_es": "Fractura del cuello del fémur",
+    "conf": 0.95,
+    "is_garbage": true,
+    "who_note": "Fractura de cadera SAI sin causa externa; requiere código caída."
+  },
+  "ASFIXIA POR AHORCAMIENTO": {
+    "code": "Y209",
+    "label_es": "Ahorcamiento, estrangulamiento y sofocación, de intención no determinada, lugar no especificado",
+    "conf": 0.88,
+    "is_garbage": false,
+    "who_note": "Ahorcamiento sin intención declarada en certificado; causa externa Y20.9."
+  },
+  "DESTRUCCION DE CENTROS VITALES": {
+    "code": "T149",
+    "label_es": "Traumatismo, no especificado",
+    "conf": 0.78,
+    "is_garbage": true,
+    "who_note": "Expresión forense inespecífica de lesión vital traumática sin causa externa."
+  },
+  "METASTASIS PULMONAR": {
+    "code": "C780",
+    "label_es": "Tumor maligno secundario del pulmón",
+    "conf": 0.97,
+    "is_garbage": true,
+    "who_note": "Neoplasia maligna secundaria pulmonar; OMS Vol. 2 busca tumor primario."
+  },
+  "SINDROME DE FALLA MULTIORGANICA": {
+    "code": "R688",
+    "label_es": "Otros síntomas y signos generales especificados",
+    "conf": 0.9,
+    "is_garbage": true,
+    "who_note": "Síndrome de falla multiorgánica; mecanismo terminal mal definido OMS Vol. 2."
+  },
+  "LEUCEMIA": {
+    "code": "C959",
+    "label_es": "Leucemia, no especificada",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Leucemia sin especificar estirpe celular ni curso agudo/crónico; C95.9."
+  },
+  "LINFOMA NO HODGKIN": {
+    "code": "C859",
+    "label_es": "Linfoma no Hodgkin, no especificado",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Linfoma no Hodgkin sin subtipo histológico especificado; causa válida OMS."
+  },
+  "ACCIDENTE DE TRANSITO": {
+    "code": "V892",
+    "label_es": "Persona lesionada en accidente de tránsito, de vehículo de motor no especificado",
+    "conf": 0.92,
+    "is_garbage": false,
+    "who_note": "Accidente de tránsito SAI; causa externa válida OMS Vol. 1."
+  },
+  "POLITRAUMATISMO": {
+    "code": "T07X",
+    "label_es": "Traumatismos múltiples, no especificados",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Traumatismos múltiples sin causa externa; no válidos como básica OMS."
+  },
+  "FRACTURA DE BOVEDA Y BASE DE CRANEO": {
+    "code": "S027",
+    "label_es": "Fracturas múltiples que comprometen el cráneo y los huesos de la cara",
+    "conf": 0.92,
+    "is_garbage": true,
+    "who_note": "Fracturas craneales múltiples (bóveda y base) sin causa externa OMS."
+  },
+  "POLITRAUMATIZADO SEVERO POR SUCESO DE TRANSITO": {
+    "code": "V892",
+    "label_es": "Persona lesionada en accidente de tránsito, de vehículo de motor no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Politraumatismo por suceso de tránsito; OMS prioriza causa externa V89.2."
+  },
+  "EDEMA PULMONAR Y CEREBRAL": {
+    "code": "J81X",
+    "label_es": "Edema pulmonar",
+    "conf": 0.82,
+    "is_garbage": true,
+    "who_note": "Mecanismos terminales combinados (J81 y G93.6); primer término, causa basura."
+  },
+  "SHOCK NEUROGENICO": {
+    "code": "R578",
+    "label_es": "Otros tipos de choque",
+    "conf": 0.9,
+    "is_garbage": true,
+    "who_note": "Choque neurogénico indexado en R57.8; mecanismo terminal que requiere causa."
+  },
+  "TRAUMATISMO TORACICO ABIERTO POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.9,
+    "is_garbage": false,
+    "who_note": "Trauma por PAF sin intención declarada; OMS prioriza causa externa."
+  },
+  "PERITONITIS": {
+    "code": "K659",
+    "label_es": "Peritonitis, no especificada",
+    "conf": 0.96,
+    "is_garbage": true,
+    "who_note": "Peritonitis no especificada; complicación intermedia que suele tener etiología abdominal."
+  },
+  "HEMOTORAX MASIVO": {
+    "code": "J942",
+    "label_es": "Hemotórax",
+    "conf": 0.85,
+    "is_garbage": true,
+    "who_note": "Hemotórax sin mención traumática en texto (S27.1 si traumático); intermedio."
+  },
+  "HEMORRAGIA AGUDA": {
+    "code": "R58X",
+    "label_es": "Hemorragia, no clasificada en otra parte",
+    "conf": 0.95,
+    "is_garbage": true,
+    "who_note": "Hemorragia sin sitio ni causa especificada; categoría R58 sin subcategorías."
+  },
+  "CARDIOPATIA CRONICA": {
+    "code": "I519",
+    "label_es": "Enfermedad cardíaca, no especificada",
+    "conf": 0.92,
+    "is_garbage": true,
+    "who_note": "Cardiopatía crónica inespecífica sin etiología; código mal definido en mortalidad."
+  },
+  "ASFIXIA POR ASPIRACION": {
+    "code": "W809",
+    "label_es": "Inhalación e ingestión de otros objetos que causan obstrucción de las vías respiratorias, lugar no especificado",
+    "conf": 0.89,
+    "is_garbage": false,
+    "who_note": "Asfixia por aspiración sin especificar contenido; causa externa accidental W80.9."
+  },
+  "FRACTURA CRANEAL": {
+    "code": "S029",
+    "label_es": "Fractura del cráneo y de los huesos de la cara, parte no especificada",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Fractura craneal sin causa externa; no válida como causa básica."
+  },
+  "TRAUMATISMO TORACICO ABIERTO POR ARMA BLANCA": {
+    "code": "Y289",
+    "label_es": "Contacto traumático con objeto cortante, de intención no determinada, lugar no especificado",
+    "conf": 0.9,
+    "is_garbage": false,
+    "who_note": "Herida por arma blanca sin intención declarada; causa externa Y28.9."
+  },
+  "SINDROME ASFICTICO": {
+    "code": "R090",
+    "label_es": "Asfixia",
+    "conf": 0.86,
+    "is_garbage": true,
+    "who_note": "Síndrome asfíctico inespecífico sin mecanismo externo; síntoma mal definido OMS."
+  },
+  "POLITRAUMATISMO SEVERO": {
+    "code": "T07X",
+    "label_es": "Traumatismos múltiples, no especificados",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Traumatismos múltiples severos sin causa externa; no básicos OMS."
+  },
+  "POLITRAUMATIZADO GRAVE": {
+    "code": "T07X",
+    "label_es": "Traumatismos múltiples, no especificados",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Traumatismos múltiples graves sin causa externa; no básicos OMS."
+  },
+  "PIELONEFRITIS AGUDA": {
+    "code": "N10X",
+    "label_es": "Nefritis tubulointersticial aguda",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Pielonefritis aguda incluida en N10 sin cuarto dígito; causa válida."
+  },
+  "HEMORRAGIA MASIVA": {
+    "code": "R58X",
+    "label_es": "Hemorragia, no clasificada en otra parte",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Hemorragia masiva sin sitio ni causa; mecanismo terminal mal definido."
+  },
+  "ISQUEMIA AGUDA DE MIOCARDIO": {
+    "code": "I249",
+    "label_es": "Enfermedad isquémica aguda del corazón, no especificada",
+    "conf": 0.95,
+    "is_garbage": false,
+    "who_note": "Isquemia miocárdica aguda sin mención de infarto; código OMS I24.9."
+  },
+  "TRAUMATISMO TORACICO CERRADO": {
+    "code": "S299",
+    "label_es": "Traumatismo no especificado del tórax",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Traumatismo torácico sin causa externa; no válido como básica OMS."
+  },
+  "PROGRESION ENFERMEDAD": {
+    "code": "R99X",
+    "label_es": "Otras causas mal definidas y las no especificadas de mortalidad",
+    "conf": 0.85,
+    "is_garbage": true,
+    "who_note": "Progresión de enfermedad sin diagnóstico; término inespecífico basura en mortalidad."
+  },
+  "INFECCION NO ESPECIFICADA": {
+    "code": "B99X",
+    "label_es": "Otras enfermedades infecciosas y las no especificadas",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Infección sin agente ni foco especificado; categoría B99 sin subcategorías."
+  },
+  "CARDIOPATIA ISQUEMICA": {
+    "code": "I259",
+    "label_es": "Enfermedad isquémica crónica del corazón, no especificada",
+    "conf": 0.95,
+    "is_garbage": false,
+    "who_note": "Cardiopatía isquémica SAI clasificada en I25.9 según índice OMS Vol. 3."
+  },
+  "LEUCEMIA MIELOIDE AGUDA": {
+    "code": "C920",
+    "label_es": "Leucemia mieloide aguda",
+    "conf": 0.99,
+    "is_garbage": false,
+    "who_note": "Neoplasia hematológica maligna específica; código exacto CIE-10 C92.0."
+  },
+  "COMPLICACIONES CARDIOVASCULARES": {
+    "code": "I99X",
+    "label_es": "Otros trastornos y los no especificados del sistema circulatorio",
+    "conf": 0.85,
+    "is_garbage": true,
+    "who_note": "Complicación cardiovascular inespecífica; diagnóstico mal definido sin entidad causal."
+  },
+  "TRAUMATISMO MULTIPLE POR PAF": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "PAF (proyectil arma de fuego) sin intención declarada; causa Y24.9."
+  },
+  "TUBERCULOSIS": {
+    "code": "A169",
+    "label_es": "Tuberculosis respiratoria no especificada, sin mención de confirmación bacteriológica o histológica",
+    "conf": 0.95,
+    "is_garbage": false,
+    "who_note": "Tuberculosis SAI codifica en A16.9 según índice alfabético OMS Vol. 3."
+  },
+  "HEMOTORAX DERECHO": {
+    "code": "J942",
+    "label_es": "Hemotórax",
+    "conf": 0.85,
+    "is_garbage": true,
+    "who_note": "Hemotórax sin mención traumática en texto (S27.1 si traumático); intermedio."
+  },
+  "HECHO DE TRANSITO": {
+    "code": "V892",
+    "label_es": "Persona lesionada en accidente de tránsito, de vehículo de motor no especificado",
+    "conf": 0.9,
+    "is_garbage": false,
+    "who_note": "Sinónimo médico-legal peruano de accidente de tránsito SAI; causa V89.2."
+  },
+  "INFECCION POR INFECCION POR VIH": {
+    "code": "B24X",
+    "label_es": "Enfermedad por virus de la inmunodeficiencia humana [VIH], sin otra especificación",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Enfermedad por VIH SAI en mortalidad; categoría B24 sin subcategorías."
+  },
+  "DESNUTRICION PLURICARENCIAL": {
+    "code": "E46X",
+    "label_es": "Desnutrición proteicocalórica, no especificada",
+    "conf": 0.94,
+    "is_garbage": false,
+    "who_note": "Desnutrición proteicocalórica sin grado especificado; categoría E46 sin cuarto dígito."
+  },
+  "POLICONTUSO SEVERO": {
+    "code": "T009",
+    "label_es": "Traumatismos superficiales múltiples, no especificados",
+    "conf": 0.82,
+    "is_garbage": true,
+    "who_note": "Contusiones múltiples sin causa externa; no válido como básica OMS."
+  },
+  "INSUFIENCIA RESPIRATORIA": {
+    "code": "J969",
+    "label_es": "Insuficiencia respiratoria, no especificada",
+    "conf": 0.96,
+    "is_garbage": true,
+    "who_note": "Error tipográfico de insuficiencia respiratoria SAI; mecanismo terminal basura OMS."
+  },
+  "METASTASIS MULTIPLES": {
+    "code": "C799",
+    "label_es": "Tumor maligno secundario, de sitio no especificado",
+    "conf": 0.95,
+    "is_garbage": true,
+    "who_note": "Metástasis múltiples sin tumor primario especificado; OMS busca sitio primario."
+  },
+  "TRAUMA TORACICO CERRADO": {
+    "code": "S299",
+    "label_es": "Traumatismo no especificado del tórax",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Traumatismo torácico sin causa externa; no válido como básica OMS."
+  },
+  "HERIDA PENETRANTE EN TORAX POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Herida por PAF sin intención declarada; causa externa OMS Y24.9."
+  },
+  "LACERACION MULTIVISCERAL": {
+    "code": "T065",
+    "label_es": "Traumatismos de órganos intratorácicos con órganos intraabdominales y pélvicos",
+    "conf": 0.85,
+    "is_garbage": true,
+    "who_note": "Laceración multivisceral sin causa externa; naturaleza de lesión no básica."
+  },
+  "ALCOHOLISMO CRONICO": {
+    "code": "F102",
+    "label_es": "Trastornos mentales y del comportamiento debidos al uso de alcohol: síndrome de dependencia",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Alcoholismo crónico indexado en síndrome de dependencia alcohólica F10.2 OMS."
+  },
+  "ENCEFALOPATIA UREMICA": {
+    "code": "N19X",
+    "label_es": "Insuficiencia renal no especificada",
+    "conf": 0.86,
+    "is_garbage": true,
+    "who_note": "Encefalopatía secundaria a uremia sin etiología renal; N19 sin subcategorías."
+  },
+  "METASTASIS CEREBRAL": {
+    "code": "C793",
+    "label_es": "Tumor maligno secundario del encéfalo y de las meninges cerebrales",
+    "conf": 0.98,
+    "is_garbage": true,
+    "who_note": "Neoplasia maligna secundaria encefálica; OMS Vol. 2 prioriza sitio primario."
+  },
+  "TRAUMATISMO TORACICO PENETRANTE POR ARMA BLANCA": {
+    "code": "Y289",
+    "label_es": "Contacto traumático con objeto cortante, de intención no determinada, lugar no especificado",
+    "conf": 0.9,
+    "is_garbage": false,
+    "who_note": "Trauma penetrante por arma blanca sin intención declarada; causa Y28.9."
+  },
+  "TRAUMATISMO CRANEOENCEFALICO ABIERTO POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "TEC abierto por PAF sin intención declarada; causa externa Y24.9."
+  },
+  "ASFIXIA TOXICA": {
+    "code": "T599",
+    "label_es": "Efecto tóxico de gases, humos y vapores no especificados",
+    "conf": 0.86,
+    "is_garbage": true,
+    "who_note": "Efecto tóxico de gases sin causa externa; requiere capítulo XX OMS."
+  },
+  "PRECIPITACION": {
+    "code": "Y309",
+    "label_es": "Caída, salto o empujón desde lugar elevado, de intención no determinada, lugar no especificado",
+    "conf": 0.85,
+    "is_garbage": false,
+    "who_note": "Precipitación forense desde altura sin intención declarada; causa externa Y30.9."
+  },
+  "TRAUMATISMO TORAXICO CERRADO": {
+    "code": "S299",
+    "label_es": "Traumatismo no especificado del tórax",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Error ortográfico de traumatismo torácico cerrado sin causa externa OMS."
+  },
+  "POLITRAUMATISMO GRAVE": {
+    "code": "T07X",
+    "label_es": "Traumatismos múltiples, no especificados",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Traumatismos múltiples graves sin causa externa; no básicos OMS."
+  },
+  "TRAUMA ABDOMINAL ABIERTO": {
+    "code": "S318",
+    "label_es": "Herida de otras partes y de las no especificadas del abdomen",
+    "conf": 0.88,
+    "is_garbage": true,
+    "who_note": "Traumatismo abdominal abierto sin causa externa; no válido como básica."
+  },
+  "OBSTRUCCION DE VIA AEREA": {
+    "code": "J988",
+    "label_es": "Otros trastornos respiratorios especificados",
+    "conf": 0.87,
+    "is_garbage": true,
+    "who_note": "Obstrucción de vía aérea sin causa subyacente; mecanismo respiratorio intermedio."
+  },
+  "SECUELA DE ACCIDENTE CEREBRO VASCULAR": {
+    "code": "I694",
+    "label_es": "Secuelas de accidente vascular encefálico, no especificado como hemorrágico o isquémico",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Secuela de ACV no especificado; causa básica válida OMS I69.4."
+  },
+  "TRAUMATISMOS CORPORALES MULTIPLES": {
+    "code": "T07X",
+    "label_es": "Traumatismos múltiples, no especificados",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Traumatismos corporales múltiples sin causa externa; no básicos OMS."
+  },
+  "TRAUMATISMO CRANEO ENCEFALICO ABIERTO": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "TEC abierto sin causa externa; naturaleza de lesión no básica."
+  },
+  "INFARTO RECIENTE Y ANTIGUO DEL MIOCARDIO": {
+    "code": "I219",
+    "label_es": "Infarto agudo del miocardio, sin otra especificación",
+    "conf": 0.92,
+    "is_garbage": false,
+    "who_note": "Infarto reciente prima sobre antiguo (I25.2) según reglas OMS Vol. 2."
+  },
+  "IMPRECISABLE POR AVANZADO ESTADO DE DESCOMPOSICION CADAVERICA": {
+    "code": "R99X",
+    "label_es": "Otras causas mal definidas y las no especificadas de mortalidad",
+    "conf": 0.98,
+    "is_garbage": true,
+    "who_note": "Causa indeterminada por descomposición cadavérica avanzada; código estándar OMS R99."
+  },
+  "HERIDAS PENETRANTES Y PERFORANTES POR PROYECTILES DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Heridas por PAF sin intención declarada; causa externa OMS Y24.9."
+  },
+  "TRAUMATISMO TORACO ABDOMINAL CERRADO": {
+    "code": "T068",
+    "label_es": "Otros traumatismos especificados que afectan múltiples regiones del cuerpo",
+    "conf": 0.86,
+    "is_garbage": true,
+    "who_note": "Traumatismo múltiple tórax-abdomen sin causa externa; no básico OMS."
+  },
+  "POLITRAUMATIZADO SEVERO POR ACCIDENTE DE TRANSITO": {
+    "code": "V892",
+    "label_es": "Persona lesionada en accidente de tránsito, de vehículo de motor no especificado",
+    "conf": 0.92,
+    "is_garbage": false,
+    "who_note": "Politraumatismo por accidente de tránsito; OMS prioriza causa externa V89.2."
+  },
+  "DISLIPIDEMIA": {
+    "code": "E789",
+    "label_es": "Trastorno del metabolismo de las lipoproteínas, no especificado",
+    "conf": 0.92,
+    "is_garbage": false,
+    "who_note": "Trastorno lipídico sin subtipo especificado; causa metabólica válida E78.9."
+  },
+  "TUMOR DE VIAS BILIARES": {
+    "code": "D376",
+    "label_es": "Tumor de comportamiento incierto o desconocido del hígado, de la vesícula biliar y del conducto biliar",
+    "conf": 0.9,
+    "is_garbage": false,
+    "who_note": "Tumor sin especificar malignidad clasificado en comportamiento incierto D37.6 OMS."
+  },
+  "INTOXICACION GASEOSA A DETERMINAR": {
+    "code": "Y179",
+    "label_es": "Envenenamiento por y exposición a otros gases y vapores, de intención no determinada, lugar no especificado",
+    "conf": 0.86,
+    "is_garbage": true,
+    "who_note": "Intoxicación gaseosa sin agente ni intención determinada; causa mal definida."
+  },
+  "BRONQUITIS CRONICA": {
+    "code": "J42X",
+    "label_es": "Bronquitis crónica no especificada",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Bronquitis crónica SAI; categoría J42 sin cuarto dígito, causa válida."
+  },
+  "PERITONITIS BACTERIANA": {
+    "code": "K650",
+    "label_es": "Peritonitis aguda",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Peritonitis bacteriana aguda; complicación intermedia que requiere etiología abdominal."
+  },
+  "TRAUMATISMO CRANEO ENCEFALICO SEVERO": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "TEC severo sin causa externa; código S/T no básico OMS."
+  },
+  "CRISIS HIPERTENSIVA": {
+    "code": "I10X",
+    "label_es": "Hipertensión esencial (primaria)",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "CIE-10 OMS carece de I16; crisis hipertensiva codifica en I10."
+  },
+  "METASTASIS GENERALIZADA": {
+    "code": "C799",
+    "label_es": "Tumor maligno secundario, de sitio no especificado",
+    "conf": 0.95,
+    "is_garbage": true,
+    "who_note": "Metástasis generalizada sin sitio primario; OMS busca tumor primario."
+  },
+  "FRACTURA DE CRANEO": {
+    "code": "S029",
+    "label_es": "Fractura del cráneo y de los huesos de la cara, parte no especificada",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Fractura craneal sin causa externa; no válida como básica OMS."
+  },
+  "METASTASIS": {
+    "code": "C799",
+    "label_es": "Tumor maligno secundario, de sitio no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Neoplasia secundaria sin sitio primario; OMS busca tumor primario."
+  },
+  "HEMATOMA SUBDURAL": {
+    "code": "I620",
+    "label_es": "Hemorragia subdural (aguda) (no traumática)",
+    "conf": 0.9,
+    "is_garbage": false,
+    "who_note": "Hematoma subdural SAI no traumático en OMS (S06.5 si traumático)."
+  },
+  "DEMENCIA SENIL": {
+    "code": "F03X",
+    "label_es": "Demencia, no especificada",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Demencia senil SAI incluida en F03 sin subcategorías; causa válida."
+  },
+  "TRAUMATISMO MULTIPLE POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Traumatismo por PAF sin intención declarada; OMS prioriza Y24.9."
+  },
+  "CANCER DE CERVIX": {
+    "code": "C539",
+    "label_es": "Tumor maligno del cuello del útero, sin otra especificación",
+    "conf": 0.98,
+    "is_garbage": false,
+    "who_note": "Neoplasia maligna de cuello uterino SAI; causa básica válida C53.9."
+  },
+  "COMPLICACIONES MULTIPLES": {
+    "code": "R688",
+    "label_es": "Otros síntomas y signos generales especificados",
+    "conf": 0.78,
+    "is_garbage": true,
+    "who_note": "Expresión clínica inespecífica sin diagnóstico; código basura mal definido."
+  },
+  "ANEMIA AGUDA": {
+    "code": "D62X",
+    "label_es": "Anemia posthemorrágica aguda",
+    "conf": 0.92,
+    "is_garbage": true,
+    "who_note": "Anemia aguda indexada en D62 sin subcategorías; manifestación de hemorragia."
+  },
+  "ENCEFALOPATIA HEPATICA": {
+    "code": "K729",
+    "label_es": "Insuficiencia hepática, no especificada",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Encefalopatía hepática en K72.9; complicación terminal sin etiología hepática."
+  },
+  "DESNUTRICION": {
+    "code": "E46X",
+    "label_es": "Desnutrición proteicocalórica, no especificada",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Desnutrición SAI sin grado especificado; categoría E46 sin cuarto dígito."
+  },
+  "PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.9,
+    "is_garbage": false,
+    "who_note": "Evento por PAF sin intención declarada; causa externa Y24.9."
+  },
+  "POLITRAUMATIZADO SEVERO": {
+    "code": "T07X",
+    "label_es": "Traumatismos múltiples, no especificados",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Traumatismos múltiples severos sin causa externa; no básicos OMS."
+  },
+  "DESNUTRICION CRONICA": {
+    "code": "E46X",
+    "label_es": "Desnutrición proteicocalórica, no especificada",
+    "conf": 0.94,
+    "is_garbage": false,
+    "who_note": "Desnutrición crónica sin grado especificado; categoría E46 sin cuarto dígito."
+  },
+  "TRAUMATISMO CRANEO ENCEFALICO GRAVE": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "TEC grave sin causa externa; naturaleza de lesión no básica."
+  },
+  "TUMOR CEREBRAL": {
+    "code": "D432",
+    "label_es": "Tumor de comportamiento incierto o desconocido del encéfalo, no especificado",
+    "conf": 0.93,
+    "is_garbage": false,
+    "who_note": "Tumor cerebral sin especificar malignidad; OMS Vol. 3 indexa D43.2."
+  },
+  "TRASTORNO DEL SENSORIO": {
+    "code": "R418",
+    "label_es": "Otros síntomas y signos que involucran la función cognoscitiva y la conciencia y los no especificados",
+    "conf": 0.9,
+    "is_garbage": true,
+    "who_note": "Alteración inespecífica del estado de conciencia; síntoma mal definido OMS."
+  },
+  "TRAUMATISMO TORACICO ABIERTO": {
+    "code": "S219",
+    "label_es": "Herida del tórax, parte no especificada",
+    "conf": 0.9,
+    "is_garbage": true,
+    "who_note": "Trauma torácico abierto sin causa externa; no válido como básica."
+  },
+  "TRAUMATISMO CORPORAL MULTIPLE": {
+    "code": "T07X",
+    "label_es": "Traumatismos múltiples, no especificados",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Traumatismos múltiples sin causa externa; requiere código capítulo XX."
+  },
+  "HEPATOPATIA CRONICA": {
+    "code": "K769",
+    "label_es": "Enfermedad del hígado, no especificada",
+    "conf": 0.9,
+    "is_garbage": false,
+    "who_note": "Enfermedad hepática crónica sin especificar cirrosis ni etiología; K76.9."
+  },
+  "CANCER METASTASICO": {
+    "code": "C800",
+    "label_es": "Tumor maligno diseminado, no especificado",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Cáncer metastásico sin sitio primario; OMS busca neoplasia primaria."
+  },
+  "LACERACION CEREBRAL": {
+    "code": "S062",
+    "label_es": "Traumatismo cerebral difuso",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Laceración cerebral traumática sin causa externa; no válida como básica."
+  },
+  "LACERACION CARDIACA Y PULMONAR": {
+    "code": "S277",
+    "label_es": "Traumatismos múltiples de órganos intratorácicos",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Lesión múltiple intratorácica sin causa externa; requiere capítulo XX."
+  },
+  "ANEMIA CRONICA": {
+    "code": "D649",
+    "label_es": "Anemia de tipo no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Anemia crónica sin tipo ni etiología; manifestación mal definida OMS."
+  },
+  "FALLA MULTISISTEMICA": {
+    "code": "R688",
+    "label_es": "Otros síntomas y signos generales especificados",
+    "conf": 0.9,
+    "is_garbage": true,
+    "who_note": "Falla multisistémica (FMO); mecanismo terminal mal definido OMS Vol. 2."
+  },
+  "FALLA ORGANICA MULTISISTEMICA": {
+    "code": "R688",
+    "label_es": "Otros síntomas y signos generales especificados",
+    "conf": 0.9,
+    "is_garbage": true,
+    "who_note": "Falla orgánica multisistémica (FMO); mecanismo terminal mal definido OMS."
+  },
+  "BRONCOASPIRACION": {
+    "code": "W809",
+    "label_es": "Inhalación e ingestión de otros objetos que causan obstrucción de las vías respiratorias, lugar no especificado",
+    "conf": 0.88,
+    "is_garbage": false,
+    "who_note": "Broncoaspiración sin especificar contenido gástrico ni neumonitis; causa W80.9."
+  },
+  "POLICONTUSO": {
+    "code": "T009",
+    "label_es": "Traumatismos superficiales múltiples, no especificados",
+    "conf": 0.84,
+    "is_garbage": true,
+    "who_note": "Contusiones múltiples sin causa externa; no válidas como básica OMS."
+  },
+  "LACERACION Y CONTUSION ENCEFALICA": {
+    "code": "S062",
+    "label_es": "Traumatismo cerebral difuso",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Contusión y laceración cerebral sin causa externa; no básica OMS."
+  },
+  "NEUMOPATIA": {
+    "code": "J984",
+    "label_es": "Otros trastornos del pulmón",
+    "conf": 0.86,
+    "is_garbage": true,
+    "who_note": "Neumopatía inespecífica sin diagnóstico etiológico ni morfológico; mal definida."
+  },
+  "A DETERMINAR": {
+    "code": "R99X",
+    "label_es": "Otras causas mal definidas y las no especificadas de mortalidad",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Causa de muerte pendiente de investigación; categoría R99 sin subcategorías."
+  },
+  "CANCER GASTRICO AVANZADO TERMINAL": {
+    "code": "C169",
+    "label_es": "Tumor maligno del estómago, parte no especificada",
+    "conf": 0.98,
+    "is_garbage": false,
+    "who_note": "Neoplasia maligna gástrica sin sublocalización anatómica; causa válida C16.9."
+  },
+  "DESNUTRICION CALORICA PROTEICA": {
+    "code": "E46X",
+    "label_es": "Desnutrición proteicocalórica, no especificada",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Desnutrición proteicocalórica sin grado especificado; categoría E46 sin cuarto dígito."
+  },
+  "CEFALEA CRONICA": {
+    "code": "R51X",
+    "label_es": "Cefalea",
+    "conf": 0.95,
+    "is_garbage": true,
+    "who_note": "Síntoma neurológico sin diagnóstico causal; categoría R51 sin cuarto dígito."
+  },
+  "TRAUMATISMO MULTIPLE POR SUCESO DE TRANSITO": {
+    "code": "V892",
+    "label_es": "Persona lesionada en accidente de tránsito, de vehículo de motor no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Traumatismo múltiple por tránsito; OMS prioriza causa externa V89.2."
+  },
+  "INTOXICACION POR SUSTANCIA DESCONOCIDA": {
+    "code": "Y199",
+    "label_es": "Envenenamiento por y exposición a otros productos químicos y sustancias nocivas, y los no especificados, de intención no determinada, lugar no especificado",
+    "conf": 0.88,
+    "is_garbage": true,
+    "who_note": "Intoxicación sin agente ni intención determinada; causa mal definida Y19.9."
+  },
+  "CANCER HEPATICO": {
+    "code": "C229",
+    "label_es": "Tumor maligno del hígado, no especificado",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Neoplasia maligna hepática sin tipo histológico; causa válida C22.9."
+  },
+  "METASTASIS MULTIPLE": {
+    "code": "C799",
+    "label_es": "Tumor maligno secundario, de sitio no especificado",
+    "conf": 0.95,
+    "is_garbage": true,
+    "who_note": "Metástasis múltiples sin primario especificado; OMS busca tumor primario."
+  },
+  "CANCER DE PIEL": {
+    "code": "C449",
+    "label_es": "Tumor maligno de la piel, sitio no especificado",
+    "conf": 0.95,
+    "is_garbage": false,
+    "who_note": "Neoplasia maligna cutánea sin especificar melanoma ni sitio; C44.9."
+  },
+  "TRAUMATISMO CRANEOENCEFALICO GRAVE": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "TEC grave sin causa externa; código S/T no básico OMS."
+  },
+  "TRAUMATISMO CRANEO ENCEFALICO ABIERTO POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "TEC abierto por PAF sin intención declarada; causa externa Y24.9."
+  },
+  "CRISIS HIPERGLICEMICA": {
+    "code": "R739",
+    "label_es": "Hiperglicemia, no especificada",
+    "conf": 0.88,
+    "is_garbage": true,
+    "who_note": "Hiperglicemia aguda sin mencionar diabetes ni cetoacidosis; hallazgo inespecífico."
+  },
+  "DIABETES": {
+    "code": "E149",
+    "label_es": "Diabetes mellitus no especificada, sin mención de complicación",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Diabetes mellitus sin tipo ni complicación; causa válida E14.9."
+  },
+  "HEPATOCARCINOMA": {
+    "code": "C220",
+    "label_es": "Carcinoma de células hepáticas",
+    "conf": 0.99,
+    "is_garbage": false,
+    "who_note": "Carcinoma hepatocelular primario específico; código exacto CIE-10 C22.0."
+  },
+  "POSTRACION": {
+    "code": "R263",
+    "label_es": "Inmovilidad",
+    "conf": 0.92,
+    "is_garbage": true,
+    "who_note": "Estado de postración o inmovilidad; síntoma mal definido no causal."
+  },
+  "CARDIOPATIA CONGENITA": {
+    "code": "Q249",
+    "label_es": "Malformación congénita del corazón, no especificada",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Anomalía cardíaca congénita sin especificar defecto; causa válida Q24.9."
+  },
+  "PANCREATITIS AGUDA": {
+    "code": "K859",
+    "label_es": "Pancreatitis aguda, no especificada",
+    "conf": 0.98,
+    "is_garbage": false,
+    "who_note": "Pancreatitis aguda sin especificar etiología biliar o alcohólica; K85.9."
+  },
+  "ACCIDENTE CEREBRO VASCULAR HEMORRAGICO": {
+    "code": "I619",
+    "label_es": "Hemorragia intraencefálica, no especificada",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "ACV hemorrágico sin especificar localización intracerebral; causa válida I61.9."
+  },
+  "POR DETERMINAR": {
+    "code": "R99X",
+    "label_es": "Otras causas mal definidas y las no especificadas de mortalidad",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Causa de muerte pendiente de determinación; categoría R99 sin subcategorías."
+  },
+  "FALLA RENAL": {
+    "code": "N19X",
+    "label_es": "Insuficiencia renal no especificada",
+    "conf": 0.96,
+    "is_garbage": true,
+    "who_note": "Falla renal sin agudeza ni etiología; categoría N19 sin subcategorías."
+  },
+  "TROMBOSIS VENOSA PROFUNDA": {
+    "code": "I802",
+    "label_es": "Flebitis y tromboflebitis de otros vasos profundos de los miembros inferiores",
+    "conf": 0.95,
+    "is_garbage": false,
+    "who_note": "Trombosis venosa profunda SAI indexada en I80.2 OMS Vol. 3."
+  },
+  "TRAUMATISMO CRANEOENCEFALICO CERRADO": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "TEC cerrado sin causa externa; naturaleza de lesión no básica."
+  },
+  "OBESIDAD MORBIDA": {
+    "code": "E668",
+    "label_es": "Otros tipos de obesidad",
+    "conf": 0.95,
+    "is_garbage": false,
+    "who_note": "Obesidad mórbida incluida explícitamente en E66.8 CIE-10 OMS Vol. 1."
+  },
+  "ASFIXIA POR BRONCOASPIRACION": {
+    "code": "W809",
+    "label_es": "Inhalación e ingestión de otros objetos que causan obstrucción de las vías respiratorias, lugar no especificado",
+    "conf": 0.9,
+    "is_garbage": false,
+    "who_note": "Asfixia por broncoaspiración sin especificar contenido; causa accidental W80.9."
+  },
+  "ANEMIA MODERADA": {
+    "code": "D649",
+    "label_es": "Anemia de tipo no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Anemia moderada sin etiología especificada; manifestación mal definida OMS."
+  },
+  "HEMORRAGIA SUBDURAL": {
+    "code": "I620",
+    "label_es": "Hemorragia subdural (aguda) (no traumática)",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Hemorragia subdural SAI no traumática en OMS (S06.5 si traumática)."
+  },
+  "DEPRESION MENOR": {
+    "code": "F320",
+    "label_es": "Episodio depresivo leve",
+    "conf": 0.9,
+    "is_garbage": false,
+    "who_note": "Depresión menor/leve clasificada en episodio depresivo leve F32.0 OMS."
+  },
+  "DESNUTRICION CALORICO PROTEICA": {
+    "code": "E46X",
+    "label_es": "Desnutrición proteicocalórica, no especificada",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Desnutrición proteicocalórica sin grado especificado; categoría E46 sin cuarto dígito."
+  },
+  "ASFIXIA POR ASPIRACION DE CONTENIDO GASTRICO": {
+    "code": "W789",
+    "label_es": "Inhalación de contenidos gástricos, lugar no especificado",
+    "conf": 0.95,
+    "is_garbage": false,
+    "who_note": "Asfixia por inhalación de contenido gástrico; causa específica W78.9."
+  },
+  "SE DESCONOCE LA CAUSA": {
+    "code": "R99X",
+    "label_es": "Otras causas mal definidas y las no especificadas de mortalidad",
+    "conf": 0.98,
+    "is_garbage": true,
+    "who_note": "Causa desconocida declarada explícitamente; categoría OMS R99 sin subcategorías."
+  },
+  "TRAUMATISMO CERVICAL": {
+    "code": "S199",
+    "label_es": "Traumatismo del cuello, no especificado",
+    "conf": 0.92,
+    "is_garbage": true,
+    "who_note": "Traumatismo cervical sin causa externa; no válido como básica OMS."
+  },
+  "AHOGAMIENTO": {
+    "code": "W749",
+    "label_es": "Ahogamiento y sumersión no especificados, lugar no especificado",
+    "conf": 0.93,
+    "is_garbage": false,
+    "who_note": "Ahogamiento sin intención declarada; regla OMS asume accidental W74.9."
+  },
+  "FRACTURA DE BASE Y BOVEDA CRANEANA": {
+    "code": "S027",
+    "label_es": "Fracturas múltiples que comprometen el cráneo y los huesos de la cara",
+    "conf": 0.92,
+    "is_garbage": true,
+    "who_note": "Fracturas craneales múltiples (base y bóveda) sin causa externa OMS."
+  },
+  "ALZHEIMER": {
+    "code": "G309",
+    "label_es": "Enfermedad de Alzheimer, no especificada",
+    "conf": 0.98,
+    "is_garbage": false,
+    "who_note": "Enfermedad de Alzheimer sin especificar inicio precoz o tardío; G30.9."
+  },
+  "ASFIXIA MECANICA POR ASPIRACION": {
+    "code": "W809",
+    "label_es": "Inhalación e ingestión de otros objetos que causan obstrucción de las vías respiratorias, lugar no especificado",
+    "conf": 0.9,
+    "is_garbage": false,
+    "who_note": "Asfixia mecánica por aspiración sin especificar contenido; causa W80.9."
+  },
+  "ARTRITIS REUMATOIDEA": {
+    "code": "M069",
+    "label_es": "Artritis reumatoide, no especificada",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Artritis reumatoide sin especificar seropositividad ni afectación sistémica; M06.9."
+  },
+  "POLITRAUMATIZADA": {
+    "code": "T07X",
+    "label_es": "Traumatismos múltiples, no especificados",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Lesiones múltiples sin causa externa; requiere código capítulo XX OMS."
+  },
+  "INSUFICIENCIA RESPIRATORIO": {
+    "code": "J969",
+    "label_es": "Insuficiencia respiratoria, no especificada",
+    "conf": 0.96,
+    "is_garbage": true,
+    "who_note": "Error tipográfico de insuficiencia respiratoria SAI; mecanismo terminal basura."
+  },
+  "TRAUMATISMO CRANEO ENCEFALICO CERRADO": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "TEC cerrado sin causa externa; código S/T no básico OMS."
+  },
+  "PIE DIABETICO": {
+    "code": "E145",
+    "label_es": "Diabetes mellitus no especificada, con complicaciones circulatorias periféricas",
+    "conf": 0.94,
+    "is_garbage": false,
+    "who_note": "Pie diabético sin tipo de diabetes; complicaciones periféricas E14.5."
+  },
+  "OBSTRUCCION DE VIAS AEREAS": {
+    "code": "J988",
+    "label_es": "Otros trastornos respiratorios especificados",
+    "conf": 0.87,
+    "is_garbage": true,
+    "who_note": "Obstrucción de vías aéreas sin causa subyacente; mecanismo intermedio."
+  },
+  "PERITONITIS GENERALIZADA": {
+    "code": "K650",
+    "label_es": "Peritonitis aguda",
+    "conf": 0.95,
+    "is_garbage": true,
+    "who_note": "Peritonitis generalizada en K65.0; complicación intermedia que requiere foco."
+  },
+  "LUPUS ERITEMATOSO SISTEMICO": {
+    "code": "M329",
+    "label_es": "Lupus eritematoso sistémico, sin otra especificación",
+    "conf": 0.98,
+    "is_garbage": false,
+    "who_note": "Enfermedad autoinmune sistémica específica; causa básica válida M32.9."
+  },
+  "CANCER NO ESPECIFICADO": {
+    "code": "C809",
+    "label_es": "Tumor maligno de sitio primario no especificado",
+    "conf": 0.96,
+    "is_garbage": true,
+    "who_note": "Neoplasia maligna sin sitio primario; código mal definido en mortalidad."
+  },
+  "TRAUMATISMO TORACICO ABIERTO POR PAF": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Trauma torácico por PAF sin intención declarada; causa Y24.9."
+  },
+  "TRAUMATISMOS POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Lesiones por PAF sin intención declarada; OMS prioriza Y24.9."
+  },
+  "ASFIXIA BRONCOASPIRATIVA": {
+    "code": "W809",
+    "label_es": "Inhalación e ingestión de otros objetos que causan obstrucción de las vías respiratorias, lugar no especificado",
+    "conf": 0.9,
+    "is_garbage": false,
+    "who_note": "Asfixia broncoaspirativa sin especificar contenido; causa accidental W80.9."
+  },
+  "DESORDEN CEREBRO VASCULAR": {
+    "code": "I64X",
+    "label_es": "Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",
+    "conf": 0.95,
+    "is_garbage": false,
+    "who_note": "Sinónimo peruano (DCV) de ACV agudo; categoría I64 sin subcategorías."
+  },
+  "IMPRECISABLE POR AVANZADO ESTADO DE PUTREFACCION": {
+    "code": "R99X",
+    "label_es": "Otras causas mal definidas y las no especificadas de mortalidad",
+    "conf": 0.98,
+    "is_garbage": true,
+    "who_note": "Causa indeterminada por putrefacción avanzada; código estándar OMS R99."
+  },
+  "TROMBOEMBOLIA PULMONAR": {
+    "code": "I269",
+    "label_es": "Embolia pulmonar sin mención de corazón pulmonar agudo",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Embolia pulmonar aguda SAI; diagnóstico vascular específico I26.9."
+  },
+  "TRAUMATISMOS MULTIPLES POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Traumatismos múltiples por PAF sin intención declarada; causa Y24.9."
+  },
+  "CANCER DE VIAS BILIARES": {
+    "code": "C249",
+    "label_es": "Tumor maligno de las vías biliares, parte no especificada",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Neoplasia maligna de vías biliares sin sublocalización; causa C24.9."
+  },
+  "PANCITOPENIA": {
+    "code": "D619",
+    "label_es": "Anemia aplástica, sin otra especificación",
+    "conf": 0.92,
+    "is_garbage": true,
+    "who_note": "Pancitopenia adquirida en D61.9 OMS; manifestación hematológica sin etiología."
+  },
+  "INSUFICIENCIA RENAL TERMINAL": {
+    "code": "N185",
+    "label_es": "Enfermedad renal crónica, estadio 5",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Enfermedad renal crónica terminal clasificada en N18.5 CIE-10 OMS."
+  },
+  "METASTASIS HEPATICA": {
+    "code": "C787",
+    "label_es": "Tumor maligno secundario del hígado y de las vías biliares intrahepáticas",
+    "conf": 0.98,
+    "is_garbage": true,
+    "who_note": "Neoplasia maligna secundaria hepática; OMS Vol. 2 busca primario."
+  },
+  "HERNIACION DE AMIGDALAS CEREBELOSAS": {
+    "code": "G935",
+    "label_es": "Compresión del encéfalo",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Herniación cerebelosa en G93.5; mecanismo neurológico terminal sin causa."
+  },
+  "IMPRECISABLE POR AVANZADO ESTADO DE DESCOMPOSICION ORGANICA": {
+    "code": "R99X",
+    "label_es": "Otras causas mal definidas y las no especificadas de mortalidad",
+    "conf": 0.98,
+    "is_garbage": true,
+    "who_note": "Causa indeterminada por descomposición orgánica avanzada; código OMS R99."
+  },
+  "TRAUMATISMO TORACOABDOMINAL ABIERTO": {
+    "code": "T068",
+    "label_es": "Otros traumatismos especificados que afectan múltiples regiones del cuerpo",
+    "conf": 0.86,
+    "is_garbage": true,
+    "who_note": "Traumatismo abierto tórax-abdomen sin causa externa; no básico OMS."
+  },
+  "ENFERMEDAD CEREBRO VASCULAR HEMORRAGICO": {
+    "code": "I619",
+    "label_es": "Hemorragia intraencefálica, no especificada",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "ECV hemorrágica sin localización especificada; causa cerebrovascular válida I61.9."
+  },
+  "PIELONEFRITIS": {
+    "code": "N12X",
+    "label_es": "Nefritis tubulointersticial, no especificada como aguda o crónica",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Pielonefritis SAI incluida en N12 sin subcategorías; causa válida."
+  },
+  "CARCINOMATOSIS PERITONEAL": {
+    "code": "C786",
+    "label_es": "Tumor maligno secundario del retroperitoneo y del peritoneo",
+    "conf": 0.97,
+    "is_garbage": true,
+    "who_note": "Siembra neoplásica secundaria peritoneal; OMS Vol. 2 busca primario."
+  },
+  "PORTADOR DE MARCAPASO": {
+    "code": "Z950",
+    "label_es": "Presencia de marcapaso cardíaco",
+    "conf": 0.98,
+    "is_garbage": true,
+    "who_note": "Presencia de dispositivo capítulo XXI; nunca válida como causa básica."
+  },
+  "CANCER PULMONAR AVANZADO TERMINAL": {
+    "code": "C349",
+    "label_es": "Tumor maligno de los bronquios o del pulmón, parte no especificada",
+    "conf": 0.98,
+    "is_garbage": false,
+    "who_note": "Neoplasia maligna pulmonar sin sublocalización; causa básica válida C34.9."
+  },
+  "TRAUMATISMO CRANEOENCEFALICO POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "TEC por PAF sin intención declarada; OMS prioriza Y24.9."
+  },
+  "PERITONITIS BACTERIANA ESPONTANEA": {
+    "code": "K650",
+    "label_es": "Peritonitis aguda",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Peritonitis bacteriana espontánea; complicación intermedia frecuente de cirrosis hepática."
+  },
+  "IMPRECISABLE POR AVANZADO ESTADO DE DESCOMPOSICION": {
+    "code": "R99X",
+    "label_es": "Otras causas mal definidas y las no especificadas de mortalidad",
+    "conf": 0.98,
+    "is_garbage": true,
+    "who_note": "Causa indeterminada por descomposición avanzada; código estándar OMS R99."
+  },
+  "TRAUMA ABDOMINAL CERRADO": {
+    "code": "S399",
+    "label_es": "Traumatismo no especificado del abdomen, de la región lumbosacra y de la pelvis",
+    "conf": 0.92,
+    "is_garbage": true,
+    "who_note": "Traumatismo abdominal sin causa externa; no válido como básica OMS."
+  },
+  "POLITRAUMATIZADO POR ACCIDENTE DE TRANSITO": {
+    "code": "V892",
+    "label_es": "Persona lesionada en accidente de tránsito, de vehículo de motor no especificado",
+    "conf": 0.92,
+    "is_garbage": false,
+    "who_note": "Politraumatismo por accidente de tránsito; OMS prioriza causa V89.2."
+  },
+  "INSUFICIENCIA CARDIORESPIRATORIA": {
+    "code": "R092",
+    "label_es": "Paro respiratorio",
+    "conf": 0.95,
+    "is_garbage": true,
+    "who_note": "Insuficiencia cardiorrespiratoria en R09.2 OMS; mecanismo terminal mal definido."
+  },
+  "ASFIXIA MECANICA POR SOFOCACION INTERNA": {
+    "code": "W849",
+    "label_es": "Obstrucción no especificada de la respiración, lugar no especificado",
+    "conf": 0.87,
+    "is_garbage": false,
+    "who_note": "Sofocación mecánica interna sin agente ni intención; causa W84.9."
+  },
+  "TRAUMATISMO CRANEO ENCEFALICO POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "TEC por PAF sin intención declarada; OMS prioriza Y24.9."
+  },
+  "ESTADO AVANZADO DE DESCOMPOSICION": {
+    "code": "R99X",
+    "label_es": "Otras causas mal definidas y las no especificadas de mortalidad",
+    "conf": 0.97,
+    "is_garbage": true,
+    "who_note": "Descomposición cadavérica que impide diagnóstico; categoría mal definida R99."
+  },
+  "ULCERAS DE DECUBITO": {
+    "code": "L899",
+    "label_es": "Úlcera de decúbito y área de presión, no especificada",
+    "conf": 0.96,
+    "is_garbage": true,
+    "who_note": "Úlceras por presión secundarias a inmovilidad; complicación intermedia no causal."
+  },
+  "HIDROCEFALIA": {
+    "code": "G919",
+    "label_es": "Hidrocefalia, no especificada",
+    "conf": 0.95,
+    "is_garbage": true,
+    "who_note": "Hidrocefalia sin especificar congénita ni etiología; complicación neurológica intermedia."
+  },
+  "LACERACION Y HEMORRAGIA ENCEFALICA": {
+    "code": "S062",
+    "label_es": "Traumatismo cerebral difuso",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Laceración y hemorragia cerebral sin causa externa; no básica OMS."
+  },
+  "LACERACION Y HEMORRAGIA ENCEFALICA POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Lesión encefálica por PAF sin intención declarada; causa Y24.9."
+  },
+  "DESNUTRICION PROTEICO CALORICA": {
+    "code": "E46X",
+    "label_es": "Desnutrición proteicocalórica, no especificada",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Desnutrición proteicocalórica sin grado especificado; E46 sin cuarto dígito."
+  },
+  "FALLA HEPATICA": {
+    "code": "K729",
+    "label_es": "Insuficiencia hepática, no especificada",
+    "conf": 0.96,
+    "is_garbage": true,
+    "who_note": "Insuficiencia hepática sin etiología ni cronicidad; mecanismo terminal basura."
+  },
+  "SINDROME CONSUNTIVO": {
+    "code": "R64X",
+    "label_es": "Caquexia",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Síndrome consuntivo o caquexia sin causa; R64 sin subcategorías."
+  },
+  "FALLA ORGANICA SISTEMICA": {
+    "code": "R688",
+    "label_es": "Otros síntomas y signos generales especificados",
+    "conf": 0.9,
+    "is_garbage": true,
+    "who_note": "Falla orgánica sistémica (FMO); mecanismo terminal mal definido OMS."
+  },
+  "TRAUMATISMO CRANEOENCEFALICO ABIERTO": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "TEC abierto sin causa externa; lesión no básica OMS."
+  },
+  "LACERACION DE MASA ENCEFALICA": {
+    "code": "S062",
+    "label_es": "Traumatismo cerebral difuso",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Laceración encefálica traumática sin causa externa; no válida como básica."
+  },
+  "INGESTA DE SUSTANCIA TOXICA": {
+    "code": "Y199",
+    "label_es": "Envenenamiento por y exposición a otros productos químicos y sustancias nocivas, y los no especificados, de intención no determinada, lugar no especificado",
+    "conf": 0.87,
+    "is_garbage": true,
+    "who_note": "Ingesta tóxica sin agente ni intención especificada; causa Y19.9."
+  },
+  "CONTUSION ENCEFALICA": {
+    "code": "S062",
+    "label_es": "Traumatismo cerebral difuso",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Contusión cerebral SAI sin causa externa; no válida como básica."
+  },
+  "FRACTURAS EN CRANEO": {
+    "code": "S029",
+    "label_es": "Fractura del cráneo y de los huesos de la cara, parte no especificada",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Fractura craneal sin causa externa; no válida como básica OMS."
+  },
+  "ENFERMEDAD CEREBRO VASCULAR ISQUEMICO": {
+    "code": "I639",
+    "label_es": "Infarto cerebral, no especificado",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "ECV isquémica sin especificar trombosis o embolia; causa I63.9."
+  },
+  "ASFIXIA": {
+    "code": "R090",
+    "label_es": "Asfixia",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Asfixia sin mecanismo externo ni clínico; síntoma mal definido OMS."
+  },
+  "COMA HEPATICO": {
+    "code": "K729",
+    "label_es": "Insuficiencia hepática, no especificada",
+    "conf": 0.95,
+    "is_garbage": true,
+    "who_note": "Coma hepático en K72.9; manifestación terminal sin etiología hepática."
+  },
+  "TRAUMATISMOS CORPORALES MULTIPLES POR SUCESO DE TRANSITO": {
+    "code": "V892",
+    "label_es": "Persona lesionada en accidente de tránsito, de vehículo de motor no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Traumatismos múltiples por tránsito; OMS prioriza causa externa V89.2."
+  },
+  "CANCER DE PROSTATA AVANZADO TERMINAL": {
+    "code": "C61X",
+    "label_es": "Tumor maligno de la próstata",
+    "conf": 0.99,
+    "is_garbage": false,
+    "who_note": "Neoplasia maligna prostática específica; categoría C61 sin cuarto dígito."
+  },
+  "OCLUSION INTESTINAL": {
+    "code": "K566",
+    "label_es": "Otras obstrucciones intestinales y las no especificadas",
+    "conf": 0.95,
+    "is_garbage": false,
+    "who_note": "Oclusión intestinal SAI; código digestivo válido OMS K56.6."
+  },
+  "MACROSCOPICAMENTE IMPRECISABLE POR AVANZADO ESTADO DE DESCOMPOSICION ORGANICA": {
+    "code": "R99X",
+    "label_es": "Otras causas mal definidas y las no especificadas de mortalidad",
+    "conf": 0.98,
+    "is_garbage": true,
+    "who_note": "Causa macroscópicamente imprecisable por putrefacción avanzada; código OMS R99."
+  },
+  "CARDIOPATIA HIPERTENSIVA": {
+    "code": "I119",
+    "label_es": "Enfermedad cardíaca hipertensiva sin insuficiencia cardíaca (congestiva)",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Cardiopatía hipertensiva sin mencionar insuficiencia cardíaca; causa válida I11.9."
+  },
+  "HERNIACION DE AMIGDALAS CEREBELOSAS Y COMPRESION BULBAR": {
+    "code": "G935",
+    "label_es": "Compresión del encéfalo",
+    "conf": 0.95,
+    "is_garbage": true,
+    "who_note": "Herniación amigdalina con compresión bulbar; mecanismo neurológico terminal basura."
+  },
+  "HEMOTORAX BILATERAL": {
+    "code": "J942",
+    "label_es": "Hemotórax",
+    "conf": 0.85,
+    "is_garbage": true,
+    "who_note": "Hemotórax bilateral sin mención traumática en texto (S27.1 traumático)."
+  },
+  "ANOXIA": {
+    "code": "R090",
+    "label_es": "Asfixia",
+    "conf": 0.91,
+    "is_garbage": true,
+    "who_note": "Anoxia SAI indexada en R09.0 OMS Vol. 3; mecanismo terminal."
+  },
+  "GRAN QUEMADO": {
+    "code": "T300",
+    "label_es": "Quemadura de región del cuerpo no especificada, grado no especificado",
+    "conf": 0.9,
+    "is_garbage": true,
+    "who_note": "Quemadura extensa sin sitio, grado ni causa externa; capítulo XIX."
+  },
+  "ASPIRACION DE CONTENIDO GASTRICO": {
+    "code": "W789",
+    "label_es": "Inhalación de contenidos gástricos, lugar no especificado",
+    "conf": 0.94,
+    "is_garbage": false,
+    "who_note": "Inhalación de contenido gástrico; causa externa accidental específica W78.9."
+  },
+  "INTOXICACION POR SUSTANCIA A DETERMINAR": {
+    "code": "Y199",
+    "label_es": "Envenenamiento por y exposición a otros productos químicos y sustancias nocivas, y los no especificados, de intención no determinada, lugar no especificado",
+    "conf": 0.88,
+    "is_garbage": true,
+    "who_note": "Intoxicación con sustancia e intención por determinar; mal definida Y19.9."
+  },
+  "MUERTE CEREBRAL": {
+    "code": "G938",
+    "label_es": "Otros trastornos especificados del encéfalo",
+    "conf": 0.86,
+    "is_garbage": true,
+    "who_note": "Estado neurológico terminal sin diagnóstico causal; requiere lesión subyacente."
+  },
+  "ASFIXIA MECANICA POR AHOGAMIENTO": {
+    "code": "W749",
+    "label_es": "Ahogamiento y sumersión no especificados, lugar no especificado",
+    "conf": 0.93,
+    "is_garbage": false,
+    "who_note": "Ahogamiento sin intención declarada; regla OMS asume accidental W74.9."
+  },
+  "LACERACION PULMONAR Y CARDIACA": {
+    "code": "S277",
+    "label_es": "Traumatismos múltiples de órganos intratorácicos",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Lesiones múltiples intratorácicas sin causa externa; no básicas OMS."
+  },
+  "HERIDA PENETRANTE EN CABEZA POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Herida craneal por PAF sin intención declarada; causa Y24.9."
+  },
+  "HEMORRAGIA SUB ARACNOIDEA": {
+    "code": "I609",
+    "label_es": "Hemorragia subaracnoidea, no especificada",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Hemorragia subaracnoidea no traumática SAI; causa cerebrovascular válida I60.9."
+  },
+  "FALLA RESPIRATORIA": {
+    "code": "J969",
+    "label_es": "Insuficiencia respiratoria, no especificada",
+    "conf": 0.96,
+    "is_garbage": true,
+    "who_note": "Insuficiencia respiratoria SAI; mecanismo terminal mal definido en mortalidad."
+  },
+  "ACCIDENTE CEREBRO VASCULAR ISQUEMICO": {
+    "code": "I639",
+    "label_es": "Infarto cerebral, no especificado",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "ACV isquémico sin especificar trombosis o embolia; causa I63.9."
+  },
+  "LINFOMA": {
+    "code": "C859",
+    "label_es": "Linfoma no Hodgkin, no especificado",
+    "conf": 0.94,
+    "is_garbage": false,
+    "who_note": "Linfoma SAI indexado en C85.9 según índice OMS Vol. 3."
+  },
+  "CIRROSIS": {
+    "code": "K746",
+    "label_es": "Otras cirrosis del hígado y las no especificadas",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Cirrosis hepática SAI sin especificar etiología; causa válida K74.6."
+  },
+  "TRAUMATISMO TORAXICO ABIERTO": {
+    "code": "S219",
+    "label_es": "Herida del tórax, parte no especificada",
+    "conf": 0.9,
+    "is_garbage": true,
+    "who_note": "Error ortográfico de trauma torácico abierto sin causa externa."
+  },
+  "LACERACION ENCEFALICA POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Laceración cerebral por PAF sin intención declarada; causa Y24.9."
+  },
+  "LACERACION PULMONAR Y HEPATICA": {
+    "code": "T065",
+    "label_es": "Traumatismos de órganos intratorácicos con órganos intraabdominales y pélvicos",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Lesión combinada toracoabdominal visceral sin causa externa; no básica."
+  },
+  "TRAUMA CRANEO ENCEFALICO SEVERO": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "TEC severo sin causa externa; código S/T no básico OMS."
+  },
+  "ULCERA DE DECUBITO": {
+    "code": "L899",
+    "label_es": "Úlcera de decúbito y área de presión, no especificada",
+    "conf": 0.96,
+    "is_garbage": true,
+    "who_note": "Úlcera por decúbito secundaria a postración; complicación intermedia no causal."
+  },
+  "FALLA CARDIACA CRONICA": {
+    "code": "I509",
+    "label_es": "Insuficiencia cardíaca, no especificada",
+    "conf": 0.96,
+    "is_garbage": true,
+    "who_note": "Insuficiencia cardíaca crónica sin etiología; código intermedio basura GBD."
+  },
+  "CANCER HEPATICO AVANZADO TERMINAL": {
+    "code": "C229",
+    "label_es": "Tumor maligno del hígado, no especificado",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Neoplasia maligna hepática sin subtipo histológico; causa válida C22.9."
+  },
+  "POLITRAUMATISMO POR ACCIDENTE DE TRANSITO": {
+    "code": "V892",
+    "label_es": "Persona lesionada en accidente de tránsito, de vehículo de motor no especificado",
+    "conf": 0.92,
+    "is_garbage": false,
+    "who_note": "Politraumatismo por accidente de tránsito; OMS prioriza causa V89.2."
+  },
+  "HEMOTORAX Y HEMOPERITONEO": {
+    "code": "T065",
+    "label_es": "Traumatismos de órganos intratorácicos con órganos intraabdominales y pélvicos",
+    "conf": 0.85,
+    "is_garbage": true,
+    "who_note": "Hemorragia cavitaria toracoabdominal sin causa externa; mecanismo intermedio."
+  },
+  "ASFIXIA POR AHOGAMIENTO": {
+    "code": "W749",
+    "label_es": "Ahogamiento y sumersión no especificados, lugar no especificado",
+    "conf": 0.93,
+    "is_garbage": false,
+    "who_note": "Ahogamiento sin intención declarada; regla OMS asume accidental W74.9."
+  },
+  "CONGESTION MULTIVICERAL": {
+    "code": "R688",
+    "label_es": "Otros síntomas y signos generales especificados",
+    "conf": 0.8,
+    "is_garbage": true,
+    "who_note": "Error tipográfico de congestión multivisceral; hallazgo agónico inespecífico."
+  },
+  "CANCER UTERINO": {
+    "code": "C55X",
+    "label_es": "Tumor maligno del útero, parte no especificada",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Neoplasia maligna uterina sin porción especificada; C55 sin subcategorías."
+  },
+  "TRAUMATISMO ABDOMINAL ABIERTO POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Trauma abdominal por PAF sin intención declarada; causa Y24.9."
+  },
+  "ULCERA GASTRICA": {
+    "code": "K259",
+    "label_es": "Úlcera gástrica, no especificada como aguda ni crónica, sin hemorragia ni perforación",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Úlcera gástrica SAI sin hemorragia ni perforación; código K25.9."
+  },
+  "ULCERA POR PRESION": {
+    "code": "L899",
+    "label_es": "Úlcera de decúbito y área de presión, no especificada",
+    "conf": 0.96,
+    "is_garbage": true,
+    "who_note": "Úlcera por presión secundaria a encamamiento; complicación intermedia no causal."
+  },
+  "SECUELA DE ACCIDENTE CEREBROVASCULAR": {
+    "code": "I694",
+    "label_es": "Secuelas de accidente vascular encefálico, no especificado como hemorrágico o isquémico",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Secuela de ACV no especificado; causa básica válida I69.4."
+  },
+  "HEMORRAGIA INTRACRANEANA": {
+    "code": "I629",
+    "label_es": "Hemorragia intracraneal (no traumática), no especificada",
+    "conf": 0.92,
+    "is_garbage": false,
+    "who_note": "Hemorragia intracraneal SAI no traumática según índice OMS Vol. 3."
+  },
+  "PERFORACION CARDIACA": {
+    "code": "S268",
+    "label_es": "Otros traumatismos del corazón",
+    "conf": 0.91,
+    "is_garbage": true,
+    "who_note": "Perforación cardíaca traumática sin hemopericardio ni causa externa OMS."
+  },
+  "LACERACION ENCEFALICA SEVERA": {
+    "code": "S062",
+    "label_es": "Traumatismo cerebral difuso",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Laceración cerebral severa sin causa externa; no válida como básica."
+  },
+  "ULCERAS POR PRESION": {
+    "code": "L899",
+    "label_es": "Úlcera de decúbito y área de presión, no especificada",
+    "conf": 0.96,
+    "is_garbage": true,
+    "who_note": "Úlceras por presión secundarias a inmovilidad; complicación intermedia no causal."
+  },
+  "CIRROCIS HEPATICA": {
+    "code": "K746",
+    "label_es": "Otras cirrosis del hígado y las no especificadas",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Error tipográfico de cirrosis hepática SAI; causa básica válida K74.6."
+  },
+  "ENFERMEDAD RENAL": {
+    "code": "N289",
+    "label_es": "Trastorno del riñón y del uréter, no especificado",
+    "conf": 0.89,
+    "is_garbage": true,
+    "who_note": "Enfermedad renal sin especificar agudeza, cronicidad ni etiología; mal definida."
+  },
+  "CANCER CEREBRAL": {
+    "code": "C719",
+    "label_es": "Tumor maligno del encéfalo, parte no especificada",
+    "conf": 0.98,
+    "is_garbage": false,
+    "who_note": "Neoplasia maligna encefálica sin especificar lóbulo; causa válida C71.9."
+  },
+  "TRAUMATISMO TORACICO": {
+    "code": "S299",
+    "label_es": "Traumatismo no especificado del tórax",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Traumatismo torácico sin causa externa; no válido como básica OMS."
+  },
+  "ASFIXIA MECANICA AHORCAMIENTO": {
+    "code": "Y209",
+    "label_es": "Ahorcamiento, estrangulamiento y sofocación, de intención no determinada, lugar no especificado",
+    "conf": 0.88,
+    "is_garbage": false,
+    "who_note": "Ahorcamiento forense sin intención declarada; causa externa Y20.9."
+  },
+  "TRAUMA CRANEOENCEFALICO SEVERO": {
+    "code": "S069",
+    "label_es": "Traumatismo intracraneal, no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "TEC severo sin causa externa; código S/T no básico OMS."
+  },
+  "LINFOMA NO HODKING": {
+    "code": "C859",
+    "label_es": "Linfoma no Hodgkin, no especificado",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Error ortográfico de linfoma no Hodgkin; causa básica válida C85.9."
+  },
+  "COLANGIOCARCINOMA": {
+    "code": "C221",
+    "label_es": "Carcinoma de conductos biliares intrahepáticos",
+    "conf": 0.98,
+    "is_garbage": false,
+    "who_note": "Colangiocarcinoma SAI incluido explícitamente en C22.1 CIE-10 OMS."
+  },
+  "TRAUMATISMO ENCEFALO CRANEANO POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "TEC por PAF sin intención declarada; OMS prioriza Y24.9."
+  },
+  "TRAUMATISMO ABDOMINAL ABIERTO": {
+    "code": "S318",
+    "label_es": "Herida de otras partes y de las no especificadas del abdomen",
+    "conf": 0.88,
+    "is_garbage": true,
+    "who_note": "Traumatismo abdominal abierto sin causa externa; no básico OMS."
+  },
+  "INFECCION POR VIH": {
+    "code": "B24X",
+    "label_es": "Enfermedad por virus de la inmunodeficiencia humana [VIH], sin otra especificación",
+    "conf": 0.98,
+    "is_garbage": false,
+    "who_note": "Enfermedad por VIH SAI en mortalidad; B24 sin subcategorías."
+  },
+  "ULCERA PEPTICA": {
+    "code": "K279",
+    "label_es": "Úlcera péptica, de sitio no especificado, no especificada como aguda ni crónica, sin hemorragia ni perforación",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Úlcera péptica SAI sin hemorragia ni perforación; causa K27.9."
+  },
+  "ASFIXIA POR SOFOCACION": {
+    "code": "W849",
+    "label_es": "Obstrucción no especificada de la respiración, lugar no especificado",
+    "conf": 0.87,
+    "is_garbage": false,
+    "who_note": "Sofocación sin mecanismo específico ni intención; causa externa W84.9."
+  },
+  "TRAUMA TORACO ABDOMINAL CERRADO": {
+    "code": "T068",
+    "label_es": "Otros traumatismos especificados que afectan múltiples regiones del cuerpo",
+    "conf": 0.86,
+    "is_garbage": true,
+    "who_note": "Traumatismo cerrado tórax-abdomen sin causa externa; no básico OMS."
+  },
+  "CAUSA DE MUERTE DESCONOCIDA": {
+    "code": "R99X",
+    "label_es": "Otras causas mal definidas y las no especificadas de mortalidad",
+    "conf": 0.99,
+    "is_garbage": true,
+    "who_note": "Causa de mortalidad explícitamente desconocida; categoría estándar OMS R99."
+  },
+  "TRAUMATISMOS MULTIPLES POR PROYECTILES DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Lesiones múltiples por PAF sin intención declarada; causa Y24.9."
+  },
+  "COLEDOCOLITIASIS": {
+    "code": "K805",
+    "label_es": "Cálculo de conducto biliar sin colangitis ni colecistitis",
+    "conf": 0.97,
+    "is_garbage": false,
+    "who_note": "Coledocolitiasis sin colangitis ni colecistitis; código exacto K80.5."
+  },
+  "SINDROME LINFOPROLIFERATIVO": {
+    "code": "D479",
+    "label_es": "Tumor de comportamiento incierto o desconocido del tejido linfático, de los órganos hematopoyéticos y de tejidos afines, no especificado",
+    "conf": 0.94,
+    "is_garbage": false,
+    "who_note": "Enfermedad linfoproliferativa SAI incluida explícitamente en D47.9 OMS."
+  },
+  "ASFIXIA POR SUMERCION": {
+    "code": "W749",
+    "label_es": "Ahogamiento y sumersión no especificados, lugar no especificado",
+    "conf": 0.92,
+    "is_garbage": false,
+    "who_note": "Error ortográfico de sumersión sin intención declarada; accidental W74.9."
+  },
+  "INTOXICACION POR SUSTANCIA QUIMICA A DETERMINAR": {
+    "code": "Y199",
+    "label_es": "Envenenamiento por y exposición a otros productos químicos y sustancias nocivas, y los no especificados, de intención no determinada, lugar no especificado",
+    "conf": 0.89,
+    "is_garbage": true,
+    "who_note": "Intoxicación química sin agente ni intención; mal definida Y19.9."
+  },
+  "TRAUMATISMO CEFALICO": {
+    "code": "S099",
+    "label_es": "Traumatismo de la cabeza, no especificado",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Traumatismo cefálico sin causa externa; no válido como básica OMS."
+  },
+  "CONTUSION Y LACERACION ENCEFALICA CON HEMORRAGIA SUBARACNOIDEA": {
+    "code": "S062",
+    "label_es": "Traumatismo cerebral difuso",
+    "conf": 0.92,
+    "is_garbage": true,
+    "who_note": "Trauma cerebral difuso con HSA sin causa externa; no básico."
+  },
+  "HERIDA PERFORANTE EN TORAX POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Herida torácica por PAF sin intención declarada; causa Y24.9."
+  },
+  "CRISIS ASMATICA": {
+    "code": "J46X",
+    "label_es": "Estado asmático",
+    "conf": 0.93,
+    "is_garbage": false,
+    "who_note": "Crisis asmática aguda mortal en estado asmático J46 sin subcategorías."
+  },
+  "HERIDA PERFORANTE EN CABEZA POR PROYECTIL DE ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Herida craneal por PAF sin intención declarada; causa Y24.9."
+  },
+  "TRAUMATISMO VERTEBRO MEDULAR CERVICAL": {
+    "code": "S141",
+    "label_es": "Otros traumatismos y los no especificados de la médula espinal cervical",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Lesión medular cervical sin causa externa; no válida como básica."
+  },
+  "ASPIRACION POR REGURGITACION DE CONTENIDO GASTRICO": {
+    "code": "W789",
+    "label_es": "Inhalación de contenidos gástricos, lugar no especificado",
+    "conf": 0.95,
+    "is_garbage": false,
+    "who_note": "Regurgitación y aspiración de contenido gástrico; causa específica W78.9."
+  },
+  "ASFIXIA ASPIRATIVA": {
+    "code": "W809",
+    "label_es": "Inhalación e ingestión de otros objetos que causan obstrucción de las vías respiratorias, lugar no especificado",
+    "conf": 0.9,
+    "is_garbage": false,
+    "who_note": "Asfixia aspirativa sin especificar contenido; causa accidental W80.9."
+  },
+  "INSUFICIENCIA VENTILATORIA": {
+    "code": "J969",
+    "label_es": "Insuficiencia respiratoria, no especificada",
+    "conf": 0.94,
+    "is_garbage": true,
+    "who_note": "Sinónimo de insuficiencia respiratoria SAI; mecanismo terminal basura OMS."
+  },
+  "CANCER DE MAMA AVANZADO TERMINAL": {
+    "code": "C509",
+    "label_es": "Tumor maligno de la mama, parte no especificada",
+    "conf": 0.98,
+    "is_garbage": false,
+    "who_note": "Neoplasia maligna mamaria sin cuadrante especificado; causa válida C50.9."
+  },
+  "TRAUMATISMO VERTEBROMEDULAR": {
+    "code": "T093",
+    "label_es": "Traumatismo de la médula espinal, nivel no especificado",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Traumatismo medular sin nivel ni causa externa; no básico OMS."
+  },
+  "POLITRAUMATISMO POR HECHO DE TRANSITO": {
+    "code": "V892",
+    "label_es": "Persona lesionada en accidente de tránsito, de vehículo de motor no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Politraumatismo por hecho de tránsito; OMS prioriza causa V89.2."
+  },
+  "TRAUMATISMOS MULTIPLES POR ARMA DE FUEGO": {
+    "code": "Y249",
+    "label_es": "Disparo de otras armas de fuego, y las no especificadas, de intención no determinada, lugar no especificado",
+    "conf": 0.91,
+    "is_garbage": false,
+    "who_note": "Lesiones múltiples por arma de fuego sin intención; causa Y24.9."
+  },
+  "TRAUMATISMO VERTEBRO MEDULAR": {
+    "code": "T093",
+    "label_es": "Traumatismo de la médula espinal, nivel no especificado",
+    "conf": 0.93,
+    "is_garbage": true,
+    "who_note": "Traumatismo medular sin nivel ni causa externa; no básico OMS."
+  },
+  "GASTROENTEROCOLITIS AGUDA": {
+    "code": "A099",
+    "label_es": "Gastroenteritis y colitis de origen no especificado",
+    "conf": 0.96,
+    "is_garbage": false,
+    "who_note": "Gastroenterocolitis aguda sin agente infeccioso especificado; causa A09.9."
+  }
+}

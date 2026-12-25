@@ -1,0 +1,802 @@
+[
+  {
+    "norm_text": "PERITONITIS BACTERIANA",
+    "count_2024_2026": 352
+  },
+  {
+    "norm_text": "TRAUMATISMO CRANEO ENCEFALICO SEVERO",
+    "count_2024_2026": 289
+  },
+  {
+    "norm_text": "CRISIS HIPERTENSIVA",
+    "count_2024_2026": 245
+  },
+  {
+    "norm_text": "METASTASIS GENERALIZADA",
+    "count_2024_2026": 192
+  },
+  {
+    "norm_text": "FRACTURA DE CRANEO",
+    "count_2024_2026": 187
+  },
+  {
+    "norm_text": "METASTASIS",
+    "count_2024_2026": 183
+  },
+  {
+    "norm_text": "HEMATOMA SUBDURAL",
+    "count_2024_2026": 175
+  },
+  {
+    "norm_text": "DEMENCIA SENIL",
+    "count_2024_2026": 171
+  },
+  {
+    "norm_text": "TRAUMATISMO MULTIPLE POR PROYECTIL DE ARMA DE FUEGO",
+    "count_2024_2026": 164
+  },
+  {
+    "norm_text": "CANCER DE CERVIX",
+    "count_2024_2026": 160
+  },
+  {
+    "norm_text": "COMPLICACIONES MULTIPLES",
+    "count_2024_2026": 139
+  },
+  {
+    "norm_text": "ANEMIA AGUDA",
+    "count_2024_2026": 139
+  },
+  {
+    "norm_text": "XXXX",
+    "count_2024_2026": 137
+  },
+  {
+    "norm_text": "ENCEFALOPATIA HEPATICA",
+    "count_2024_2026": 136
+  },
+  {
+    "norm_text": "DESNUTRICION",
+    "count_2024_2026": 135
+  },
+  {
+    "norm_text": "PROYECTIL DE ARMA DE FUEGO",
+    "count_2024_2026": 131
+  },
+  {
+    "norm_text": "POLITRAUMATIZADO SEVERO",
+    "count_2024_2026": 125
+  },
+  {
+    "norm_text": "DESNUTRICION CRONICA",
+    "count_2024_2026": 125
+  },
+  {
+    "norm_text": "TRAUMATISMO CRANEO ENCEFALICO GRAVE",
+    "count_2024_2026": 122
+  },
+  {
+    "norm_text": "TUMOR CEREBRAL",
+    "count_2024_2026": 120
+  },
+  {
+    "norm_text": "TRASTORNO DEL SENSORIO",
+    "count_2024_2026": 119
+  },
+  {
+    "norm_text": "TRAUMATISMO TORACICO ABIERTO",
+    "count_2024_2026": 117
+  },
+  {
+    "norm_text": "TRAUMATISMO CORPORAL MULTIPLE",
+    "count_2024_2026": 106
+  },
+  {
+    "norm_text": "HEPATOPATIA CRONICA",
+    "count_2024_2026": 100
+  },
+  {
+    "norm_text": "CANCER METASTASICO",
+    "count_2024_2026": 97
+  },
+  {
+    "norm_text": "LACERACION CEREBRAL",
+    "count_2024_2026": 97
+  },
+  {
+    "norm_text": "LACERACION CARDIACA Y PULMONAR",
+    "count_2024_2026": 94
+  },
+  {
+    "norm_text": "X-X-X-X",
+    "count_2024_2026": 94
+  },
+  {
+    "norm_text": "ANEMIA CRONICA",
+    "count_2024_2026": 92
+  },
+  {
+    "norm_text": "FALLA MULTISISTEMICA",
+    "count_2024_2026": 92
+  },
+  {
+    "norm_text": "FALLA ORGANICA MULTISISTEMICA",
+    "count_2024_2026": 90
+  },
+  {
+    "norm_text": "XXX",
+    "count_2024_2026": 90
+  },
+  {
+    "norm_text": "BRONCOASPIRACION",
+    "count_2024_2026": 88
+  },
+  {
+    "norm_text": "POLICONTUSO",
+    "count_2024_2026": 88
+  },
+  {
+    "norm_text": "LACERACION Y CONTUSION ENCEFALICA",
+    "count_2024_2026": 87
+  },
+  {
+    "norm_text": "NEUMOPATIA",
+    "count_2024_2026": 86
+  },
+  {
+    "norm_text": "A DETERMINAR",
+    "count_2024_2026": 84
+  },
+  {
+    "norm_text": "CANCER GASTRICO AVANZADO TERMINAL",
+    "count_2024_2026": 84
+  },
+  {
+    "norm_text": "DESNUTRICION CALORICA PROTEICA",
+    "count_2024_2026": 83
+  },
+  {
+    "norm_text": "CEFALEA CRONICA",
+    "count_2024_2026": 83
+  },
+  {
+    "norm_text": "TRAUMATISMO MULTIPLE POR SUCESO DE TRANSITO",
+    "count_2024_2026": 82
+  },
+  {
+    "norm_text": "INTOXICACION POR SUSTANCIA DESCONOCIDA",
+    "count_2024_2026": 81
+  },
+  {
+    "norm_text": "CANCER HEPATICO",
+    "count_2024_2026": 80
+  },
+  {
+    "norm_text": "METASTASIS MULTIPLE",
+    "count_2024_2026": 78
+  },
+  {
+    "norm_text": "CANCER DE PIEL",
+    "count_2024_2026": 78
+  },
+  {
+    "norm_text": "TRAUMATISMO CRANEOENCEFALICO GRAVE",
+    "count_2024_2026": 77
+  },
+  {
+    "norm_text": "TRAUMATISMO CRANEO ENCEFALICO ABIERTO POR PROYECTIL DE ARMA DE FUEGO",
+    "count_2024_2026": 76
+  },
+  {
+    "norm_text": "CRISIS HIPERGLICEMICA",
+    "count_2024_2026": 76
+  },
+  {
+    "norm_text": "DIABETES",
+    "count_2024_2026": 76
+  },
+  {
+    "norm_text": "HEPATOCARCINOMA",
+    "count_2024_2026": 75
+  },
+  {
+    "norm_text": "POSTRACION",
+    "count_2024_2026": 75
+  },
+  {
+    "norm_text": "CARDIOPATIA CONGENITA",
+    "count_2024_2026": 74
+  },
+  {
+    "norm_text": "PANCREATITIS AGUDA",
+    "count_2024_2026": 74
+  },
+  {
+    "norm_text": "ACCIDENTE CEREBRO VASCULAR HEMORRAGICO",
+    "count_2024_2026": 74
+  },
+  {
+    "norm_text": "POR DETERMINAR",
+    "count_2024_2026": 73
+  },
+  {
+    "norm_text": "FALLA RENAL",
+    "count_2024_2026": 73
+  },
+  {
+    "norm_text": "TROMBOSIS VENOSA PROFUNDA",
+    "count_2024_2026": 70
+  },
+  {
+    "norm_text": "TRAUMATISMO CRANEOENCEFALICO CERRADO",
+    "count_2024_2026": 68
+  },
+  {
+    "norm_text": "OBESIDAD MORBIDA",
+    "count_2024_2026": 68
+  },
+  {
+    "norm_text": "ASFIXIA POR BRONCOASPIRACION",
+    "count_2024_2026": 67
+  },
+  {
+    "norm_text": "ANEMIA MODERADA",
+    "count_2024_2026": 67
+  },
+  {
+    "norm_text": "HEMORRAGIA SUBDURAL",
+    "count_2024_2026": 66
+  },
+  {
+    "norm_text": "DEPRESION MENOR",
+    "count_2024_2026": 65
+  },
+  {
+    "norm_text": "DESNUTRICION CALORICO PROTEICA",
+    "count_2024_2026": 65
+  },
+  {
+    "norm_text": "ASFIXIA POR ASPIRACION DE CONTENIDO GASTRICO",
+    "count_2024_2026": 62
+  },
+  {
+    "norm_text": "SE DESCONOCE LA CAUSA",
+    "count_2024_2026": 62
+  },
+  {
+    "norm_text": "TRAUMATISMO CERVICAL",
+    "count_2024_2026": 61
+  },
+  {
+    "norm_text": "AHOGAMIENTO",
+    "count_2024_2026": 60
+  },
+  {
+    "norm_text": "FRACTURA DE BASE Y BOVEDA CRANEANA",
+    "count_2024_2026": 60
+  },
+  {
+    "norm_text": "ALZHEIMER",
+    "count_2024_2026": 60
+  },
+  {
+    "norm_text": "ASFIXIA MECANICA POR ASPIRACION",
+    "count_2024_2026": 59
+  },
+  {
+    "norm_text": "ARTRITIS REUMATOIDEA",
+    "count_2024_2026": 59
+  },
+  {
+    "norm_text": "POLITRAUMATIZADA",
+    "count_2024_2026": 59
+  },
+  {
+    "norm_text": "INSUFICIENCIA RESPIRATORIO",
+    "count_2024_2026": 58
+  },
+  {
+    "norm_text": "TRAUMATISMO CRANEO ENCEFALICO CERRADO",
+    "count_2024_2026": 57
+  },
+  {
+    "norm_text": "PIE DIABETICO",
+    "count_2024_2026": 57
+  },
+  {
+    "norm_text": "OBSTRUCCION DE VIAS AEREAS",
+    "count_2024_2026": 57
+  },
+  {
+    "norm_text": "PERITONITIS GENERALIZADA",
+    "count_2024_2026": 57
+  },
+  {
+    "norm_text": "LUPUS ERITEMATOSO SISTEMICO",
+    "count_2024_2026": 57
+  },
+  {
+    "norm_text": "CANCER NO ESPECIFICADO",
+    "count_2024_2026": 57
+  },
+  {
+    "norm_text": "TRAUMATISMO TORACICO ABIERTO POR PAF",
+    "count_2024_2026": 55
+  },
+  {
+    "norm_text": "TRAUMATISMOS POR PROYECTIL DE ARMA DE FUEGO",
+    "count_2024_2026": 55
+  },
+  {
+    "norm_text": "ASFIXIA BRONCOASPIRATIVA",
+    "count_2024_2026": 55
+  },
+  {
+    "norm_text": "DESORDEN CEREBRO VASCULAR",
+    "count_2024_2026": 54
+  },
+  {
+    "norm_text": "IMPRECISABLE POR AVANZADO ESTADO DE PUTREFACCION",
+    "count_2024_2026": 54
+  },
+  {
+    "norm_text": "TROMBOEMBOLIA PULMONAR",
+    "count_2024_2026": 53
+  },
+  {
+    "norm_text": "TRAUMATISMOS MULTIPLES POR PROYECTIL DE ARMA DE FUEGO",
+    "count_2024_2026": 53
+  },
+  {
+    "norm_text": "CANCER DE VIAS BILIARES",
+    "count_2024_2026": 53
+  },
+  {
+    "norm_text": "PANCITOPENIA",
+    "count_2024_2026": 53
+  },
+  {
+    "norm_text": "INSUFICIENCIA RENAL TERMINAL",
+    "count_2024_2026": 53
+  },
+  {
+    "norm_text": "METASTASIS HEPATICA",
+    "count_2024_2026": 52
+  },
+  {
+    "norm_text": "HERNIACION DE AMIGDALAS CEREBELOSAS",
+    "count_2024_2026": 52
+  },
+  {
+    "norm_text": "IMPRECISABLE POR AVANZADO ESTADO DE DESCOMPOSICION ORGANICA",
+    "count_2024_2026": 52
+  },
+  {
+    "norm_text": "TRAUMATISMO TORACOABDOMINAL ABIERTO",
+    "count_2024_2026": 52
+  },
+  {
+    "norm_text": "ENFERMEDAD CEREBRO VASCULAR HEMORRAGICO",
+    "count_2024_2026": 52
+  },
+  {
+    "norm_text": "PIELONEFRITIS",
+    "count_2024_2026": 52
+  },
+  {
+    "norm_text": "CARCINOMATOSIS PERITONEAL",
+    "count_2024_2026": 52
+  },
+  {
+    "norm_text": "PORTADOR DE MARCAPASO",
+    "count_2024_2026": 52
+  },
+  {
+    "norm_text": "CANCER PULMONAR AVANZADO TERMINAL",
+    "count_2024_2026": 51
+  },
+  {
+    "norm_text": "TRAUMATISMO CRANEOENCEFALICO POR PROYECTIL DE ARMA DE FUEGO",
+    "count_2024_2026": 51
+  },
+  {
+    "norm_text": "PERITONITIS BACTERIANA ESPONTANEA",
+    "count_2024_2026": 51
+  },
+  {
+    "norm_text": "IMPRECISABLE POR AVANZADO ESTADO DE DESCOMPOSICION",
+    "count_2024_2026": 50
+  },
+  {
+    "norm_text": "TRAUMA ABDOMINAL CERRADO",
+    "count_2024_2026": 50
+  },
+  {
+    "norm_text": "POLITRAUMATIZADO POR ACCIDENTE DE TRANSITO",
+    "count_2024_2026": 50
+  },
+  {
+    "norm_text": "INSUFICIENCIA CARDIORESPIRATORIA",
+    "count_2024_2026": 50
+  },
+  {
+    "norm_text": "ASFIXIA MECANICA POR SOFOCACION INTERNA",
+    "count_2024_2026": 49
+  },
+  {
+    "norm_text": "TRAUMATISMO CRANEO ENCEFALICO POR PROYECTIL DE ARMA DE FUEGO",
+    "count_2024_2026": 49
+  },
+  {
+    "norm_text": "ESTADO AVANZADO DE DESCOMPOSICION",
+    "count_2024_2026": 49
+  },
+  {
+    "norm_text": "ULCERAS DE DECUBITO",
+    "count_2024_2026": 49
+  },
+  {
+    "norm_text": "HIDROCEFALIA",
+    "count_2024_2026": 49
+  },
+  {
+    "norm_text": "LACERACION Y HEMORRAGIA ENCEFALICA",
+    "count_2024_2026": 48
+  },
+  {
+    "norm_text": "LACERACION Y HEMORRAGIA ENCEFALICA POR PROYECTIL DE ARMA DE FUEGO",
+    "count_2024_2026": 48
+  },
+  {
+    "norm_text": "DESNUTRICION PROTEICO CALORICA",
+    "count_2024_2026": 48
+  },
+  {
+    "norm_text": "FALLA HEPATICA",
+    "count_2024_2026": 48
+  },
+  {
+    "norm_text": "SINDROME CONSUNTIVO",
+    "count_2024_2026": 48
+  },
+  {
+    "norm_text": "FALLA ORGANICA SISTEMICA",
+    "count_2024_2026": 47
+  },
+  {
+    "norm_text": "TRAUMATISMO CRANEOENCEFALICO ABIERTO",
+    "count_2024_2026": 47
+  },
+  {
+    "norm_text": "LACERACION DE MASA ENCEFALICA",
+    "count_2024_2026": 47
+  },
+  {
+    "norm_text": "INGESTA DE SUSTANCIA TOXICA",
+    "count_2024_2026": 47
+  },
+  {
+    "norm_text": "CONTUSION ENCEFALICA",
+    "count_2024_2026": 47
+  },
+  {
+    "norm_text": "FRACTURAS EN CRANEO",
+    "count_2024_2026": 47
+  },
+  {
+    "norm_text": "ENFERMEDAD CEREBRO VASCULAR ISQUEMICO",
+    "count_2024_2026": 46
+  },
+  {
+    "norm_text": "ASFIXIA",
+    "count_2024_2026": 46
+  },
+  {
+    "norm_text": "COMA HEPATICO",
+    "count_2024_2026": 45
+  },
+  {
+    "norm_text": "TRAUMATISMOS CORPORALES MULTIPLES POR SUCESO DE TRANSITO",
+    "count_2024_2026": 45
+  },
+  {
+    "norm_text": "CANCER DE PROSTATA AVANZADO TERMINAL",
+    "count_2024_2026": 45
+  },
+  {
+    "norm_text": "OCLUSION INTESTINAL",
+    "count_2024_2026": 45
+  },
+  {
+    "norm_text": "MACROSCOPICAMENTE IMPRECISABLE POR AVANZADO ESTADO DE DESCOMPOSICION ORGANICA",
+    "count_2024_2026": 44
+  },
+  {
+    "norm_text": "CARDIOPATIA HIPERTENSIVA",
+    "count_2024_2026": 44
+  },
+  {
+    "norm_text": "HERNIACION DE AMIGDALAS CEREBELOSAS Y COMPRESION BULBAR",
+    "count_2024_2026": 44
+  },
+  {
+    "norm_text": "HEMOTORAX BILATERAL",
+    "count_2024_2026": 44
+  },
+  {
+    "norm_text": "ANOXIA",
+    "count_2024_2026": 44
+  },
+  {
+    "norm_text": "GRAN QUEMADO",
+    "count_2024_2026": 44
+  },
+  {
+    "norm_text": "ASPIRACION DE CONTENIDO GASTRICO",
+    "count_2024_2026": 44
+  },
+  {
+    "norm_text": "INTOXICACION POR SUSTANCIA A DETERMINAR",
+    "count_2024_2026": 44
+  },
+  {
+    "norm_text": "MUERTE CEREBRAL",
+    "count_2024_2026": 44
+  },
+  {
+    "norm_text": "ASFIXIA MECANICA POR AHOGAMIENTO",
+    "count_2024_2026": 43
+  },
+  {
+    "norm_text": "LACERACION PULMONAR Y CARDIACA",
+    "count_2024_2026": 43
+  },
+  {
+    "norm_text": "HERIDA PENETRANTE EN CABEZA POR PROYECTIL DE ARMA DE FUEGO",
+    "count_2024_2026": 43
+  },
+  {
+    "norm_text": "HEMORRAGIA SUB ARACNOIDEA",
+    "count_2024_2026": 43
+  },
+  {
+    "norm_text": "X-X-X",
+    "count_2024_2026": 43
+  },
+  {
+    "norm_text": "FALLA RESPIRATORIA",
+    "count_2024_2026": 43
+  },
+  {
+    "norm_text": "ACCIDENTE CEREBRO VASCULAR ISQUEMICO",
+    "count_2024_2026": 42
+  },
+  {
+    "norm_text": "LINFOMA",
+    "count_2024_2026": 42
+  },
+  {
+    "norm_text": "CIRROSIS",
+    "count_2024_2026": 42
+  },
+  {
+    "norm_text": "TRAUMATISMO TORAXICO ABIERTO",
+    "count_2024_2026": 41
+  },
+  {
+    "norm_text": "LACERACION ENCEFALICA POR PROYECTIL DE ARMA DE FUEGO",
+    "count_2024_2026": 41
+  },
+  {
+    "norm_text": "LACERACION PULMONAR Y HEPATICA",
+    "count_2024_2026": 41
+  },
+  {
+    "norm_text": "TRAUMA CRANEO ENCEFALICO SEVERO",
+    "count_2024_2026": 41
+  },
+  {
+    "norm_text": "ULCERA DE DECUBITO",
+    "count_2024_2026": 41
+  },
+  {
+    "norm_text": "FALLA CARDIACA CRONICA",
+    "count_2024_2026": 41
+  },
+  {
+    "norm_text": "CANCER HEPATICO AVANZADO TERMINAL",
+    "count_2024_2026": 40
+  },
+  {
+    "norm_text": "POLITRAUMATISMO POR ACCIDENTE DE TRANSITO",
+    "count_2024_2026": 40
+  },
+  {
+    "norm_text": "HEMOTORAX Y HEMOPERITONEO",
+    "count_2024_2026": 40
+  },
+  {
+    "norm_text": "ASFIXIA POR AHOGAMIENTO",
+    "count_2024_2026": 40
+  },
+  {
+    "norm_text": "CONGESTION MULTIVICERAL",
+    "count_2024_2026": 40
+  },
+  {
+    "norm_text": "CANCER UTERINO",
+    "count_2024_2026": 40
+  },
+  {
+    "norm_text": "TRAUMATISMO ABDOMINAL ABIERTO POR PROYECTIL DE ARMA DE FUEGO",
+    "count_2024_2026": 39
+  },
+  {
+    "norm_text": "ULCERA GASTRICA",
+    "count_2024_2026": 39
+  },
+  {
+    "norm_text": "ULCERA POR PRESION",
+    "count_2024_2026": 39
+  },
+  {
+    "norm_text": "SECUELA DE ACCIDENTE CEREBROVASCULAR",
+    "count_2024_2026": 39
+  },
+  {
+    "norm_text": "HEMORRAGIA INTRACRANEANA",
+    "count_2024_2026": 38
+  },
+  {
+    "norm_text": "PERFORACION CARDIACA",
+    "count_2024_2026": 38
+  },
+  {
+    "norm_text": "LACERACION ENCEFALICA SEVERA",
+    "count_2024_2026": 38
+  },
+  {
+    "norm_text": "ULCERAS POR PRESION",
+    "count_2024_2026": 38
+  },
+  {
+    "norm_text": "CIRROCIS HEPATICA",
+    "count_2024_2026": 38
+  },
+  {
+    "norm_text": "ENFERMEDAD RENAL",
+    "count_2024_2026": 38
+  },
+  {
+    "norm_text": "CANCER CEREBRAL",
+    "count_2024_2026": 37
+  },
+  {
+    "norm_text": "TRAUMATISMO TORACICO",
+    "count_2024_2026": 37
+  },
+  {
+    "norm_text": "ASFIXIA MECANICA AHORCAMIENTO",
+    "count_2024_2026": 37
+  },
+  {
+    "norm_text": "TRAUMA CRANEOENCEFALICO SEVERO",
+    "count_2024_2026": 36
+  },
+  {
+    "norm_text": "LINFOMA NO HODKING",
+    "count_2024_2026": 36
+  },
+  {
+    "norm_text": "COLANGIOCARCINOMA",
+    "count_2024_2026": 36
+  },
+  {
+    "norm_text": "TRAUMATISMO ENCEFALO CRANEANO POR PROYECTIL DE ARMA DE FUEGO",
+    "count_2024_2026": 36
+  },
+  {
+    "norm_text": "TRAUMATISMO ABDOMINAL ABIERTO",
+    "count_2024_2026": 35
+  },
+  {
+    "norm_text": "INFECCION POR VIH",
+    "count_2024_2026": 35
+  },
+  {
+    "norm_text": "ULCERA PEPTICA",
+    "count_2024_2026": 35
+  },
+  {
+    "norm_text": "ASFIXIA POR SOFOCACION",
+    "count_2024_2026": 35
+  },
+  {
+    "norm_text": "TRAUMA TORACO ABDOMINAL CERRADO",
+    "count_2024_2026": 35
+  },
+  {
+    "norm_text": "CAUSA DE MUERTE DESCONOCIDA",
+    "count_2024_2026": 35
+  },
+  {
+    "norm_text": "TRAUMATISMOS MULTIPLES POR PROYECTILES DE ARMA DE FUEGO",
+    "count_2024_2026": 35
+  },
+  {
+    "norm_text": "COLEDOCOLITIASIS",
+    "count_2024_2026": 35
+  },
+  {
+    "norm_text": "SINDROME LINFOPROLIFERATIVO",
+    "count_2024_2026": 35
+  },
+  {
+    "norm_text": "ASFIXIA POR SUMERCION",
+    "count_2024_2026": 34
+  },
+  {
+    "norm_text": "INTOXICACION POR SUSTANCIA QUIMICA A DETERMINAR",
+    "count_2024_2026": 34
+  },
+  {
+    "norm_text": "TRAUMATISMO CEFALICO",
+    "count_2024_2026": 34
+  },
+  {
+    "norm_text": "CONTUSION Y LACERACION ENCEFALICA CON HEMORRAGIA SUBARACNOIDEA",
+    "count_2024_2026": 34
+  },
+  {
+    "norm_text": "HERIDA PERFORANTE EN TORAX POR PROYECTIL DE ARMA DE FUEGO",
+    "count_2024_2026": 33
+  },
+  {
+    "norm_text": "CRISIS ASMATICA",
+    "count_2024_2026": 33
+  },
+  {
+    "norm_text": "HERIDA PERFORANTE EN CABEZA POR PROYECTIL DE ARMA DE FUEGO",
+    "count_2024_2026": 33
+  },
+  {
+    "norm_text": "TRAUMATISMO VERTEBRO MEDULAR CERVICAL",
+    "count_2024_2026": 33
+  },
+  {
+    "norm_text": "ASPIRACION POR REGURGITACION DE CONTENIDO GASTRICO",
+    "count_2024_2026": 33
+  },
+  {
+    "norm_text": "ASFIXIA ASPIRATIVA",
+    "count_2024_2026": 33
+  },
+  {
+    "norm_text": "INSUFICIENCIA VENTILATORIA",
+    "count_2024_2026": 33
+  },
+  {
+    "norm_text": "CANCER DE MAMA AVANZADO TERMINAL",
+    "count_2024_2026": 33
+  },
+  {
+    "norm_text": "TRAUMATISMO VERTEBROMEDULAR",
+    "count_2024_2026": 33
+  },
+  {
+    "norm_text": "POLITRAUMATISMO POR HECHO DE TRANSITO",
+    "count_2024_2026": 32
+  },
+  {
+    "norm_text": "TRAUMATISMOS MULTIPLES POR ARMA DE FUEGO",
+    "count_2024_2026": 32
+  },
+  {
+    "norm_text": "TRAUMATISMO VERTEBRO MEDULAR",
+    "count_2024_2026": 32
+  },
+  {
+    "norm_text": "GASTROENTEROCOLITIS AGUDA",
+    "count_2024_2026": 32
+  }
+]
