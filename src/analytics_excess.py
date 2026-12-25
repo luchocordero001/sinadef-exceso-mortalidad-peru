@@ -243,6 +243,11 @@ def main() -> None:
             WHEN UPPER(COALESCE(c.tipo_lugar, '')) = 'DOMICILIO' THEN 'DOM'
             ELSE 'OTRO'
           END AS lugar_grp,
+          CASE
+            WHEN UPPER(COALESCE(c.sexo, '')) LIKE 'MASC%' THEN 'MASCULINO'
+            WHEN UPPER(COALESCE(c.sexo, '')) LIKE 'FEM%' THEN 'FEMENINO'
+            ELSE 'SIN_REGISTRO'
+          END AS sexo_grp,
           c.ubigeo_match_method,
           c.muerte_violenta,
           c.causa_a_cie10,
@@ -409,6 +414,38 @@ def main() -> None:
     )
     by_age = [{"grupo_edad": g, **age_map[g]} for g in AGE_ORDER if g in age_map]
 
+    # 6b. Sexo (Nacional: MASCULINO / FEMENINO) with ALL/EESS/DOM
+    sex_map = fit_grouped_with_lugar(
+        """
+        SELECT sexo_grp, week_start, lugar_grp, COUNT(*) AS n
+        FROM v_base WHERE sexo_grp IN ('MASCULINO', 'FEMENINO')
+        GROUP BY 1, 2, 3
+        """,
+        "sexo_grp",
+        start_year=2024,
+    )
+    by_sex = [{"sexo": s, **sex_map[s]} for s in ("MASCULINO", "FEMENINO") if s in sex_map]
+
+    # 6c. CROSS-TAB: Región (26) × Sexo (2)
+    rs_df = con.execute(
+        """
+        SELECT region_26, sexo_grp, week_start, COUNT(*) AS n
+        FROM v_base
+        WHERE ubigeo_match_method IN ('EXACT_RENIEC', 'NAME_FALLBACK')
+          AND region_26 IS NOT NULL AND sexo_grp IN ('MASCULINO', 'FEMENINO')
+        GROUP BY 1, 2, 3
+        """
+    ).fetchdf()
+    rs_df["week_str"] = pd.to_datetime(rs_df["week_start"]).dt.strftime("%Y-%m-%d")
+    region_sex_series = {}
+    for reg_obj in by_region:
+        reg = reg_obj["region"]
+        r_sub = rs_df[rs_df["region_26"] == reg]
+        for s in ("MASCULINO", "FEMENINO"):
+            s_sub = r_sub[r_sub["sexo_grp"] == s]
+            summ, ser = fit_serfling_fast(cal_df, vec_from_df(s_sub), [2024, 2025], X_full, full_cal, start_year=2024)
+            region_sex_series[f"{reg}||{s}"] = {"summary": summ, "series": ser}
+
     # 7. CROSS-TAB: Región (26) × Grupo de edad (5) — full weekly series + 12w matrix!
     ra_df = con.execute(
         """
@@ -570,8 +607,10 @@ def main() -> None:
         "by_diris": by_diris,
         "by_lima_district": by_lima_district,
         "by_age": by_age,
+        "by_sex": by_sex,
         "region_age_matrix": region_age_matrix,
         "region_age_series": region_age_series,
+        "region_sex_series": region_sex_series,
         "diris_age_series": diris_age_series,
         "top_districts": top_districts,
         "cie_compare": cie_compare,
