@@ -174,6 +174,8 @@ def fit_serfling_fast(
     last_w_mask = np.zeros(n_full, dtype=bool)
     if n_obs > 0:
         last_w_mask[n_obs - 1] = True
+    recent4_mask = np.zeros(n_full, dtype=bool)
+    recent4_mask[max(0, n_obs - 4) : n_obs] = True
     recent_mask = np.zeros(n_full, dtype=bool)
     recent_mask[max(0, n_obs - 12) : n_obs] = True
     ytd_mask = is_obs & (full_cal["iso_year"].values == 2026)
@@ -204,6 +206,7 @@ def fit_serfling_fast(
     summary = {
         "last_week": lw,
         "surge_start": surge_start,
+        "recent_4w": agg_slice(recent4_mask),
         "recent_12w": agg_slice(recent_mask),
         "ytd_2026": agg_slice(ytd_mask),
         "forecast_12w": {
