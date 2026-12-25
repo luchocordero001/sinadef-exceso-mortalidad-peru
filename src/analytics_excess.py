@@ -85,16 +85,25 @@ def fit_serfling_fast(
     X_full: np.ndarray,
     full_cal: pd.DataFrame,
     start_year: int = 2024,
+    include_trend: bool = False,
+    scale_factor: float = 1.0,
 ) -> tuple[dict, list]:
-    """Fast vectorized Serfling Quasi-Poisson GLM scoring for a single series."""
+    """Fast vectorized Harmonic Quasi-Poisson (Serfling-type) GLM scoring for a single series."""
     n_obs = len(cal_df)
     n_full = len(full_cal)
 
+    if include_trend:
+        t_vec = (np.arange(n_full, dtype=float) - (n_obs - 1)) / 52.1775
+        X_use = np.column_stack([X_full, t_vec])
+    else:
+        X_use = X_full
+
     train_mask = cal_df["iso_year"].isin(train_years).values
     y_train = obs_values[train_mask].astype(float)
-    X_train = X_full[:n_obs][train_mask]
+    X_train = X_use[:n_obs][train_mask]
 
     ok = False
+    cov_b = None
     if y_train.sum() >= 30 and (y_train > 0).sum() >= 30:
         try:
             res = sm.GLM(y_train, X_train, family=sm.families.Poisson()).fit(maxiter=40)
@@ -103,19 +112,20 @@ def fit_serfling_fast(
             params = res.params
             cov_b = res.cov_params() * phi
             if np.all(np.isfinite(params)):
-                eta = np.clip(X_full @ params, -8.0, 14.0)
-                mu = np.exp(eta)
-                var_eta = np.maximum(0.0, np.einsum("ij,jk,ik->i", X_full, cov_b, X_full))
+                eta = np.clip(X_use @ params, -8.0, 14.0)
+                mu = np.exp(eta) * scale_factor
+                var_eta = np.maximum(0.0, np.einsum("ij,jk,ik->i", X_use, cov_b, X_use))
                 sd_y = np.sqrt(np.maximum(1.0, phi * mu + (mu ** 2) * var_eta))
                 ok = True
         except Exception:
             ok = False
 
     if not ok:
-        g_mean = max(0.5, float(y_train.mean()) if len(y_train) else 0.5)
+        g_mean = max(0.5, float(y_train.mean()) if len(y_train) else 0.5) * scale_factor
         mu = np.full(n_full, g_mean, dtype=float)
         phi = 1.5
         sd_y = np.sqrt(np.maximum(1.0, phi * mu))
+        cov_b = None
 
     obs_full = np.full(n_full, np.nan, dtype=float)
     obs_full[:n_obs] = obs_values
@@ -124,21 +134,36 @@ def fit_serfling_fast(
     excess = obs_full - mu
     z_score = excess / np.maximum(1.0, sd_y)
 
-    # Summary over last 12 complete weeks & 2026 YTD
+    # Exact delta-method multi-week excess & 95% predictive interval
     def agg_slice(idx_mask: np.ndarray) -> dict:
         o = float(np.nansum(obs_full[idx_mask]))
         e = float(np.sum(mu[idx_mask]))
         exc = o - e
         ps = 100.0 * exc / max(1.0, e)
-        sd_sum = math.sqrt(float(np.sum(sd_y[idx_mask] ** 2))) if idx_mask.any() else 1.0
+        if idx_mask.any():
+            var_pois = float(np.sum(phi * mu[idx_mask]))
+            if cov_b is not None:
+                g = np.sum(mu[idx_mask, None] * X_use[idx_mask], axis=0)
+                var_param = max(0.0, float(g @ cov_b @ g))
+            else:
+                var_param = 0.0
+            sd_sum = math.sqrt(max(1.0, var_pois + var_param))
+        else:
+            sd_sum = 1.0
         z_win = exc / max(1.0, sd_sum)
+        exc_lo = exc - 1.96 * sd_sum
+        exc_hi = exc + 1.96 * sd_sum
         zs = z_score[idx_mask]
         return {
             "weeks": int(idx_mask.sum()),
             "observed": int(round(o)),
             "expected": int(round(e)),
             "excess": int(round(exc)),
+            "excess_lo95": int(round(exc_lo)),
+            "excess_hi95": int(round(exc_hi)),
             "p_score_pct": round(ps, 1),
+            "p_lo95": round(100.0 * exc_lo / max(1.0, e), 1),
+            "p_hi95": round(100.0 * exc_hi / max(1.0, e), 1),
             "z_window": round(z_win, 2),
             "n_alert95": int(np.sum((zs >= 1.96) & (zs < 2.58))),
             "n_anom99": int(np.sum(zs >= 2.58)),
@@ -146,12 +171,39 @@ def fit_serfling_fast(
         }
 
     is_obs = np.arange(n_full) < n_obs
+    last_w_mask = np.zeros(n_full, dtype=bool)
+    if n_obs > 0:
+        last_w_mask[n_obs - 1] = True
     recent_mask = np.zeros(n_full, dtype=bool)
     recent_mask[max(0, n_obs - 12) : n_obs] = True
     ytd_mask = is_obs & (full_cal["iso_year"].values == 2026)
     fc_mask = ~is_obs
 
+    # Detect exact onset of current consecutive anomalous run (Z >= 1.96)
+    surge_start = None
+    if n_obs > 0 and z_score[n_obs - 1] >= 1.96:
+        k = n_obs - 1
+        while k > 0 and z_score[k - 1] >= 1.96:
+            k -= 1
+        surge_start = {
+            "week_start": str(cal_df["week_str"].iloc[k]),
+            "iso_year": int(cal_df["iso_year"].iloc[k]),
+            "iso_week": int(cal_df["iso_week"].iloc[k]),
+            "consecutive_weeks": int(n_obs - k),
+        }
+
+    lw = agg_slice(last_w_mask)
+    if n_obs > 0:
+        lw_start = cal_df["week_start"].iloc[n_obs - 1]
+        lw["week_start"] = str(cal_df["week_str"].iloc[n_obs - 1])
+        lw["week_end"] = (lw_start + pd.Timedelta(days=6)).strftime("%Y-%m-%d")
+        lw["iso_year"] = int(cal_df["iso_year"].iloc[n_obs - 1])
+        lw["iso_week"] = int(cal_df["iso_week"].iloc[n_obs - 1])
+        lw["provisional"] = True
+
     summary = {
+        "last_week": lw,
+        "surge_start": surge_start,
         "recent_12w": agg_slice(recent_mask),
         "ytd_2026": agg_slice(ytd_mask),
         "forecast_12w": {
@@ -331,9 +383,51 @@ def main() -> None:
     nat_dom_vec = vec_from_df(nat_df[nat_df["lugar_grp"] == "DOM"])
 
     nat_post_all = fit_serfling_fast(cal_df, nat_all_vec, [2024, 2025], X_full, full_cal, start_year=2019)
+    nat_post_trend = fit_serfling_fast(cal_df, nat_all_vec, [2024, 2025], X_full, full_cal, start_year=2019, include_trend=True)
     nat_pre_all = fit_serfling_fast(cal_df, nat_all_vec, [2018, 2019], X_full, full_cal, start_year=2019)
+    # 2018-2019 adjusted by INEI population growth (~+6.8% 2018.5->2026) and empirical SINADEF registration coverage ratio (2024-25 vs 2018-19)
+    mean_18_19 = float(np.mean(nat_all_vec[cal_df["iso_year"].isin([2018, 2019]).values]))
+    mean_24_25 = float(np.mean(nat_all_vec[cal_df["iso_year"].isin([2024, 2025]).values]))
+    cov_pop_ratio = mean_24_25 / max(1.0, mean_18_19)
+    nat_pre_pop_only = fit_serfling_fast(cal_df, nat_all_vec, [2018, 2019], X_full, full_cal, start_year=2019, scale_factor=1.068)
+    nat_pre_cov_adj = fit_serfling_fast(cal_df, nat_all_vec, [2018, 2019], X_full, full_cal, start_year=2019, scale_factor=cov_pop_ratio)
     nat_post_eess = fit_serfling_fast(cal_df, nat_eess_vec, [2024, 2025], X_full, full_cal, start_year=2019)
     nat_post_dom = fit_serfling_fast(cal_df, nat_dom_vec, [2024, 2025], X_full, full_cal, start_year=2019)
+
+    baseline_sensitivity = [
+        {
+            "id": "post_24_25",
+            "label": "2024–2025 armónica (principal)",
+            "note": "Base pospandemia estable, 3 pares de Fourier sin tendencia lineal.",
+            "last_week": nat_post_all[0]["last_week"],
+            "recent_12w": nat_post_all[0]["recent_12w"],
+            "ytd_2026": nat_post_all[0]["ytd_2026"],
+        },
+        {
+            "id": "post_24_25_trend",
+            "label": "2024–2025 armónica + tendencia lineal",
+            "note": "Incluye deriva lineal 2024→2025 (corrige subestimación al inicio de 2024).",
+            "last_week": nat_post_trend[0]["last_week"],
+            "recent_12w": nat_post_trend[0]["recent_12w"],
+            "ytd_2026": nat_post_trend[0]["ytd_2026"],
+        },
+        {
+            "id": "pre_18_19_cov",
+            "label": f"2018–2019 ajustado por población y cobertura (×{cov_pop_ratio:.2f})",
+            "note": "Forma estacional prepandemia escalada al nivel de población y cobertura SINADEF 2024–25.",
+            "last_week": nat_pre_cov_adj[0]["last_week"],
+            "recent_12w": nat_pre_cov_adj[0]["recent_12w"],
+            "ytd_2026": nat_pre_cov_adj[0]["ytd_2026"],
+        },
+        {
+            "id": "pre_18_19_pop",
+            "label": "2018–2019 solo ajuste poblacional INEI (+6.8%)",
+            "note": "No corrige expansión de cobertura SINADEF desde 2018–19 (tiende a sobreestimar exceso).",
+            "last_week": nat_pre_pop_only[0]["last_week"],
+            "recent_12w": nat_pre_pop_only[0]["recent_12w"],
+            "ytd_2026": nat_pre_pop_only[0]["ytd_2026"],
+        },
+    ]
 
     # 2. 26 Regiones (LIMA METROPOLITANA + LIMA PROVINCIAS + 24 regiones) with ALL/EESS/DOM
     reg_map = fit_grouped_with_lugar(
@@ -586,8 +680,9 @@ def main() -> None:
             "last_complete_sunday": str(last_complete_sun),
             "anomaly_window": f"{closed_start} a {closed_end}",
             "pcm_norma": "RVM N.° 001-2025-PCM/DVGT (1,891 distritos)",
-            "model": "Serfling/Farrington Quasi-Poisson GLM (3 armónicos Fourier, sobredispersión Pearson χ²/gl)",
+            "model": "Regresión Quasi-Poisson armónica (tipo Serfling, 3 pares de Fourier) con bandas predictivas de sobredispersión de Pearson χ²/gl",
         },
+        "baseline_sensitivity": baseline_sensitivity,
         "axes": {
             "from_2019": cal_axis(2019),
             "from_2024": cal_axis(2024),
