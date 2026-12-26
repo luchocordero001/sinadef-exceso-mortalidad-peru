@@ -13,6 +13,8 @@ Flujo diario (via Task Scheduler / cron / GitHub Actions):
        d) Recalcula tabla curada UCOD OMS Vol. 2 (2024-2026) y la actualiza en BigQuery.
        e) Actualiza JSONs de auditoria, exceso/forecast, CIE-10 y atribucion para el tablero.
        f) Sincroniza artefactos actualizados a un directorio opcional (SINADEF_SYNC_DIR).
+       g) Publica automaticamente los JSONs publicos (`web/data/*.json`) al sitio de Cloudflare
+          Pages (`dge-dengue-heatmap/web/sinadef/data/`) y al repo open-source (sin tocar scripts internos).
   3. Registra bitacora diaria completa en logs/daily_sinadef_<YYYY-MM-DD>.log.
 """
 
@@ -28,6 +30,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DRIVE_DIR = Path(os.environ.get("SINADEF_SYNC_DIR", r"G:\Mi unidad\00BD\01MINSA\03SINADEF\01BDP"))
+PUBLIC_WEB_REPO = Path(os.environ.get("SINADEF_PUBLIC_WEB_REPO", str(BASE_DIR.parent / "dge-dengue-heatmap")))
 DEFAULT_KEY = Path(os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "")) if os.environ.get("GOOGLE_APPLICATION_CREDENTIALS") else None
 VENV_PY = Path(sys.executable)
 LOGS_DIR = BASE_DIR / "logs"
@@ -141,6 +144,83 @@ def sync_to_drive(log_fp) -> None:
     log(f"Synced {copied} updated files to Google Drive ({DRIVE_DIR})", log_fp)
 
 
+def _git_commit_and_push(repo_dir: Path, rel_paths: list[str], commit_msg: str, log_fp, label: str) -> None:
+    if not (repo_dir / ".git").exists():
+        log(f"WARN [{label}]: not a git repo ({repo_dir}); skipping.", log_fp)
+        return
+    add_cmd = ["git", "-C", str(repo_dir), "add", "--"] + rel_paths
+    p_add = subprocess.run(add_cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if p_add.returncode != 0:
+        log(f"WARN [{label}]: git add failed: {p_add.stderr.strip()}", log_fp)
+        return
+    p_diff = subprocess.run(["git", "-C", str(repo_dir), "diff", "--cached", "--quiet"])
+    if p_diff.returncode == 0:
+        log(f"OK [{label}]: no staged changes to publish.", log_fp)
+        return
+    p_cm = subprocess.run(
+        ["git", "-C", str(repo_dir), "commit", "-m", commit_msg],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    if p_cm.returncode != 0:
+        log(f"WARN [{label}]: git commit failed: {p_cm.stderr.strip()}", log_fp)
+        return
+    p_push = subprocess.run(
+        ["git", "-C", str(repo_dir), "-c", "http.postBuffer=524288000", "push", "origin", "main"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    if p_push.returncode != 0:
+        log(f"WARN [{label}]: git push failed: {p_push.stderr.strip()}", log_fp)
+        return
+    log(f"OK [{label}]: committed & pushed ({commit_msg})", log_fp)
+
+
+def publish_public_web(snap_date: str, log_fp, public_repo_dir: Path = PUBLIC_WEB_REPO) -> None:
+    """Publish ONLY public SINADEF web/data/*.json to Cloudflare Pages repo and open-source repo."""
+    analytics_path = BASE_DIR / "web" / "data" / "sinadef_analytics.json"
+    max_fecha = snap_date
+    if analytics_path.exists():
+        try:
+            meta = json.loads(analytics_path.read_text(encoding="utf-8")).get("meta", {})
+            max_fecha = meta.get("max_fecha_raw") or snap_date
+        except Exception:
+            pass
+
+    json_files = sorted((BASE_DIR / "web" / "data").glob("*.json"))
+    if not json_files:
+        log("WARN [PUBLISH]: no web/data/*.json files found.", log_fp)
+        return
+
+    # 1. Copy public JSONs to Cloudflare Pages unified site repo (dge-dengue-heatmap) and push
+    if public_repo_dir.exists():
+        dst_dir = public_repo_dir / "web" / "sinadef" / "data"
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        rel_copied = []
+        for src in json_files:
+            shutil.copy2(src, dst_dir / src.name)
+            rel_copied.append(f"web/sinadef/data/{src.name}")
+        _git_commit_and_push(
+            public_repo_dir,
+            rel_copied,
+            f"chore(sinadef): actualizacion diaria SINADEF (corte {max_fecha})",
+            log_fp,
+            "CLOUDFLARE_PAGES_WEB",
+        )
+    else:
+        log(f"WARN [CLOUDFLARE_PAGES_WEB]: repo path not found ({public_repo_dir}); skipping.", log_fp)
+
+    # 2. Push ONLY public data JSONs + audit report in open-source repo (never untracked/internal scripts)
+    oss_rel = [f"web/data/{p.name}" for p in json_files]
+    if (BASE_DIR / "reports" / "auditoria_sinadef.md").exists():
+        oss_rel.append("reports/auditoria_sinadef.md")
+    _git_commit_and_push(
+        BASE_DIR,
+        oss_rel,
+        f"chore(data): actualizacion diaria SINADEF (corte {max_fecha})",
+        log_fp,
+        "GITHUB_OPENSOURCE",
+    )
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Daily SINADEF automated BigQuery + UCOD pipeline.")
     ap.add_argument("--project", default=os.environ.get("GCP_PROJECT_ID", ""))
@@ -148,6 +228,8 @@ def main() -> None:
     ap.add_argument("--location", default="US")
     ap.add_argument("--key-file", default=str(DEFAULT_KEY) if DEFAULT_KEY else "")
     ap.add_argument("--check-only", action="store_true")
+    ap.add_argument("--publish-only", action="store_true", help="Sync & push existing web/data/*.json without re-ingesting.")
+    ap.add_argument("--skip-web-publish", action="store_true", help="Skip git push to Cloudflare Pages / GitHub.")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
@@ -160,12 +242,17 @@ def main() -> None:
         env["GOOGLE_APPLICATION_CREDENTIALS"] = args.key_file
     if env.get("GOOGLE_APPLICATION_CREDENTIALS"):
         os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = env["GOOGLE_APPLICATION_CREDENTIALS"]
-    if not args.project:
+    if not args.project and not args.publish_only:
         raise ValueError("Specify --project or set GCP_PROJECT_ID environment variable.")
 
     with open(log_path, "a", encoding="utf-8") as log_fp:
         log("=" * 72, log_fp)
-        log(f"START Daily SINADEF Job | project={args.project}.{args.dataset} | check_only={args.check_only} | force={args.force}", log_fp)
+        log(f"START Daily SINADEF Job | project={args.project}.{args.dataset} | check_only={args.check_only} | publish_only={args.publish_only} | force={args.force}", log_fp)
+
+        if args.publish_only:
+            publish_public_web(today, log_fp)
+            log("PUBLISH-ONLY complete. Exiting 0.", log_fp)
+            return
 
         # 1. Probe REUNIS freshness
         meta = ing.discover_freshest_sinadef(prefer="reunis")
@@ -225,6 +312,10 @@ def main() -> None:
             drv_logs = DRIVE_DIR / "logs"
             drv_logs.mkdir(parents=True, exist_ok=True)
             shutil.copy2(log_path, drv_logs / log_path.name)
+
+        # 7. Publish updated public JSONs to Cloudflare Pages & open-source GitHub repo
+        if not args.skip_web_publish:
+            publish_public_web(today, log_fp)
 
         log("SUCCESS: Daily SINADEF BigQuery + UCOD + Dashboard pipeline finished cleanly.", log_fp)
 
