@@ -676,6 +676,143 @@ def main() -> None:
         for r in cie_rows
     ]
 
+    # 11. Live Daily Pulse (last 45 calendar days through max_f, including open current ISO week)
+    daily_days = 45
+    daily_start = max_f - dt.timedelta(days=daily_days - 1)
+    daily_dates = [(daily_start + dt.timedelta(days=i)).isoformat() for i in range(daily_days)]
+    d_idx = {ds: i for i, ds in enumerate(daily_dates)}
+    open_week_days = max(0, (max_f - last_complete_sun).days)
+    open_week_start = last_complete_sun + dt.timedelta(days=1)
+    open_iso_week = int(open_week_start.isocalendar().week)
+    open_start_idx = d_idx.get(open_week_start.isoformat(), daily_days)
+
+    con.execute(
+        f"""
+        CREATE TEMP VIEW v_daily AS
+        WITH tmp_diris_map(ubigeo_inei, diris_lima) AS (VALUES {vals_sql})
+        SELECT
+          c.fecha_defuncion,
+          CASE
+            WHEN c.ubigeo_inei LIKE '1501%' THEN 'LIMA METROPOLITANA'
+            WHEN c.ubigeo_inei LIKE '15%'   THEN 'LIMA PROVINCIAS'
+            ELSE c.departamento_inei
+          END AS region_26,
+          c.ubigeo_inei,
+          d.diris_lima,
+          c.tipologia_pcm,
+          CASE
+            WHEN c.edad_anios IS NULL OR c.edad_anios < 0 OR c.edad_anios > 120 THEN 'SIN_REGISTRO'
+            WHEN c.edad_anios < 6 THEN '0-5'
+            WHEN c.edad_anios < 21 THEN '6-20'
+            WHEN c.edad_anios < 60 THEN '21-59'
+            WHEN c.edad_anios < 80 THEN '60-79'
+            ELSE '80+'
+          END AS grupo_edad,
+          CASE
+            WHEN UPPER(COALESCE(c.tipo_lugar, '')) = 'EESS' THEN 'EESS'
+            WHEN UPPER(COALESCE(c.tipo_lugar, '')) = 'DOMICILIO' THEN 'DOM'
+            ELSE 'OTRO'
+          END AS lugar_grp,
+          CASE
+            WHEN UPPER(COALESCE(c.sexo, '')) LIKE 'MASC%' THEN 'MASCULINO'
+            WHEN UPPER(COALESCE(c.sexo, '')) LIKE 'FEM%' THEN 'FEMENINO'
+            ELSE 'SIN_REGISTRO'
+          END AS sexo_grp
+        FROM sinadef_consolidado c
+        LEFT JOIN tmp_diris_map d ON c.ubigeo_inei = d.ubigeo_inei
+        WHERE c.fecha_defuncion BETWEEN DATE '{daily_start}' AND DATE '{max_f}'
+          AND c.ubigeo_match_method <> 'FOREIGN'
+        """
+    )
+
+    def make_daily_entry(rows_list: list[tuple], exp_week: float) -> dict:
+        arr = [0] * daily_days
+        for fdt, cnt in rows_list:
+            ix = d_idx.get(str(fdt)[:10])
+            if ix is not None:
+                arr[ix] = int(cnt)
+        open_obs = int(sum(arr[open_start_idx:])) if open_week_days > 0 else 0
+        # 7-day moving average ending 1 day before max_f (or at max_f if 1-day lag already minimal)
+        # Keep full exact daily obs; UI displays both exact daily bars and 7d MA
+        ma7_end_idx = max(6, daily_days - 2)  # excludes final day's heaviest 24h lag
+        ma7_recent = round(sum(arr[ma7_end_idx - 6 : ma7_end_idx + 1]) / 7.0, 1)
+        exp_daily = round(float(exp_week) / 7.0, 1)
+        return {
+            "obs": arr,
+            "exp_daily": exp_daily,
+            "open_obs": open_obs,
+            "open_exp7": int(round(exp_week)),
+            "ma7": ma7_recent,
+            "ma7_pct": round(100.0 * (ma7_recent - exp_daily) / max(0.1, exp_daily), 1) if exp_daily > 0 else 0.0,
+        }
+
+    daily_series = {}
+    # National ALL / EESS / DOM
+    d_nat = con.execute("SELECT fecha_defuncion, lugar_grp, COUNT(*) FROM v_daily GROUP BY 1, 2").fetchall()
+    d_nat_all = {}
+    for fdt, lg, cnt in d_nat:
+        d_nat_all[fdt] = d_nat_all.get(fdt, 0) + int(cnt)
+    daily_series["NAT:ALL"] = make_daily_entry(list(d_nat_all.items()), nat_post_all[0]["last_week"]["expected"])
+    daily_series["NAT:EESS"] = make_daily_entry([(f, c) for f, lg, c in d_nat if lg == "EESS"], nat_post_eess[0]["last_week"]["expected"])
+    daily_series["NAT:DOM"] = make_daily_entry([(f, c) for f, lg, c in d_nat if lg == "DOM"], nat_post_dom[0]["last_week"]["expected"])
+
+    # National by age & sex
+    d_age = con.execute("SELECT grupo_edad, fecha_defuncion, COUNT(*) FROM v_daily WHERE grupo_edad <> 'SIN_REGISTRO' GROUP BY 1, 2").fetchall()
+    for a_obj in by_age:
+        g = a_obj["grupo_edad"]
+        daily_series[f"NAT_AGE:{g}"] = make_daily_entry([(f, c) for gg, f, c in d_age if gg == g], a_obj["summary"]["ALL"]["last_week"]["expected"])
+    d_sex = con.execute("SELECT sexo_grp, fecha_defuncion, COUNT(*) FROM v_daily WHERE sexo_grp <> 'SIN_REGISTRO' GROUP BY 1, 2").fetchall()
+    for s_obj in by_sex:
+        sx = s_obj["sexo"]
+        daily_series[f"NAT_SEX:{sx}"] = make_daily_entry([(f, c) for ss, f, c in d_sex if ss == sx], s_obj["summary"]["ALL"]["last_week"]["expected"])
+
+    # 26 Regions
+    d_reg = con.execute("SELECT region_26, fecha_defuncion, COUNT(*) FROM v_daily WHERE region_26 IS NOT NULL GROUP BY 1, 2").fetchall()
+    reg_grp_map: dict[str, list] = {}
+    for rk, f, c in d_reg:
+        reg_grp_map.setdefault(rk, []).append((f, c))
+    for r_obj in by_region:
+        rk = r_obj["region"]
+        daily_series[f"REG:{rk}"] = make_daily_entry(reg_grp_map.get(rk, []), r_obj["summary"]["ALL"]["last_week"]["expected"])
+
+    # 9 PCM typologies
+    d_pcm = con.execute("SELECT tipologia_pcm, fecha_defuncion, COUNT(*) FROM v_daily WHERE tipologia_pcm IS NOT NULL GROUP BY 1, 2").fetchall()
+    pcm_grp_map: dict[str, list] = {}
+    for pk, f, c in d_pcm:
+        pcm_grp_map.setdefault(pk, []).append((f, c))
+    for p_obj in by_pcm:
+        pk = p_obj["tipologia"]
+        daily_series[f"PCM:{pk}"] = make_daily_entry(pcm_grp_map.get(pk, []), p_obj["summary"]["ALL"]["last_week"]["expected"])
+
+    # 4 DIRIS Lima
+    d_dir = con.execute("SELECT diris_lima, fecha_defuncion, COUNT(*) FROM v_daily WHERE diris_lima IS NOT NULL GROUP BY 1, 2").fetchall()
+    dir_grp_map: dict[str, list] = {}
+    for dk, f, c in d_dir:
+        dir_grp_map.setdefault(dk, []).append((f, c))
+    for d_obj in by_diris:
+        dk = d_obj["diris"]
+        daily_series[f"DIRIS:{dk}"] = make_daily_entry(dir_grp_map.get(dk, []), d_obj["summary"]["ALL"]["last_week"]["expected"])
+
+    # 43 Lima Metro districts
+    d_dist = con.execute("SELECT ubigeo_inei, fecha_defuncion, COUNT(*) FROM v_daily WHERE ubigeo_inei LIKE '1501%' GROUP BY 1, 2").fetchall()
+    dist_grp_map: dict[str, list] = {}
+    for uk, f, c in d_dist:
+        dist_grp_map.setdefault(uk, []).append((f, c))
+    for u_obj in by_lima_district:
+        uk = u_obj["ubigeo"]
+        daily_series[f"DIST:{uk}"] = make_daily_entry(dist_grp_map.get(uk, []), u_obj["summary"]["ALL"]["last_week"]["expected"])
+
+    daily_pulse = {
+        "dates": daily_dates,
+        "max_date": str(max_f),
+        "last_complete_sunday": str(last_complete_sun),
+        "open_week_start": str(open_week_start),
+        "open_week_days": open_week_days,
+        "open_iso_week": open_iso_week,
+        "lag_days": 2,
+        "series": daily_series,
+    }
+
     payload = {
         "meta": {
             "snapshot_date": str(snap_d),
@@ -685,6 +822,7 @@ def main() -> None:
             "pcm_norma": "RVM N.° 001-2025-PCM/DVGT (1,891 distritos)",
             "model": "Regresión Quasi-Poisson armónica (tipo Serfling, 3 pares de Fourier) con bandas predictivas de sobredispersión de Pearson χ²/gl",
         },
+        "daily_pulse": daily_pulse,
         "baseline_sensitivity": baseline_sensitivity,
         "axes": {
             "from_2019": cal_axis(2019),
