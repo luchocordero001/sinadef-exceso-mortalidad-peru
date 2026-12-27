@@ -310,7 +310,16 @@ def main() -> None:
           c.muerte_violenta,
           c.causa_a_cie10,
           c.fecha_defuncion,
-          c.anio
+          c.anio,
+          CASE
+            WHEN UPPER(COALESCE(c.tipo_seguro, '')) = 'SIS' THEN 'SIS'
+            WHEN UPPER(COALESCE(c.tipo_seguro, '')) = 'ESSALUD' THEN 'ESSALUD'
+            WHEN UPPER(COALESCE(c.tipo_seguro, '')) = 'PRIVADOS' THEN 'PRIVADOS'
+            WHEN UPPER(COALESCE(c.tipo_seguro, '')) = 'SANIDAD PNP' THEN 'SANIDAD PNP'
+            WHEN UPPER(COALESCE(c.tipo_seguro, '')) IN ('SANIDAD EP', 'SANIDAD FAP', 'SANIDAD NAVAL') THEN 'SANIDAD FF.AA.'
+            WHEN UPPER(COALESCE(c.tipo_seguro, '')) = 'IGNORADO' THEN 'IGNORADO'
+            ELSE 'OTROS / USUARIO'
+          END AS seguro_grp
         FROM sinadef_consolidado c
         LEFT JOIN tmp_diris_map d ON c.ubigeo_inei = d.ubigeo_inei
         WHERE c.fecha_defuncion BETWEEN DATE '2017-01-02' AND DATE '{last_complete_sun}'
@@ -805,6 +814,34 @@ def main() -> None:
         [{"key": c[0], "label": c[1], "sub": c[2], "jump_tab": c[3], "jump_key": c[4]} for c in MAJOR_CITIES],
     )
 
+    # (8) Tipo de seguro — en 3 ámbitos (Perú nacional, Costa 9, Lima Metropolitana)
+    SEG_META = [
+        {"key": "SIS", "label": "SIS", "sub": "Seguro Integral de Salud"},
+        {"key": "ESSALUD", "label": "EsSalud", "sub": "Seguro Social de Salud"},
+        {"key": "PRIVADOS", "label": "Seguros Privados", "sub": "EPS / Clínicas privadas"},
+        {"key": "SANIDAD PNP", "label": "Sanidad PNP", "sub": "Policía Nacional del Perú"},
+        {"key": "SANIDAD FF.AA.", "label": "Sanidad FF.AA.", "sub": "Ejército, FAP y Marina"},
+        {"key": "IGNORADO", "label": "Ignorado", "sub": "Sin seguro declarado en acta"},
+        {"key": "OTROS / USUARIO", "label": "Otros / Usuario", "sub": "Pago directo u otros"},
+    ]
+    seg_peru_df = con.execute(
+        "SELECT seguro_grp, week_start, lugar_grp, grupo_edad, COUNT(*) AS n FROM v_base GROUP BY 1, 2, 3, 4"
+    ).fetchdf()
+    seg_costa_df = con.execute(
+        """
+        SELECT seguro_grp, week_start, lugar_grp, grupo_edad, COUNT(*) AS n
+        FROM v_base
+        WHERE region_26 IN ('TUMBES','PIURA','LAMBAYEQUE','LA LIBERTAD','ANCASH','LIMA METROPOLITANA','LIMA PROVINCIAS','CALLAO','ICA')
+        GROUP BY 1, 2, 3, 4
+        """
+    ).fetchdf()
+    seg_lima_df = con.execute(
+        "SELECT seguro_grp, week_start, lugar_grp, grupo_edad, COUNT(*) AS n FROM v_base WHERE region_26 = 'LIMA METROPOLITANA' GROUP BY 1, 2, 3, 4"
+    ).fetchdf()
+    mx_seguro_peru = build_matrix_from_df(seg_peru_df, "seguro_grp", SEG_META)
+    mx_seguro_costa = build_matrix_from_df(seg_costa_df, "seguro_grp", SEG_META)
+    mx_seguro_lima = build_matrix_from_df(seg_lima_df, "seguro_grp", SEG_META)
+
     excess_matrix = {
         "windows": [
             {"id": "12w", "label": "Últ. 12 sem."},
@@ -820,6 +857,7 @@ def main() -> None:
             {"id": "lima_metro", "label": "Lima Metro", "col_title": "Lima Metropolitana"},
             {"id": "lima_callao", "label": "Lima Metro + Callao", "col_title": "Lima Metro + Callao"},
             {"id": "ciudades", "label": "Ciudades (17)", "col_title": "Ciudad principal (17)"},
+            {"id": "seguro", "label": "Tipo de seguro", "col_title": "Tipo de seguro (7)"},
         ],
         "rows": {
             "regiones": mx_regiones,
@@ -829,6 +867,9 @@ def main() -> None:
             "lima_metro": mx_lima_metro,
             "lima_callao": mx_lima_callao,
             "ciudades": mx_ciudades,
+            "seguro_peru": mx_seguro_peru,
+            "seguro_costa": mx_seguro_costa,
+            "seguro_lima": mx_seguro_lima,
         },
     }
 
