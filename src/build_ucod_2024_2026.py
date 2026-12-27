@@ -202,6 +202,7 @@ def main():
       SEXO, EDAD, TIEMPO_EDAD,
       UPPER(TRIM(COALESCE(TIPO_LUGAR, ''))) AS tipo_lugar,
       UPPER(TRIM(COALESCE(INSTITUCION, ''))) AS institucion,
+      UPPER(TRIM(COALESCE(TIPO_SEGURO, ''))) AS tipo_seguro,
       UPPER(TRIM(COALESCE(TIPO_CDEF, ''))) AS tipo_cdef,
       UPPER(TRIM(COALESCE(MUERTE_VIOLENTA, ''))) AS mv,
       DEBIDO_CAUSA_A, CAUSA_A_CIEX,
@@ -229,7 +230,7 @@ def main():
         "region_26": [], "provincia_fall": [], "distrito_fall": [],
         "ubigeo_inei_dom": [], "tipologia_pcm": [], "sexo": [],
         "edad_anios": [], "grupo_edad_dengue": [], "tipo_lugar": [],
-        "institucion": [], "tipo_cdef": [], "muerte_violenta": [],
+        "institucion": [], "seguro_grp": [], "tipo_cdef": [], "muerte_violenta": [],
         "causa_a_cie_raw": [], "causa_a_cie_filled": [], "causa_a_source": [],
         "causa_b_cie_filled": [], "causa_c_cie_filled": [], "causa_d_cie_filled": [],
         "causa_e_cie_filled": [], "causa_f_cie_filled": [],
@@ -246,8 +247,15 @@ def main():
 
     for r in rows:
         (n_id, fdt, anio, se, reg26, prov_f, dist_f, cod_dom, sexo, edad_r, tedad_r,
-         tlug, inst, tcdef, mv,
+         tlug, inst, tseg, tcdef, mv,
          tA, cA, tB, cB, tC, cC, tD, cD, tE, cE, tF, cF) = r
+        s_grp = (
+            "SIS" if tseg == "SIS" else
+            "ESSALUD" if tseg == "ESSALUD" else
+            "PRIVADOS" if tseg == "PRIVADOS" else
+            "SANIDADES" if tseg.startswith("SANIDAD") else
+            "OTROS"
+        )
 
         ren6 = extract_reniec6(cod_dom)
         inei_dom, tip_pcm = pcm_map.get(ren6, ("", ""))
@@ -310,6 +318,7 @@ def main():
         cols["grupo_edad_dengue"].append(gedad)
         cols["tipo_lugar"].append(tlug)
         cols["institucion"].append(inst)
+        cols["seguro_grp"].append(s_grp)
         cols["tipo_cdef"].append(tcdef)
         cols["muerte_violenta"].append(mv)
         cols["causa_a_cie_raw"].append(raw_a)
@@ -474,6 +483,39 @@ def main():
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(hist_payload, f, ensure_ascii=False, separators=(",", ":"))
     print(f"    Saved {out_json} ({out_json.stat().st_size / 1024:.1f} KB)")
+
+    # 5b. Companion JSON by Tipo de seguro (SIS / ESSALUD / PRIVADOS / SANIDADES) for 5 Macro + 26 Regions
+    seg_keys = ["SIS", "ESSALUD", "PRIVADOS", "SANIDADES"]
+    seg_territories = {}
+    macro_masks = {
+        "NACIONAL": df_b["region_26"].notna(),
+        "LIMA_CALLAO": df_b["region_26"].isin(["LIMA METROPOLITANA", "CALLAO"]),
+        "COSTA_9": df_b["region_26"].isin(COAST_REGIONS),
+        "SIERRA_SELVA_17": df_b["region_26"].isin(set(noncoast_17)),
+        "CIUDADES_PCM": df_b["tipologia_pcm"].isin(["A0", "A1", "A2"]),
+    }
+    for tk, mask in macro_masks.items():
+        sub_t = df_b[mask]
+        seg_territories[tk] = {
+            sg: {"series": agg_s(sub_t[sub_t["seguro_grp"] == sg]), "dengue_audit": agg_deng_audit(sub_t[sub_t["seguro_grp"] == sg])}
+            for sg in seg_keys
+        }
+    for k in reg_keys:
+        reg_name = k[4:]
+        sub_t = df_b[df_b["region_26"] == reg_name]
+        seg_territories[k] = {
+            sg: {"series": agg_s(sub_t[sub_t["seguro_grp"] == sg]), "dengue_audit": agg_deng_audit(sub_t[sub_t["seguro_grp"] == sg])}
+            for sg in seg_keys
+        }
+    seg_payload = {
+        "generated_at": now_ts.isoformat(timespec="seconds") + "Z",
+        "seguro_keys": seg_keys,
+        "territories": seg_territories,
+    }
+    out_seg_json = WEB_DATA / "sinadef_ucod_seguro.json"
+    with open(out_seg_json, "w", encoding="utf-8") as f:
+        json.dump(seg_payload, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"    Saved {out_seg_json} ({out_seg_json.stat().st_size / 1024:.1f} KB)")
 
     # Store curated table into local DuckDB for instant SQL queries
     cur_db = DATA_CURATED / "sinadef_ucod.duckdb"

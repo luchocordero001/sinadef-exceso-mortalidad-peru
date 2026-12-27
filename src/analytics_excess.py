@@ -535,6 +535,66 @@ def main() -> None:
     )
     by_sex = [{"sexo": s, **sex_map[s]} for s in ("MASCULINO", "FEMENINO") if s in sex_map]
 
+    # 6b2. Tipo de seguro (Nacional, Regiones y DIRIS) — 4 subsistemas clave para filtro en Detectar
+    SEG_FILTER_ORDER = ["SIS", "ESSALUD", "PRIVADOS", "SANIDADES"]
+    seg4_expr = """
+        CASE
+          WHEN seguro_grp = 'SIS' THEN 'SIS'
+          WHEN seguro_grp = 'ESSALUD' THEN 'ESSALUD'
+          WHEN seguro_grp = 'PRIVADOS' THEN 'PRIVADOS'
+          WHEN seguro_grp IN ('SANIDAD PNP', 'SANIDAD FF.AA.') THEN 'SANIDADES'
+          ELSE NULL
+        END
+    """
+    seg_nat_map = fit_grouped_with_lugar(
+        f"""
+        SELECT {seg4_expr} AS seg4, week_start, lugar_grp, COUNT(*) AS n
+        FROM v_base
+        WHERE {seg4_expr} IS NOT NULL
+        GROUP BY 1, 2, 3
+        """,
+        "seg4",
+        start_year=2024,
+    )
+    by_seguro = [{"seguro": s, **seg_nat_map[s]} for s in SEG_FILTER_ORDER if s in seg_nat_map]
+
+    rseg_df = con.execute(
+        f"""
+        SELECT region_26, {seg4_expr} AS seg4, week_start, COUNT(*) AS n
+        FROM v_base
+        WHERE ubigeo_match_method IN ('EXACT_RENIEC', 'NAME_FALLBACK')
+          AND region_26 IS NOT NULL AND {seg4_expr} IS NOT NULL
+        GROUP BY 1, 2, 3
+        """
+    ).fetchdf()
+    rseg_df["week_str"] = pd.to_datetime(rseg_df["week_start"]).dt.strftime("%Y-%m-%d")
+    region_seguro_series = {}
+    for reg_obj in by_region:
+        reg = reg_obj["region"]
+        r_sub = rseg_df[rseg_df["region_26"] == reg]
+        for sg in SEG_FILTER_ORDER:
+            g_sub = r_sub[r_sub["seg4"] == sg]
+            summ, ser = fit_serfling_fast(cal_df, vec_from_df(g_sub), [2024, 2025], X_full, full_cal, start_year=2024)
+            region_seguro_series[f"{reg}||{sg}"] = {"summary": summ, "series": ser}
+
+    dseg_df = con.execute(
+        f"""
+        SELECT diris_lima, {seg4_expr} AS seg4, week_start, COUNT(*) AS n
+        FROM v_base
+        WHERE diris_lima IS NOT NULL AND {seg4_expr} IS NOT NULL
+        GROUP BY 1, 2, 3
+        """
+    ).fetchdf()
+    dseg_df["week_str"] = pd.to_datetime(dseg_df["week_start"]).dt.strftime("%Y-%m-%d")
+    diris_seguro_series = {}
+    for d_obj in by_diris:
+        dk = d_obj["diris"]
+        d_sub = dseg_df[dseg_df["diris_lima"] == dk]
+        for sg in SEG_FILTER_ORDER:
+            g_sub = d_sub[d_sub["seg4"] == sg]
+            summ, ser = fit_serfling_fast(cal_df, vec_from_df(g_sub), [2024, 2025], X_full, full_cal, start_year=2024)
+            diris_seguro_series[f"{dk}||{sg}"] = {"summary": summ, "series": ser}
+
     # 6c. CROSS-TAB: Región (26) × Sexo (2)
     rs_df = con.execute(
         """
@@ -1122,11 +1182,14 @@ def main() -> None:
         "by_lima_district": by_lima_district,
         "by_age": by_age,
         "by_sex": by_sex,
+        "by_seguro": by_seguro,
         "region_age_matrix": region_age_matrix,
         "excess_matrix": excess_matrix,
         "region_age_series": region_age_series,
         "region_sex_series": region_sex_series,
+        "region_seguro_series": region_seguro_series,
         "diris_age_series": diris_age_series,
+        "diris_seguro_series": diris_seguro_series,
         "top_districts": top_districts,
         "cie_compare": cie_compare,
     }
