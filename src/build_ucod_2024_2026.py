@@ -237,6 +237,7 @@ def main():
         "ucod_cie10": [], "ucod_3char": [], "ucod_chapter": [],
         "ucod_bucket": [], "ucod_rule_who_vol2": [],
         "is_raw_a_garbage": [], "is_ucod_garbage": [],
+        "has_dengue_raw_a": [], "has_dengue_raw_af": [],
     }
 
     src_counter = Counter()
@@ -260,6 +261,8 @@ def main():
         src_a = "EMPTY"
         raw_a = clean_cie(cA)
         n_rec = 0
+        raw_deng_a = c3(raw_a) in ("A97", "A90", "A91")
+        raw_deng_af = any(c3(clean_cie(c)) in ("A97", "A90", "A91") for _, c in pairs)
 
         for idx, (txt, cie) in enumerate(pairs):
             cc = clean_cie(cie)
@@ -325,6 +328,8 @@ def main():
         cols["ucod_rule_who_vol2"].append(rule)
         cols["is_raw_a_garbage"].append(is_raw_g)
         cols["is_ucod_garbage"].append(is_ucod_g)
+        cols["has_dengue_raw_a"].append(raw_deng_a)
+        cols["has_dengue_raw_af"].append(raw_deng_af)
 
     df = pd.DataFrame(cols)
     df["fecha_defuncion"] = pd.to_datetime(df["fecha_defuncion"]).dt.date
@@ -371,11 +376,17 @@ def main():
         "Diabetes / Renal / Metabolico",
         "Sepsis / Shock septico (sin foco)",
         "Neoplasias / Cancer",
+        "Digestivo / Hepatico",
+        "Otras causas especificas",
         "Codigo basura / Terminal inespecifico",
+        "Sin causa / vacio",
         "Causas externas / violentas",
     ]
     df_b = df_wk_base[df_wk_base["ucod_bucket"].isin(buckets)].copy()
     df_b["ax"] = [ax_idx[(int(y), int(w))] for y, w in zip(df_b["anio"], df_b["semana_iso"])]
+
+    last_w4 = set(range(n_ax - 4, n_ax))
+    last_w1 = {n_ax - 1}
 
     def agg_s(sub):
         out = {b: [0] * n_ax for b in buckets}
@@ -383,14 +394,28 @@ def main():
             out[b][int(ax)] = int(cnt)
         return out
 
+    def agg_deng_audit(sub):
+        def _win(ax_set):
+            s = sub[sub["ax"].isin(ax_set)]
+            return {
+                "raw_a": int(s["has_dengue_raw_a"].sum()),
+                "raw_af": int(s["has_dengue_raw_af"].sum()),
+                "ucod": int((s["ucod_bucket"] == "Dengue (A97/A90/A91)").sum()),
+            }
+        return {"w4": _win(last_w4), "w1": _win(last_w1)}
+
     all_regs = sorted([r for r in df_b["region_26"].dropna().unique() if r and r != "SIN REGISTRO"])
     noncoast_17 = [r for r in all_regs if r not in COAST_REGIONS]
+
+    def _terr_obj(lbl, grp, desc, sub):
+        return {"label": lbl, "group": grp, "desc": desc, "series": agg_s(sub), "dengue_audit": agg_deng_audit(sub)}
+
     territories = {
-        "NACIONAL": {"label": "Nacional (26 reg.)", "group": "macro", "desc": "Todo el Perú (26 regiones: Lima dividida en Lima Metropolitana y Lima Provincias + Callao).", "series": agg_s(df_b)},
-        "LIMA_CALLAO": {"label": "Lima Metro + Callao", "group": "macro", "desc": "Incluye (2): Lima Metropolitana (43 distritos) + Provincia Constitucional del Callao.", "series": agg_s(df_b[df_b["region_26"].isin(["LIMA METROPOLITANA", "CALLAO"])])},
-        "COSTA_9": {"label": "Costa (9 reg.)", "group": "macro", "desc": "Incluye (9): Tumbes, Piura, Lambayeque, La Libertad, Áncash, Lima Metropolitana, Lima Provincias, Callao e Ica.", "series": agg_s(df_b[df_b["region_26"].isin(COAST_REGIONS)])},
-        "SIERRA_SELVA_17": {"label": "Sierra / Selva (17 reg.)", "group": "macro", "desc": "Incluye (17): " + ", ".join(r.title() for r in noncoast_17) + ".", "series": agg_s(df_b[df_b["region_26"].isin(set(noncoast_17))])},
-        "CIUDADES_PCM": {"label": "Ciudades principales (A0–A2)", "group": "macro", "desc": "Distritos urbanos PCM A0 (Metrópoli), A1 (Ciudades mayores) y A2 (Ciudades intermedias).", "series": agg_s(df_b[df_b["tipologia_pcm"].isin(["A0", "A1", "A2"])])},
+        "NACIONAL": _terr_obj("Nacional (26 reg.)", "macro", "Todo el Perú (26 regiones: Lima dividida en Lima Metropolitana y Lima Provincias + Callao).", df_b),
+        "LIMA_CALLAO": _terr_obj("Lima Metro + Callao", "macro", "Incluye (2): Lima Metropolitana (43 distritos) + Provincia Constitucional del Callao.", df_b[df_b["region_26"].isin(["LIMA METROPOLITANA", "CALLAO"])]),
+        "COSTA_9": _terr_obj("Costa (9 reg.)", "macro", "Incluye (9): Tumbes, Piura, Lambayeque, La Libertad, Áncash, Lima Metropolitana, Lima Provincias, Callao e Ica.", df_b[df_b["region_26"].isin(COAST_REGIONS)]),
+        "SIERRA_SELVA_17": _terr_obj("Sierra / Selva (17 reg.)", "macro", "Incluye (17): " + ", ".join(r.title() for r in noncoast_17) + ".", df_b[df_b["region_26"].isin(set(noncoast_17))]),
+        "CIUDADES_PCM": _terr_obj("Ciudades principales (A0–A2)", "macro", "Distritos urbanos PCM A0 (Metrópoli), A1 (Ciudades mayores) y A2 (Ciudades intermedias).", df_b[df_b["tipologia_pcm"].isin(["A0", "A1", "A2"])]),
     }
     reg_keys = []
     for reg in df_b.groupby("region_26").size().sort_values(ascending=False).index.tolist():
@@ -398,7 +423,7 @@ def main():
             continue
         k = f"REG:{reg}"
         reg_keys.append(k)
-        territories[k] = {"label": reg.title() if reg != "ICA" else "Ica", "group": "region", "desc": f"Región individual: {reg}.", "series": agg_s(df_b[df_b["region_26"] == reg])}
+        territories[k] = _terr_obj(reg.title() if reg != "ICA" else "Ica", "region", f"Región individual: {reg}.", df_b[df_b["region_26"] == reg])
 
     major_cities = [
         ("CITY:LIMA_METRO", "Lima Metropolitana", "43 distritos de la provincia de Lima", lambda d: d["region_26"] == "LIMA METROPOLITANA"),
@@ -422,7 +447,7 @@ def main():
     city_keys = []
     for key, lbl, desc, fn in major_cities:
         city_keys.append(key)
-        territories[key] = {"label": lbl, "group": "city", "desc": f"Ciudad principal: {desc}.", "series": agg_s(df_b[fn(df_b)])}
+        territories[key] = _terr_obj(lbl, "city", f"Ciudad principal: {desc}.", df_b[fn(df_b)])
 
     hist_payload = {
         "generated_at": now_ts.isoformat(timespec="seconds") + "Z",
