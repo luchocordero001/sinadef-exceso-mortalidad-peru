@@ -176,6 +176,8 @@ def fit_serfling_fast(
         last_w_mask[n_obs - 1] = True
     recent4_mask = np.zeros(n_full, dtype=bool)
     recent4_mask[max(0, n_obs - 4) : n_obs] = True
+    recent8_mask = np.zeros(n_full, dtype=bool)
+    recent8_mask[max(0, n_obs - 8) : n_obs] = True
     recent_mask = np.zeros(n_full, dtype=bool)
     recent_mask[max(0, n_obs - 12) : n_obs] = True
     ytd_mask = is_obs & (full_cal["iso_year"].values == 2026)
@@ -207,6 +209,7 @@ def fit_serfling_fast(
         "last_week": lw,
         "surge_start": surge_start,
         "recent_4w": agg_slice(recent4_mask),
+        "recent_8w": agg_slice(recent8_mask),
         "recent_12w": agg_slice(recent_mask),
         "ytd_2026": agg_slice(ytd_mask),
         "forecast_12w": {
@@ -595,6 +598,240 @@ def main() -> None:
             summ, ser = fit_serfling_fast(cal_df, vec_from_df(g_sub), [2024, 2025], X_full, full_cal, start_year=2024)
             diris_age_series[f"{dk}||{g}"] = {"summary": summ, "series": ser}
 
+    # 8B. MULTI-TERRITORY MATRIX (7 axes × 4 windows: 12w, 8w, 4w, 1w × 8 cols: ALL/EESS/DOM + 5 ages)
+    WIN_KEYS = (("12w", "recent_12w"), ("8w", "recent_8w"), ("4w", "recent_4w"), ("1w", "last_week"))
+
+    def pack_cell(d: dict) -> list:
+        return [d["p_score_pct"], d["excess"], d["z_window"], d["observed"], d["expected"]]
+
+    def pack_4w_from_summary(summ: dict) -> dict:
+        return {wk: pack_cell(summ[sk]) for wk, sk in WIN_KEYS}
+
+    def fit_4w_vec(vec: np.ndarray) -> dict:
+        summ, _ = fit_serfling_fast(cal_df, vec, [2024, 2025], X_full, full_cal, start_year=2024)
+        return pack_4w_from_summary(summ)
+
+    def build_matrix_from_df(df_sub: pd.DataFrame, key_col: str, meta_rows: list[dict]) -> list[dict]:
+        """Builds compact 4-window x 8-column rows for any grouping key."""
+        out_rows = []
+        if len(df_sub):
+            df_sub = df_sub.copy()
+            df_sub["week_str"] = pd.to_datetime(df_sub["week_start"]).dt.strftime("%Y-%m-%d")
+        grp_map = {str(k): g for k, g in df_sub.groupby(key_col, sort=False)} if len(df_sub) else {}
+        for mr in meta_rows:
+            k = str(mr["key"])
+            g = grp_map.get(k)
+            if g is None or len(g) == 0:
+                continue
+            cols_w = {wk: {} for wk, _ in WIN_KEYS}
+            # ALL, EESS, DOM
+            all_4 = fit_4w_vec(vec_from_df(g.groupby("week_str", as_index=False)["n"].sum()))
+            eess_4 = fit_4w_vec(vec_from_df(g[g["lugar_grp"] == "EESS"].groupby("week_str", as_index=False)["n"].sum()))
+            dom_4 = fit_4w_vec(vec_from_df(g[g["lugar_grp"] == "DOM"].groupby("week_str", as_index=False)["n"].sum()))
+            for wk, _ in WIN_KEYS:
+                cols_w[wk]["ALL"] = all_4[wk]
+                cols_w[wk]["EESS"] = eess_4[wk]
+                cols_w[wk]["DOM"] = dom_4[wk]
+            for ag in AGE_ORDER:
+                ag_4 = fit_4w_vec(vec_from_df(g[g["grupo_edad"] == ag].groupby("week_str", as_index=False)["n"].sum()))
+                for wk, _ in WIN_KEYS:
+                    cols_w[wk][ag] = ag_4[wk]
+            row_d = {
+                "key": k,
+                "label": mr["label"],
+                "sub": mr.get("sub", ""),
+                "pinned": bool(mr.get("pinned", False)),
+                "jump_tab": mr.get("jump_tab", ""),
+                "jump_key": mr.get("jump_key", ""),
+                "w": cols_w,
+            }
+            out_rows.append(row_d)
+        return out_rows
+
+    # (1) Regiones (26) — reuse already-fitted by_region & region_age_series!
+    mx_regiones = []
+    for reg_obj in by_region:
+        reg = reg_obj["region"]
+        cols_w = {wk: {} for wk, _ in WIN_KEYS}
+        for wk, sk in WIN_KEYS:
+            cols_w[wk]["ALL"] = pack_cell(reg_obj["summary"]["ALL"][sk])
+            cols_w[wk]["EESS"] = pack_cell(reg_obj["summary"]["EESS"][sk])
+            cols_w[wk]["DOM"] = pack_cell(reg_obj["summary"]["DOM"][sk])
+            for ag in AGE_ORDER:
+                cols_w[wk][ag] = pack_cell(region_age_series[f"{reg}||{ag}"]["summary"][sk])
+        mx_regiones.append({
+            "key": reg, "label": reg, "sub": "", "pinned": False,
+            "jump_tab": "reg", "jump_key": reg, "w": cols_w,
+        })
+
+    # (2) Urbanidad PCM (9)
+    pcm_full_df = con.execute(
+        """
+        SELECT tipologia_pcm, week_start, lugar_grp, grupo_edad, COUNT(*) AS n
+        FROM v_base
+        WHERE tipologia_pcm IS NOT NULL
+        GROUP BY 1, 2, 3, 4
+        """
+    ).fetchdf()
+    mx_urbanidad = build_matrix_from_df(
+        pcm_full_df,
+        "tipologia_pcm",
+        [
+            {"key": p["tipologia"], "label": f"{p['tipologia']} · {p['desc']}", "sub": p.get("categoria", ""), "jump_tab": "pcm", "jump_key": p["tipologia"]}
+            for p in by_pcm
+        ],
+    )
+
+    # (3) 43 Distritos de Lima Metropolitana
+    ld_full_df = con.execute(
+        """
+        SELECT ubigeo_inei, week_start, lugar_grp, grupo_edad, COUNT(*) AS n
+        FROM v_base
+        WHERE diris_lima IS NOT NULL
+        GROUP BY 1, 2, 3, 4
+        """
+    ).fetchdf()
+    mx_lima_dist = build_matrix_from_df(
+        ld_full_df,
+        "ubigeo_inei",
+        [
+            {"key": d["ubigeo"], "label": d["distrito"], "sub": d["diris"], "jump_tab": "lima43", "jump_key": d["ubigeo"]}
+            for d in by_lima_district
+        ],
+    )
+
+    # (4) 4 DIRIS de Lima — reuse already-fitted by_diris & diris_age_series!
+    mx_diris = []
+    for d_obj in by_diris:
+        dk = d_obj["diris"]
+        cols_w = {wk: {} for wk, _ in WIN_KEYS}
+        for wk, sk in WIN_KEYS:
+            cols_w[wk]["ALL"] = pack_cell(d_obj["summary"]["ALL"][sk])
+            cols_w[wk]["EESS"] = pack_cell(d_obj["summary"]["EESS"][sk])
+            cols_w[wk]["DOM"] = pack_cell(d_obj["summary"]["DOM"][sk])
+            for ag in AGE_ORDER:
+                cols_w[wk][ag] = pack_cell(diris_age_series[f"{dk}||{ag}"]["summary"][sk])
+        mx_diris.append({
+            "key": dk, "label": dk, "sub": "Lima Metropolitana", "pinned": False,
+            "jump_tab": "diris", "jump_key": dk, "w": cols_w,
+        })
+
+    # (5) Lima Metropolitana (Resumen total + 4 DIRIS)
+    lima_row_base = next((r for r in mx_regiones if r["key"] == "LIMA METROPOLITANA"), None)
+    mx_lima_metro = []
+    if lima_row_base:
+        mx_lima_metro.append({
+            **lima_row_base,
+            "label": "Lima Metropolitana (Total · 43 dist.)",
+            "sub": "Resumen",
+            "pinned": True,
+        })
+    mx_lima_metro.extend(mx_diris)
+
+    # (6) Lima Metro + Callao (Total 50 dist. + Lima Metro + Callao + 7 distritos del Callao)
+    lc_full_df = con.execute(
+        """
+        SELECT 'LIMA_CALLAO' AS grp_k, week_start, lugar_grp, grupo_edad, COUNT(*) AS n
+        FROM v_base
+        WHERE region_26 IN ('LIMA METROPOLITANA', 'CALLAO')
+        GROUP BY 1, 2, 3, 4
+        UNION ALL
+        SELECT ubigeo_inei AS grp_k, week_start, lugar_grp, grupo_edad, COUNT(*) AS n
+        FROM v_base
+        WHERE region_26 = 'CALLAO' AND ubigeo_inei IS NOT NULL
+        GROUP BY 1, 2, 3, 4
+        """
+    ).fetchdf()
+    callao_dists = con.execute(
+        """
+        SELECT ubigeo_inei, ANY_VALUE(distrito_inei) AS dist, COUNT(*) AS n
+        FROM v_base
+        WHERE region_26 = 'CALLAO' AND ubigeo_inei IS NOT NULL AND anio = 2026
+        GROUP BY 1 ORDER BY 3 DESC
+        """
+    ).fetchall()
+    lc_tot_rows = build_matrix_from_df(
+        lc_full_df[lc_full_df["grp_k"] == "LIMA_CALLAO"],
+        "grp_k",
+        [{"key": "LIMA_CALLAO", "label": "Lima Metro + Callao (Total · 50 dist.)", "sub": "Resumen", "pinned": True}],
+    )
+    callao_reg_row = next((r for r in mx_regiones if r["key"] == "CALLAO"), None)
+    callao_dist_rows = build_matrix_from_df(
+        lc_full_df[lc_full_df["grp_k"] != "LIMA_CALLAO"],
+        "grp_k",
+        [{"key": u, "label": dist, "sub": "Callao (distrito)"} for u, dist, _ in callao_dists],
+    )
+    mx_lima_callao = []
+    mx_lima_callao.extend(lc_tot_rows)
+    if lima_row_base:
+        mx_lima_callao.append({**lima_row_base, "label": "Lima Metropolitana (43 dist.)", "sub": "Región", "pinned": True})
+    if callao_reg_row:
+        mx_lima_callao.append({**callao_reg_row, "label": "Callao (7 dist.)", "sub": "Región", "pinned": True})
+    mx_lima_callao.extend(mx_diris)
+    mx_lima_callao.extend(callao_dist_rows)
+
+    # (7) 17 Ciudades principales (por código provincia INEI de 4 dígitos)
+    MAJOR_CITIES = [
+        ("1501", "Lima Metropolitana", "Lima · 43 dist.", "reg", "LIMA METROPOLITANA"),
+        ("0701", "Callao", "Callao · 7 dist.", "reg", "CALLAO"),
+        ("1301", "Trujillo", "La Libertad", "reg", "LA LIBERTAD"),
+        ("0401", "Arequipa", "Arequipa", "reg", "AREQUIPA"),
+        ("1401", "Chiclayo", "Lambayeque", "reg", "LAMBAYEQUE"),
+        ("2001", "Piura", "Piura", "reg", "PIURA"),
+        ("1201", "Huancayo", "Junín", "reg", "JUNIN"),
+        ("1601", "Iquitos (Maynas)", "Loreto", "reg", "LORETO"),
+        ("0218", "Chimbote (Santa)", "Áncash", "reg", "ANCASH"),
+        ("2501", "Pucallpa (Crl. Portillo)", "Ucayali", "reg", "UCAYALI"),
+        ("1101", "Ica", "Ica", "reg", "ICA"),
+        ("0801", "Cusco", "Cusco", "reg", "CUSCO"),
+        ("2006", "Sullana", "Piura", "reg", "PIURA"),
+        ("2301", "Tacna", "Tacna", "reg", "TACNA"),
+        ("2111", "Juliaca (San Román)", "Puno", "reg", "PUNO"),
+        ("0601", "Cajamarca", "Cajamarca", "reg", "CAJAMARCA"),
+        ("2209", "Tarapoto (San Martín)", "San Martín", "reg", "SAN MARTIN"),
+    ]
+    city_codes_sql = ",".join(f"'{c[0]}'" for c in MAJOR_CITIES)
+    city_full_df = con.execute(
+        f"""
+        SELECT SUBSTR(ubigeo_inei, 1, 4) AS prov4, week_start, lugar_grp, grupo_edad, COUNT(*) AS n
+        FROM v_base
+        WHERE ubigeo_inei IS NOT NULL AND SUBSTR(ubigeo_inei, 1, 4) IN ({city_codes_sql})
+        GROUP BY 1, 2, 3, 4
+        """
+    ).fetchdf()
+    mx_ciudades = build_matrix_from_df(
+        city_full_df,
+        "prov4",
+        [{"key": c[0], "label": c[1], "sub": c[2], "jump_tab": c[3], "jump_key": c[4]} for c in MAJOR_CITIES],
+    )
+
+    excess_matrix = {
+        "windows": [
+            {"id": "12w", "label": "Últ. 12 sem."},
+            {"id": "8w", "label": "Últ. 8 sem."},
+            {"id": "4w", "label": "Últ. 4 sem."},
+            {"id": "1w", "label": f"Últ. sem. (SE {int(cal_df['iso_week'].iloc[-1])} prov.)"},
+        ],
+        "scopes": [
+            {"id": "regiones", "label": "Regiones (26)", "col_title": "Región (26)"},
+            {"id": "urbanidad", "label": "Urbanidad (PCM)", "col_title": "Tipología PCM (9)"},
+            {"id": "lima_dist", "label": "Distritos Lima (43)", "col_title": "Distrito Lima (43)"},
+            {"id": "diris", "label": "DIRIS Lima (4)", "col_title": "DIRIS Lima (4)"},
+            {"id": "lima_metro", "label": "Lima Metro", "col_title": "Lima Metropolitana"},
+            {"id": "lima_callao", "label": "Lima Metro + Callao", "col_title": "Lima Metro + Callao"},
+            {"id": "ciudades", "label": "Ciudades (17)", "col_title": "Ciudad principal (17)"},
+        ],
+        "rows": {
+            "regiones": mx_regiones,
+            "urbanidad": mx_urbanidad,
+            "lima_dist": mx_lima_dist,
+            "diris": mx_diris,
+            "lima_metro": mx_lima_metro,
+            "lima_callao": mx_lima_callao,
+            "ciudades": mx_ciudades,
+        },
+    }
+
     # 9. Top 30 anomalous districts nationwide (last 12 complete weeks vs same ISO weeks 2024-2025)
     closed_end = last_complete_sun
     closed_start = closed_end - dt.timedelta(days=83)
@@ -845,6 +1082,7 @@ def main() -> None:
         "by_age": by_age,
         "by_sex": by_sex,
         "region_age_matrix": region_age_matrix,
+        "excess_matrix": excess_matrix,
         "region_age_series": region_age_series,
         "region_sex_series": region_sex_series,
         "diris_age_series": diris_age_series,
