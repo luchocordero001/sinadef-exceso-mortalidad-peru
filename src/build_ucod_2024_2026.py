@@ -371,8 +371,13 @@ def main():
 
     # 5. Build weekly 2024-2026 UCOD history JSON for dashboard (5 Macro + 26 Regions + 17 Major Cities!)
     print("[5/5] Building weekly 2024-2026 UCOD history JSON (48 territories)...")
-    df_wk_base = df[df["semana_iso"].between(1, 51)].copy()
-    axes = [(y, w) for y in [2024, 2025, 2026] for w in range(1, 52)]
+    f26_max = pd.to_datetime(df[df["anio"] == 2026]["fecha_defuncion"]).max().date()
+    days_since_sun = (f26_max.weekday() + 1) % 7
+    last_complete_sun = f26_max - pd.Timedelta(days=days_since_sun)
+    max_w = max(1, min(52, int(last_complete_sun.isocalendar().week)))
+    print(f"    2026 max_fecha={f26_max} -> last_complete_sunday={last_complete_sun} -> max_complete_week=SE {max_w:02d}")
+    df_wk_base = df[df["semana_iso"].between(1, max_w)].copy()
+    axes = [(y, w) for y in [2024, 2025, 2026] for w in range(1, max_w + 1)]
     axis_labels = [f"{y}-S{w:02d}" for y, w in axes]
     ax_idx = {k: i for i, k in enumerate(axes)}
     n_ax = len(axes)
