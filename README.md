@@ -85,6 +85,10 @@ Para activar la carga diaria en **BigQuery** (sin subir nunca credenciales al re
 python src/upload_all_to_bigquery.py --project TU_PROYECTO_GCP --dataset sinadef_vigilancia --location US
 ```
 
-## Licencia
+## Licencia, citación y uso
 
-Distribuido bajo licencia **MIT** ([LICENSE](LICENSE)). Los datos abiertos pertenecen a sus respectivas fuentes públicas (MINSA REUNIS/SINADEF, PCM, CDC Perú, Open-Meteo y WHO/OPS FluNet).
+- **Código fuente:** distribuido bajo licencia **MIT** ([LICENSE](LICENSE)) — libre uso, modificación y adopción institucional conservando el aviso de autoría (`Copyright (c) 2026 Luis Cordero Muñoz`).
+- **Análisis, metodología, notas de política y visualizaciones:** distribuidos bajo **Creative Commons Atribución 4.0 Internacional (CC BY 4.0)** — puedes compartir y adaptar los hallazgos y gráficos **citando la fuente y autoría**.
+- **Cómo citar:** usa el botón **"Cite this repository"** de GitHub (definido en [CITATION.cff](CITATION.cff)) o cita como:
+  > Cordero Muñoz, L. (2026). *Monitor de Mortalidad en el Perú (SINADEF): Detección de Exceso, Auditoría SCD-2 y Codificación CIE-10 OMS Volumen 2* (v1.0.0). https://github.com/luchocordero001/sinadef-exceso-mortalidad-peru
+- **Historial de hitos:** ver [CHANGELOG.md](CHANGELOG.md). Los datos abiertos originales pertenecen a sus respectivas fuentes públicas (MINSA REUNIS/SINADEF, PCM, CDC Perú, Open-Meteo y WHO/OPS FluNet).

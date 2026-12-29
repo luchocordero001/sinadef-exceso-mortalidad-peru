@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "Monitor de Mortalidad en el Perú (SINADEF): Detección de Exceso, Auditoría SCD-2 y Codificación CIE-10 OMS Volumen 2"
+message: "Si utilizas este código, metodología, datos procesados o visualizaciones, por favor cita este repositorio."
+type: software
+version: "1.0.0"
+date-released: "2026-12-28"
+authors:
+  - family-names: "Cordero Muñoz"
+    given-names: "Luis"
+    country: PE
+repository-code: "https://github.com/luchocordero001/sinadef-exceso-mortalidad-peru"
+url: "https://dengue-peru-heatmap-2026.pages.dev/sinadef/"
+license: "MIT"
+keywords:
+  - excess-mortality
+  - sinadef
+  - peru
+  - icd-10
+  - ucod
+  - dengue
+  - epidemiological-surveillance
+  - public-health
+  - open-data
+abstract: >-
+  Observatorio abierto de vigilancia de exceso de mortalidad para el Perú basado en datos
+  abiertos diarios del SINADEF (REUNIS/MINSA). Incluye auditoría histórica SCD-2 en DuckDB y
+  BigQuery, regresión Quasi-Poisson armónica (tipo Serfling) con intervalos predictivos,
+  codificación automática de Causa Básica de Defunción (UCOD) según CIE-10 OMS Volumen 2,
+  contraste con olas COVID-19, desglose por tipo de seguro y marco de inteligencia
+  epidemiológica en cinco momentos.
