@@ -304,6 +304,7 @@ def main() -> None:
         run_step([py, str(BASE_DIR / "src" / "audit_sinadef.py")], env, log_fp, "AUDIT_SINADEF")
         run_step([py, str(BASE_DIR / "src" / "analytics_excess.py")], env, log_fp, "ANALYTICS_EXCESS")
         run_step([py, str(BASE_DIR / "src" / "build_ecnt_2018_2026.py")], env, log_fp, "ECNT_2018_2026")
+        run_step([py, str(BASE_DIR / "src" / "build_lima_dge_experiment.py")], env, log_fp, "LIMA_DGE_EXPERIMENT")
         run_step([py, str(BASE_DIR / "src" / "cie10_normalizer_coder.py")], env, log_fp, "CIE10_DEC_BENCHMARK")
         run_step([py, str(BASE_DIR / "src" / "attribution_dec2026.py")], env, log_fp, "ATTRIBUTION_5WAY")
 
