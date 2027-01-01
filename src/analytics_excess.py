@@ -11,7 +11,9 @@ Includes:
 Methodology:
   - Quasi-Poisson Serfling/Farrington GLM with k=3 Fourier seasonal harmonics
   - Pearson chi2/df overdispersion guard (>=1.0, <=25.0)
-  - Primary baseline: 2024-2025 (excludes 2020-2022 COVID shock & 2023 DNIe digital drop)
+  - Primary baseline: SE 18-2024 to SE 52-2025 (87 consecutive post-DNIe weeks;
+    excludes 2020-2022 COVID shock, 2023 DNIe drop, and SE 01-17 2024 pre-DNIe recovery
+    per RM 099-2024/MINSA & Vargas-Herrera et al., Rev Panam Salud Publica 2025)
 """
 from __future__ import annotations
 
@@ -87,6 +89,7 @@ def fit_serfling_fast(
     start_year: int = 2024,
     include_trend: bool = False,
     scale_factor: float = 1.0,
+    exclude_pre_dnie: bool = True,
 ) -> tuple[dict, list]:
     """Fast vectorized Harmonic Quasi-Poisson (Serfling-type) GLM scoring for a single series."""
     n_obs = len(cal_df)
@@ -99,6 +102,11 @@ def fit_serfling_fast(
         X_use = X_full
 
     train_mask = cal_df["iso_year"].isin(train_years).values
+    if exclude_pre_dnie and 2024 in train_years:
+        # Exclude SE 01-17 of 2024 (pre-DNIe coverage recovery; consolidated from SE 18-2024)
+        y_arr = cal_df["iso_year"].values
+        w_arr = cal_df["iso_week"].values
+        train_mask = train_mask & ~((y_arr == 2024) & (w_arr < 18))
     y_train = obs_values[train_mask].astype(float)
     X_train = X_use[:n_obs][train_mask]
 
@@ -397,31 +405,41 @@ def main() -> None:
     nat_eess_vec = vec_from_df(nat_df[nat_df["lugar_grp"] == "EESS"])
     nat_dom_vec = vec_from_df(nat_df[nat_df["lugar_grp"] == "DOM"])
 
-    nat_post_all = fit_serfling_fast(cal_df, nat_all_vec, [2024, 2025], X_full, full_cal, start_year=2019)
-    nat_post_trend = fit_serfling_fast(cal_df, nat_all_vec, [2024, 2025], X_full, full_cal, start_year=2019, include_trend=True)
-    nat_pre_all = fit_serfling_fast(cal_df, nat_all_vec, [2018, 2019], X_full, full_cal, start_year=2019)
-    # 2018-2019 adjusted by INEI population growth (~+6.8% 2018.5->2026) and empirical SINADEF registration coverage ratio (2024-25 vs 2018-19)
+    nat_post_all = fit_serfling_fast(cal_df, nat_all_vec, [2024, 2025], X_full, full_cal, start_year=2019, exclude_pre_dnie=True)
+    nat_post_full_24_25 = fit_serfling_fast(cal_df, nat_all_vec, [2024, 2025], X_full, full_cal, start_year=2019, exclude_pre_dnie=False)
+    nat_post_trend = fit_serfling_fast(cal_df, nat_all_vec, [2024, 2025], X_full, full_cal, start_year=2019, include_trend=True, exclude_pre_dnie=True)
+    nat_pre_all = fit_serfling_fast(cal_df, nat_all_vec, [2018, 2019], X_full, full_cal, start_year=2019, exclude_pre_dnie=False)
+    # 2018-2019 adjusted by INEI population growth (~+6.8% 2018.5->2026) and seasonally balanced post-DNIe SINADEF coverage ratio
     mean_18_19 = float(np.mean(nat_all_vec[cal_df["iso_year"].isin([2018, 2019]).values]))
-    mean_24_25 = float(np.mean(nat_all_vec[cal_df["iso_year"].isin([2024, 2025]).values]))
-    cov_pop_ratio = mean_24_25 / max(1.0, mean_18_19)
-    nat_pre_pop_only = fit_serfling_fast(cal_df, nat_all_vec, [2018, 2019], X_full, full_cal, start_year=2019, scale_factor=1.068)
-    nat_pre_cov_adj = fit_serfling_fast(cal_df, nat_all_vec, [2018, 2019], X_full, full_cal, start_year=2019, scale_factor=cov_pop_ratio)
-    nat_post_eess = fit_serfling_fast(cal_df, nat_eess_vec, [2024, 2025], X_full, full_cal, start_year=2019)
-    nat_post_dom = fit_serfling_fast(cal_df, nat_dom_vec, [2024, 2025], X_full, full_cal, start_year=2019)
+    ytd_w = max(1, int(nat_post_all[0]["ytd_2026"]["weeks"]))
+    mean_post_dnie = float(nat_post_all[0]["ytd_2026"]["expected"]) / ytd_w
+    cov_pop_ratio = mean_post_dnie / max(1.0, mean_18_19)
+    nat_pre_pop_only = fit_serfling_fast(cal_df, nat_all_vec, [2018, 2019], X_full, full_cal, start_year=2019, scale_factor=1.068, exclude_pre_dnie=False)
+    nat_pre_cov_adj = fit_serfling_fast(cal_df, nat_all_vec, [2018, 2019], X_full, full_cal, start_year=2019, scale_factor=cov_pop_ratio, exclude_pre_dnie=False)
+    nat_post_eess = fit_serfling_fast(cal_df, nat_eess_vec, [2024, 2025], X_full, full_cal, start_year=2019, exclude_pre_dnie=True)
+    nat_post_dom = fit_serfling_fast(cal_df, nat_dom_vec, [2024, 2025], X_full, full_cal, start_year=2019, exclude_pre_dnie=True)
 
     baseline_sensitivity = [
         {
-            "id": "post_24_25",
-            "label": "2024–2025 armónica (principal)",
-            "note": "Base pospandemia estable, 3 pares de Fourier sin tendencia lineal.",
+            "id": "post_dnie_24_25",
+            "label": "Post-DNIe: SE 18-2024 a SE 52-2025 (principal)",
+            "note": f"87 semanas consecutivas tras consolidarse la firma digital DNIe (RM 099-2024/MINSA; Vargas-Herrera et al. 2025). Excluye el bache pre-DNIe de ene–abr 2024 (φ = {nat_post_all[0]['phi']}).",
             "last_week": nat_post_all[0]["last_week"],
             "recent_12w": nat_post_all[0]["recent_12w"],
             "ytd_2026": nat_post_all[0]["ytd_2026"],
         },
         {
+            "id": "post_24_25_full",
+            "label": "2024–2025 completo (incluye SE 01–17 de 2024)",
+            "note": f"Referencia sin excluir el bache pre-DNIe de ene–abr 2024 (eleva sobredispersión a φ = {nat_post_full_24_25[0]['phi']} y sesga hacia abajo la banda esperada del verano).",
+            "last_week": nat_post_full_24_25[0]["last_week"],
+            "recent_12w": nat_post_full_24_25[0]["recent_12w"],
+            "ytd_2026": nat_post_full_24_25[0]["ytd_2026"],
+        },
+        {
             "id": "post_24_25_trend",
-            "label": "2024–2025 armónica + tendencia lineal",
-            "note": "Incluye deriva lineal 2024→2025 (corrige subestimación al inicio de 2024).",
+            "label": "Post-DNIe (SE 18-2024 a SE 52-2025) + tendencia lineal",
+            "note": "Incluye deriva lineal dentro del período post-DNIe consolidado.",
             "last_week": nat_post_trend[0]["last_week"],
             "recent_12w": nat_post_trend[0]["recent_12w"],
             "ytd_2026": nat_post_trend[0]["ytd_2026"],
@@ -429,7 +447,7 @@ def main() -> None:
         {
             "id": "pre_18_19_cov",
             "label": f"2018–2019 ajustado por población y cobertura (×{cov_pop_ratio:.2f})",
-            "note": "Forma estacional prepandemia escalada al nivel de población y cobertura SINADEF 2024–25.",
+            "note": "Forma estacional prepandemia escalada al nivel de población y cobertura SINADEF post-DNIe.",
             "last_week": nat_pre_cov_adj[0]["last_week"],
             "recent_12w": nat_pre_cov_adj[0]["recent_12w"],
             "ytd_2026": nat_pre_cov_adj[0]["ytd_2026"],
@@ -933,13 +951,15 @@ def main() -> None:
         },
     }
 
-    # 9. Top 30 anomalous districts nationwide (last 12 complete weeks vs same ISO weeks 2024-2025)
+    # 9. Top 30 anomalous districts nationwide (last 12 complete weeks vs same post-DNIe ISO weeks)
     closed_end = last_complete_sun
     closed_start = closed_end - dt.timedelta(days=83)
     ic_weeks = sorted(
         set(int((closed_start + dt.timedelta(days=7 * k)).isocalendar().week) for k in range(12))
     )
     weeks_sql = ",".join(str(w) for w in ic_weeks)
+    # Exact post-DNIe baseline denominator per week (2 years for SE>=18, 1 year [2025] for SE<18)
+    post_dnie_year_avg = sum(2.0 if w >= 18 else 1.0 for w in ic_weeks) / max(1, len(ic_weeks))
 
     dist_anom_rows = con.execute(
         f"""
@@ -949,13 +969,13 @@ def main() -> None:
             ANY_VALUE(region_26) AS reg,
             ANY_VALUE(distrito_inei) AS dist,
             ANY_VALUE(tipologia_pcm) AS tip,
-            SUM(CASE WHEN anio IN (2024, 2025) THEN 1 ELSE 0 END) / 2.0 AS exp_12w,
+            SUM(CASE WHEN (iso_year = 2025 OR (iso_year = 2024 AND iso_week >= 18)) THEN 1 ELSE 0 END) / {post_dnie_year_avg:.6f} AS exp_12w,
             SUM(CASE WHEN fecha_defuncion BETWEEN DATE '{closed_start}' AND DATE '{closed_end}' THEN 1 ELSE 0 END) AS obs_12w,
             SUM(CASE WHEN fecha_defuncion BETWEEN DATE '{closed_start}' AND DATE '{closed_end}' AND lugar_grp = 'DOM' THEN 1 ELSE 0 END) AS dom_12w
           FROM v_base
           WHERE ubigeo_inei IS NOT NULL
             AND iso_week IN ({weeks_sql})
-            AND (anio IN (2024, 2025) OR fecha_defuncion BETWEEN DATE '{closed_start}' AND DATE '{closed_end}')
+            AND (iso_year IN (2024, 2025) OR fecha_defuncion BETWEEN DATE '{closed_start}' AND DATE '{closed_end}')
           GROUP BY 1
         )
         SELECT
@@ -1158,7 +1178,8 @@ def main() -> None:
             "last_complete_sunday": str(last_complete_sun),
             "anomaly_window": f"{closed_start} a {closed_end}",
             "pcm_norma": "RVM N.° 001-2025-PCM/DVGT (1,891 distritos)",
-            "model": "Regresión Quasi-Poisson armónica (tipo Serfling, 3 pares de Fourier) con bandas predictivas de sobredispersión de Pearson χ²/gl",
+            "baseline_window": "SE 18-2024 a SE 52-2025 (87 semanas post-DNIe)",
+            "model": "Regresión Quasi-Poisson armónica (tipo Serfling, 3 pares de Fourier; base post-DNIe SE 18-2024 a SE 52-2025) con bandas predictivas de sobredispersión de Pearson χ²/gl",
         },
         "daily_pulse": daily_pulse,
         "baseline_sensitivity": baseline_sensitivity,
