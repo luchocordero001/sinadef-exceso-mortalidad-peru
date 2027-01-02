@@ -2,9 +2,9 @@
 
 Este directorio contiene los programas de análisis estadístico de *Apuntes de vigilancia* ([Observatorio de Mortalidad Perú](https://dengue-peru-heatmap-2026.pages.dev/sinadef/apuntes/)).
 
-## Reproducir el Apunte e03 (v3) directamente desde este repositorio
+## Reproducir el Apunte e03 (v4) íntegramente desde este repositorio
 
-Los insumos diarios agregados y anonimizados necesarios para reproducir **íntegramente** las pruebas del Apunte `e03 (v3)` —sin requerir acceso a archivos locales privados ni a microdatos nominales— están incluidos en `data/apuntes/`:
+Los insumos diarios agregados y anonimizados necesarios para reproducir **el 100 % de los cálculos estadísticos** del Apunte `e03 (v4)` —sin requerir acceso a archivos locales privados ni a microdatos nominales— están incluidos en `data/apuntes/`:
 
 - `data/apuntes/lima_daily_2024_2026.csv` (1 002 días, 1 abr. 2024 – 28 dic. 2026): conteos diarios agregados de SINADEF Lima Metropolitana (total, naturales, violentas, estratos de edad y lugar, menciones de dengue y neumonía), meteorología diaria Open-Meteo Archive API (*ERA5-Seamless/IFS* en La Molina y Lima Centro), positividad semanal de Influenza/VRS de **WHO/OPS FluNet Perú (INS–CDC)** y casos semanales de dengue **CDC/DGE** (2026).
 - `data/apuntes/costa_norte_daily_2024_2026.csv` (3 006 filas): conteos diarios agregados de Piura, Chiclayo y Trujillo provincias + meteorología diaria Open-Meteo.
@@ -15,14 +15,17 @@ Los insumos diarios agregados y anonimizados necesarios para reproducir **ínteg
 git clone https://github.com/luchocordero001/sinadef-exceso-mortalidad-peru.git
 cd sinadef-exceso-mortalidad-peru
 pip install numpy pandas statsmodels scipy
-python src/apuntes/reproduce_apunte_e03_v3.py
+python src/apuntes/reproduce_apunte_e03_v4.py
 ```
 
-El script genera `data/apuntes/apunte3_v3_reproducible_results.json` con:
-1. Auditoría de extrapolación térmica en Lima (La Molina y Centro) y Costa Norte (días por encima de P90, P95, P99 y máximo del entrenamiento).
-2. Modelos Quasi-Poisson DLNM (rezagos 0–7 días) con intervalos de confianza comparables bajo **covarianza Quasi-Poisson clásica (QP)**, **covarianza HAC Newey-West (`maxlags=7`)** y **bootstrap por bloques móviles (MBB, B = 1 000, bloques de 7 y 14 días)**, incluyendo el IC 95 % de la diferencia noviembre–diciembre menos febrero–marzo (`Δ = Calor_ND26 − Calor_FM26`), sensibilidad con tendencia lineal (`fourier3_trend`) y validación pre-2026 (610 días).
-3. Control negativo diario en Lima (defunciones violentas frente a naturales).
-4. Modelo diario multivariable conjunto en Lima incorporando Influenza (WHO/OPS FluNet) y Dengue (SINADEF y DGE) junto a temperatura.
+El script genera `data/apuntes/apunte3_v4_reproducible_results.json` reproduciendo íntegramente:
+1. Modelos principales de Lima (`914d`, `914d + tendencia lineal`, `610d pre-2026` y estratos de edad/lugar) con **QP**, **HAC Newey-West (`maxlags=7`)** y **bootstrap por bloques móviles (MBB, B = 1 000, L = 7 y 14 días)**, incluido el IC pareado de `Δ = Calor_ND − Calor_FM`.
+2. Sensibilidad por **estación y termómetro en Lima**: **La Molina vs. Lima Centro** (`Tmax` y `Tmin`, sin tendencia y con tendencia lineal), todos con IC 95 % HAC.
+3. Las **6 métricas térmicas** de Lima (`Tmax`, `Tmin`, `Tmean`, `AppMax`, conjunto `Tmax + Tmin` y racha de noches cálidas), todas con IC 95 % HAC.
+4. Contraste formal de **interacción domicilio vs. hospital** (Altman y Bland, 2003) con errores estándar QP y HAC.
+5. Riesgo acumulado a **21 días (`0–21 d`, compensación / *harvesting*)** con IC QP y HAC.
+6. **Costa Norte** (Piura, Chiclayo, Trujillo y modelo pooled de 3 ciudades, `AppMax > P75`) con IC HAC.
+7. **Auditoría de inestabilidad del reparto dentro de muestra** (calor, influenza y dengue) demostrando que los datos agregados concurrentes no permiten repartir de forma estable el exceso de noviembre–diciembre.
 
 ## Otros scripts de referencia histórica
 
